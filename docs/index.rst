@@ -7,6 +7,8 @@
 Welcome to the AM3 (Astrophysical Multi-Messenger Modeling) Software!
 *********************************************************************
 
+[THIS REPOSITORY IS STILL UNDER CONSTRUCTION. STAY TUNED!]
+
 .. image:: ./media/logo.png
    :align: center
    :scale: 30%
