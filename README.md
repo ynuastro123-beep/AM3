@@ -20,12 +20,12 @@ It solves the time-dependent partial differential equations for the energy spect
 Among the state-of-the-art multi-messenger simulation tools [see Cerruti et al (2021)](https://doi.org/10.22323/1.395.0979) AM3 is the most computationally efficient, making it possible to scan vast source parameter scans and fit the observational data. It has been deployed to explain multi-wavelength observations from blazars, gamma-ray bursts and tidal disruption events, for a full list of references using AM3 see [below](#list-of-papers-based-on-am3).
 
 
-
 In this open-source release, we are making AM3 available with all its current features. The solver consists of a C++ library that can be compiled and deployed directly. Alternatively, we provide Python users with an interface that allows you to compile a shared library exposing all of AM3's high-level functions to Python 3. This means you can run simulations with AM3 in pure Python without any significant loss of efficiency.
 
 # Documentation and Referencing 
 
 A detailed user guide can be found under [this readthedocs](https://am3.readthedocs.io/en/latest/). 
+Below we give (brief) instructions on installation and executions while referring to the readthedocs for a more detailed explanation and documentation of all available features.
 
 If you use AM3 for you project, please cite 
 
@@ -44,7 +44,7 @@ If you use AM3 for you project, please cite
     - pybind11
     - numpy
 
-Running directly in AM3s native language C++ is also possible, removing the requirements of \[Python 3.x, pybind11, numpy \] from the above list
+Running directly in AM3s native language C++ is also possible, removing the requirements of \[Python 3.x, pybind11, numpy \] from the above list.
 
 
 
@@ -101,7 +101,7 @@ Then, with sudo and giving full rights :
 python3 GUI_AM3.py
 ```
 
-## Manual installation
+## Manual Installation \& Execution
 
 ### Python interface 
 
@@ -123,17 +123,16 @@ You can then import it as a module in the beginning if your Python routine:
 import pybind_am3 as am3
 ```
 
-***3. Examples in python*** 
+**3. Examples in python** 
 
 The directory `examples/examples_in_python` contains Jupyter notebooks each containing a full AM3 workflow, from setting up the simulation to plotting the results.
 
 
 ### In C++
 
-@Cheng Chao: Would you like to add an example of your current workflow to `examples/examples_in_cpp`? We could then remove the current ones, which I think are outdated.
+An example for a workflow in C++ can be found in `examples/examples_in_cpp`.
 
-
-# List of papers based on AM3
+# (Inextensive) list of papers based on AM3
  - [Gao et al, ApJ 843 (2017)](https://doi.org/10.3847/1538-4357/aa7754)
  - [Gao et al, Nature Astron. 3 (2019)](https://doi.org/10.1038/s41550-018-0610-1)
  - [Rodrigues et al, ApJ Lett. 874 (2019)](https://doi.org/10.3847/2041-8213/ab1267)
