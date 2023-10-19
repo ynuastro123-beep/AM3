@@ -25,7 +25,7 @@ In this open-source release, we are making AM3 available with all its current fe
 
 # Documentation and Referencing 
 
-A detailed user guide can be found under [am3.readthedocs.io](https://am3.readthedocs.io). 
+A detailed user guide can be found under [this readthedocs](https://am3.readthedocs.io/en/latest/). 
 
 If you use AM3 for you project, please cite 
 
