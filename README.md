@@ -6,7 +6,7 @@
   <img src="docs/media/logo.png" 
      width=30%
      height=auto 
-     align = "middle"/>
+     align="middle"/>
 </p>
 
   
