@@ -3,11 +3,13 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
+**********************************************************
+[THIS REPOSITORY IS STILL UNDER CONSTRUCTION. STAY TUNED!]
+**********************************************************
+
 *********************************************************************
 Welcome to the AM3 (Astrophysical Multi-Messenger Modeling) Software!
 *********************************************************************
-
-[THIS REPOSITORY IS STILL UNDER CONSTRUCTION. STAY TUNED!]
 
 .. image:: ./media/logo.png
    :align: center
