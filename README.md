@@ -1,10 +1,13 @@
+# [THIS REPOSITORY IS STILL UNDER CONSTRUCTION. STAY TUNED!]
+
 # Welcome to the AM3 (Astrophysical Multi-Messenger Modeling) Software!
 
 <p align="center">
-  <img src="docs/media/logo.png" />
+  <img width: 30%; height: auto; src="docs/media/logo.png" />
 </p>
 
-
+  
+  
 
 # Overview
 
