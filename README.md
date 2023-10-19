@@ -3,7 +3,9 @@
 # Welcome to the AM3 (Astrophysical Multi-Messenger Modeling) Software!
 
 <p align="center">
-  <img width: 30%; height: auto; src="docs/media/logo.png" />
+  <img src="docs/media/logo.png" 
+     width=30%
+     height=auto />
 </p>
 
   
