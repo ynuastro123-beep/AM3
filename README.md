@@ -5,7 +5,8 @@
 <p align="center">
   <img src="docs/media/logo.png" 
      width=30%
-     height=auto />
+     height=auto 
+     align = "middle"/>
 </p>
 
   
