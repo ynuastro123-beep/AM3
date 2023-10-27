@@ -6,33 +6,59 @@ $$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,
 
 It thus accounts for cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$  ].
 
+## C++ source code structure
 
-## Code structure
+Internally, all physics processes are implemented in single C++ modules, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including lepton, muon and pion inverse Compton and synchrotron radiation.
+
+Because the Python interface allows to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
+
+## Python interface structure
 
 In the following, we assume that AM3 has been compiled and imported as a Python module using `import am3`. 
 
 The AM3 Python interface communicates with five classes of the underlying C++ structure:
 
-  * `RunParams` holds the simulation parameters, such as the source details. Initialize this object using `rp = am3.RunParams()`.
-  * `AM3Arrays` holds the data arrays during the simulation. It does not need to be accessed, so only initialisation is required. Initialize this object using `dat = am3.AM3Arrays()`.
-  * `SimulationManager` is the core class managing a simulation. Initialize this object using `sim = am3.SimulationManager(rp, ph)`.
-  * `PhysicsHandler` is a helper class to collect all physics processes. It does not have to be accessed, only initialisation is required. After creating a `RunParams` object and a `AM3Arrays` object, initialize this with `ph = am3.PhysicsHandler(rp, dat)`.
-  * `IO` contains the input/output functions. Initialize an I/O object by using `io = am3.IO(sim, rp, dat)`.
+  * `RunParams` holds the simulation parameters, such as the source details. Initialize this object using `rp = am3.RunParams()`;
+
+  * `AM3Arrays` holds the arrays containing the particle number densities, interaction rates and injection rates during the simulation. Only initialization is required using `dat = am3.AM3Arrays()`. All values can be accessed through the I/O class;
+
+  * `SimulationManager` is the core class managing the simulation. Initialize this object using `sim = am3.SimulationManager(rp, ph)`;
+
+  * `PhysicsHandler` is a helper class to collect all physics processes. After creating a `RunParams` object and a `AM3Arrays` object, initialize this object with `ph = am3.PhysicsHandler(rp, dat)`;
+
+  * `IO` contains the input/output functions to set and access simulation parameters, injection rates and current particle densities, and to access energy grids and current interaction rates.  After creating objects of the above classes, initialize an I/O object by using `io = am3.IO(sim, rp, dat)`.
 
 
-Internally all physics processes are implemented in single modules (contained in separate .cc files such as `BetheHeitler.cc`), while the solver methods are stored in `Solver.cc` (which also includes lepton, muon and pion inverse Compton and synchrotron radiation).
+## Energy Grids
 
-Because the Python interface allows to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
+AM3 works with four different energy grids, all equally spaced in logarithmic space (base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
 
-## Grids
+* **Photon grid**. Access in eV with `io.get_egrid_photons()`. <br /> By default it consists of 620 bins ranging from 85 MHz up to 270~EeV.
 
-AM3 works with four different energy grids, all equally spaced in logarithmic space (base e). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
+* **"Leptonic" grid (electrons and positrons)**. Access values in eV with `io.get_egrid_lep()`. <br /> By default it consists of 340 bins ranging from $m_e\,c^3$ up to 270 EeV.
 
-* Photon energy grid: `io.
+* **"Hadronic" grid (protons, neutrons, pions, and muons)**. Access  values in eV with `io.get_egrid_had()`. <br /> By default it consists of 314 bins ranging from $m_p\,c^2$ up to 40 ZeV, or $4\times10^{22}\,\mathrm{eV}$.
 
-Grid parameters and access:
-* *Definition of energy grids* is done in include/AM3/global_defs.h .
-    Photon grid length is defined by BIN_X, photon grid origin X_I. The other grid lengths are derived: BIN_E = BIN_X + X_I, BIN_P = BIN_E - 26. Grid spacing D_X = 0.1 (in e base) is not be changed, as this would lead to erroneous results.
+* **"Neutrino" grid**. Access values in eV with `io.get_egrid_neutrinos()`. <br /> By default it consists of 464 bins ranging from 300 eV up to 39 ZeV.
+
+## Optimizing the enrgy grids in the C++ source code
+
+To optimize performance or memory consumption, the default energy grids can be shortened. Since they are defined at the precompiler level, this change must be performed in the C++ source code and the library then re-compiled from scratch using `make clean; make lib`. 
+
+The sizes of the energy grids are given by parameters defined in `include/AM3/global_defs.h`, as follows:
+
+* Photon grid == $\exp(($`XI`$ + i) \times$`D_X`$) m_e c^2$, with $0\leq i<$`NBINS_PHO`. <br />The `XI`$<0$ parameter determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
+
+* "Leptonic" grid == $m_e c^2\,\exp(i\times$`D_X`$)$, with $0<=i<$`NBINS_PHO`+`XI`;
+
+* "Hadronic" grid == $ m_p c^2\,\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`-26;
+
+* Neutrino grid == 306 eV$\times\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`+124;
+
+Manually adjusting the dafault values of `NINS_PHO`=620 and `XI`=-280 means changing all the energy grids accorsding to the above relations.
+
+The grid spacing, `D_X`=0.1, corresponds to a factor of $\exp(0.1)=1.1$ between energy bins for all particle species. This value should not be changed.
+
 * *Readout of grids* is via object io of class IO:
     1. Grid parameters: `io.dlnE()` [Grid spacing in ln-space], `io.NLepE()` [number of electron grid points], `io.NLepG()` [number of photon grid points], `io.NHad()` [number of hadronic grid points], `io.NNU()` [number of neutrino grid points] 
     2. Grids in eV: `io.E_LepE_eV()` [array of electron grid], `io.E_LepG_eV()` [array of photon grid], `io.E_Had_eV()` [array of hadronic grid], `io.E_Nu_eV()` [array of neutrino grid]
