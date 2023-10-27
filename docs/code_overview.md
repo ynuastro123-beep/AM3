@@ -1,6 +1,6 @@
 # Code details
 
-To evolve number densities $n$ as a function of time $t$ AM3 solves the time-dependent partial differential equations of the form
+AM3 calculates the evolution of particle number density spectra $n$ as a function of time $t$, by solving a system of time-dependent partial differential equations of the form
 
 $$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) $$
 
@@ -9,19 +9,27 @@ It thus accounts for cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] a
 
 ## Code structure
 
-The user-interface module contains five classes:
+In the following, we assume that AM3 has been compiled and imported as a Python module using `import am3`. 
 
-  * 'SimulationManager' is the core class managing a simulation. Objects of this class will be referred to as 'sim'.
-  * 'PhysicsHandler' is a helper class to collect all physics processes. It does not have to be accessed, only initialisation is required. Objects of this class will be referred to as 'ph'.
-  * 'RunParams' holds the simulation parameters, such as the source details. Objects of this class will be referred to as 'rp'.
-  * 'AM3Arrays' holds the data arrays during the simulation. It does not have to be accessed, only initialisation is required. Objects of this class will be referred to as 'dat'.
-  * 'IO' contains the input/output possibilities. Objects of this class will be referred to as 'io'.
+The AM3 Python interface communicates with five classes of the underlying C++ structure:
 
-Internally all physics processes are implemented in single modules (contained in separate .cc files such as `BetheHeitler.cc`), while the solver methods are stored in `Solver.cc` (which also includes lepton, muon and pion inverse Compton and synchrotron radiation). This is however only relevant on developer level. 
+  * `RunParams` holds the simulation parameters, such as the source details. Initialize this object using `rp = am3.RunParams()`.
+  * `AM3Arrays` holds the data arrays during the simulation. It does not need to be accessed, so only initialisation is required. Initialize this object using `dat = am3.AM3Arrays()`.
+  * `SimulationManager` is the core class managing a simulation. Initialize this object using `sim = am3.SimulationManager(rp, ph)`.
+  * `PhysicsHandler` is a helper class to collect all physics processes. It does not have to be accessed, only initialisation is required. After creating a `RunParams` object and a `AM3Arrays` object, initialize this with `ph = am3.PhysicsHandler(rp, dat)`.
+  * `IO` contains the input/output functions. Initialize an I/O object by using `io = am3.IO(sim, rp, dat)`.
+
+
+Internally all physics processes are implemented in single modules (contained in separate .cc files such as `BetheHeitler.cc`), while the solver methods are stored in `Solver.cc` (which also includes lepton, muon and pion inverse Compton and synchrotron radiation).
+
+Because the Python interface allows to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
 
 ## Grids
 
-Code-internal we differentiate between three energy grids: The lepton ($e^\pm$), photon ($\gamma$) and hadronic (all other particles) ones; all equally spaced in logarithmic space (base e). The grid settings are specified during compilation and thus cannot be changed during runtime. 
+AM3 works with four different energy grids, all equally spaced in logarithmic space (base e). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
+
+* Photon energy grid: `io.
+
 Grid parameters and access:
 * *Definition of energy grids* is done in include/AM3/global_defs.h .
     Photon grid length is defined by BIN_X, photon grid origin X_I. The other grid lengths are derived: BIN_E = BIN_X + X_I, BIN_P = BIN_E - 26. Grid spacing D_X = 0.1 (in e base) is not be changed, as this would lead to erroneous results.
