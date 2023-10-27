@@ -1,20 +1,61 @@
-# Code details
+# Overview of AM3
 
-AM3 calculates the evolution of particle number density spectra $n$ as a function of time $t$, by solving a system of time-dependent partial differential equations of the form
+AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic magnetic field:
 
-$$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) $$
+|Particle                  | Designation in Python methods   |Internal C++ designation|
+| -------------            | ---------                       | -----------            |
+$\gamma$                   | `photons`                    |  LepG          |
+$\mathrm{e}^-$             | `electrons`                  |  LepE          |
+$\mathrm{e}^+$             | `positrons`                  |  LepP          |
+$\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |.               |
+$\mathrm{p}$               | `protons`                    |  HadP          |
+$\mathrm{n}$               | `neutrons`                   |  HadN          |
+$\pi$ (both signs)         | `pions`                      |                |
+$\pi^+$                    | `pi_plus`                   |  Pip           |
+$\pi^-$                    | `pi_minus`                  |  Pim           |
+$\mu$ (both signs and handedness)| `muons`               |                |
+$\mu^-_\mathrm{L}$         | `mu_minus_left`             |  MmL           |
+$\mu^-_\mathrm{R}$         | `mu_minus_right`            |  MmR           |
+$\mu^+_\mathrm{L}$         | `mu_plus_left`              |  MpL           |
+$\mu^+_\mathrm{R}$         | `mu_plus_right`             |  MpR           |
+$\nu$ (all flavors)        | `neutrinos`                  |                |
+$\nu_{\mu}$                | `muon_neutrinos`             |  Num           |
+$\bar{\nu}_\mu$            | `muon_anti_neutrinos`        |  NumA          |
+$\nu_\mathrm{e}$           | `electron_neutrinos`         |  Nue           |
+$\bar{\nu}_\mathrm{e}$     | `electron_anti_neutrinos`    |  NueA          |
 
-It thus accounts for cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$  ].
+The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
 
-## C++ source code structure
+$$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) $$.
 
-Internally, all physics processes are implemented in single C++ modules, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including lepton, muon and pion inverse Compton and synchrotron radiation.
+This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
-Because the Python interface allows to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
+|Process                        |Designation in Python methods   | Terms entering the differential equations               |
+|--------                       | ------------     | ------------------------------                                        |   
+|Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
+|Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
+|$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
+|Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
+|Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
+|Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
+|Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
+|Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
+|Escape                         | `escape`         | $\alpha$ for all particles                                            |
+|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                      |
+|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
+|Injection                      | `injection`      | $Q_{e^{-}}$, $Q_p$                                                    |
 
-## Python interface structure
+**Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
 
-In the following, we assume that AM3 has been compiled and imported as a Python module using `import am3`. 
+For details on the implementation of the different processes we point to [Gao et al - new paper placeholder].
+
+## Basic code structure
+
+Internally, each physics process is implemented in a separate C++ module, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including lepton, muon and pion inverse Compton and synchrotron radiation.
+
+Because the Python interface allows the user to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
+
+In the following, we assume that AM3 has been compiled using `make clean; make lib` and imported as a Python module using `import am3`. 
 
 The AM3 Python interface communicates with five classes of the underlying C++ structure:
 
@@ -33,91 +74,55 @@ The AM3 Python interface communicates with five classes of the underlying C++ st
 
 AM3 works with four different energy grids, all equally spaced in logarithmic space (base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
 
-* **Photon grid**. Access in eV with `io.get_egrid_photons()`. <br /> By default it consists of 620 bins ranging from 85 MHz up to 270~EeV.
+* **Photon grid.** Access in eV with `io.get_egrid_photons()`. <br /> Default: 620 bins, from 85 MHz up to 270~EeV.
 
-* **"Leptonic" grid (electrons and positrons)**. Access values in eV with `io.get_egrid_lep()`. <br /> By default it consists of 340 bins ranging from $m_e\,c^3$ up to 270 EeV.
+* **"Leptonic" grid (electrons and positrons).** Access values in eV with `io.get_egrid_lep()`. <br /> Default: 340 bins, from $m_e c^2$ up to 270 EeV.
 
-* **"Hadronic" grid (protons, neutrons, pions, and muons)**. Access  values in eV with `io.get_egrid_had()`. <br /> By default it consists of 314 bins ranging from $m_p\,c^2$ up to 40 ZeV, or $4\times10^{22}\,\mathrm{eV}$.
+* **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`. <br /> Default: 314 bins, from $m_pc^2$ up to 40 ZeV, or $4\times10^{22}$ eV.
 
-* **"Neutrino" grid**. Access values in eV with `io.get_egrid_neutrinos()`. <br /> By default it consists of 464 bins ranging from 300 eV up to 39 ZeV.
+* **"Neutrino" grid.** Access values in eV with `io.get_egrid_neutrinos()`. <br /> Default: 464 bins, from 300 eV up to 39 ZeV.
 
-## Optimizing the enrgy grids in the C++ source code
+### Optimizing the energy grids in the C++ source code
 
 To optimize performance or memory consumption, the default energy grids can be shortened. Since they are defined at the precompiler level, this change must be performed in the C++ source code and the library then re-compiled from scratch using `make clean; make lib`. 
 
 The sizes of the energy grids are given by parameters defined in `include/AM3/global_defs.h`, as follows:
 
-* Photon grid == $\exp(($`XI`$ + i) \times$`D_X`$) m_e c^2$, with $0\leq i<$`NBINS_PHO`. <br />The `XI`$<0$ parameter determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
+* Photon grid == $m_e c^2~\exp(($`XI`$ + i) \times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
 
-* "Leptonic" grid == $m_e c^2\,\exp(i\times$`D_X`$)$, with $0<=i<$`NBINS_PHO`+`XI`;
+* "Leptonic" grid == $m_e c^2~\exp(i\times$`D_X`$)$, with $0<=i<$`NBINS_PHO`+`XI`;
 
-* "Hadronic" grid == $ m_p c^2\,\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`-26;
+* "Hadronic" grid == $m_p c^2~\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`-26;
 
-* Neutrino grid == 306 eV$\times\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`+124;
+* Neutrino grid == 306 eV $\times\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`+124;
 
-Manually adjusting the dafault values of `NINS_PHO`=620 and `XI`=-280 means changing all the energy grids accorsding to the above relations.
+Once manually adjusting the dafault values of `NINS_PHO`=620 and `XI`=-280 and then re-compiling the AM3 library, all particle energy grids will be adjusted according to the above relations.
 
-The grid spacing, `D_X`=0.1, corresponds to a factor of $\exp(0.1)=1.1$ between energy bins for all particle species. This value should not be changed.
+The grid spacing, `D_X`=0.1, corresponds to a factor of $\exp(0.1)=1.1$ between consecutive energy bins for all particle species. This value should **not** be changed.
 
-* *Readout of grids* is via object io of class IO:
-    1. Grid parameters: `io.dlnE()` [Grid spacing in ln-space], `io.NLepE()` [number of electron grid points], `io.NLepG()` [number of photon grid points], `io.NHad()` [number of hadronic grid points], `io.NNU()` [number of neutrino grid points] 
-    2. Grids in eV: `io.E_LepE_eV()` [array of electron grid], `io.E_LepG_eV()` [array of photon grid], `io.E_Had_eV()` [array of hadronic grid], `io.E_Nu_eV()` [array of neutrino grid]
-    3. For conversion of energy in eV to gridpoint, users may rely on `io.EeV2i_LepE()` / `io.EeV2i_LepG()` / `io.EeV2i_Had()` / `io.EeV2i_Nu()`
+## Simulation parameters
 
-In contrast to the energy grid, the time step may be adjusted dynamically and is accessible through the parameter "dt" of the class RunParams, thus `rp.dt` (in s). 
+* **Escape timescale, `rp.escape_timescale`.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*. <b />Access current value in seconds with `io.get_escape_timescale()`.<b />It should be set before the beginning of the simulation with `io.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime.<b />**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
 
-## Source parameters
+* **Escape fraction `rp.escape_fraction_<particle>`,** where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.<b />The absolute rate of physical escape of each particle species is given in $s^{-1}$ by `1/(rp.escape_timescale * rp.escape_fraction_<particle>)`.<b />Access current value in seconds with `io.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds. <b />This may be adjusted before the beginning of the simulation with `io.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.<b />Alternatively, the functions `io.set_escape_fraction_charged_particles(fraction)`and `io.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
 
-AM3 pre-assumes homogeneous particle distributions and magnetic fields. The source parameters can be printed out using `rp.PrintParams()`.
+* **Expansion timescale, `rp.expansion_timescale`.** This affects *(1)* the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; *(2)* energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma. <b />Access current value in seconds with `io.get_expansion_timescale()`.<b />It should be set before the beginning of the simulation with `io.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime. <b />**Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
 
-- The *magnetic field* is set through `rp.B_co` [G]. If you change it during run-time, call `sim.Update_B()` to re-calculate the kernels for magnetic field - dependant processes such as synchrotron emission
-- For an expanding source, the *expansion timescale is set through `rp.t_expansion` [s].
-- The *escape timescale* is set through `rp.t_esc` [s]. For each particle species, the escape time can be adjusted to a fraction of this, using the pattern
-    > rp.FRAC\_esc\_ + \${Internal name} 
-    Where the internal names are specified below. Important: Neutrinos, muons and pions are treated collectively, using `rp.FRAC_esc_HadNU`, `rp.FRAC_esc_HadMu` and `rp.FRAC_esc_HadPi`, respectively.
-    
-## Particle species
+- **Magnetic field strength, `rp.mag_field`.** This magnetic field is considered homogeneous and isotropic.<b />Access current value in gauss using `io.get_mag_field()`.<b />It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
 
-The code calculates the time-dependent evolution of the following species:
+* **Time step of the numerical solver, `rp.dt`.** This controls the precision of the solver in the time domain.<b />Access current value in seconds with `io.get_solver_time_step()`.<b />The default value is a rather conservative `1e-3 * rp.escape_timescale`.<b />It may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.<b />For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
 
-|Particle                   |Symbol             |Internal name  |
-| -------------             | ---------         | -----------   |
-| Electrons                 | $e^-$             | LepE          |
-| Positrons                 | $e^+$             | LepP          |
-| Photons                   | $\gamma$          | LepG          |
-| Protons                   | $p$               | HadP          |
-| Neutrons                  | $n$               | HadN          |
-| Left-handed muons         | $\mu^-_L$         | MmL           |
-| Right-handed muons        | $\mu^-_R$         | MmR           |
-| Left-handed anti-muons    | $\mu^+_L$         | MpL           |
-| Right-handed anti-muons   | $\mu^+_R$         | MpR           |
-| Positive pions            | $\pi^+$           | Pip           |
-| Negatie pions             | $\pi^-$           | Pim           |
-| Muon neutrinos            | $\nu_{\mu}$       | Num           |
-| Muon anti-neutrinos       | $\bar{\nu}_\mu$   | NumA          |
-| Electon neutrinos         | $\nu_e$           | Nue           |
-| Election anti-neutrinos   | $\bar{\nu}_e$     | NueA          |
+* A summary of the current parameter values can be produced by calling `rp.PrintParams()`.
+
+### Process switches
+[In the works]
 
 ### Accessing the particle distributions
 
-Access is implemented through the IO class (with corresponding object io):
+The current particle density spectra in $\mathrm{cm}^{-3}$ can be accessed in the form of Numpy arrays using `io.get_<particle>()`, where `<particle>` represents one of the Python particle designations given in the above table. Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.  
 
-* The particle species can be accessed through get/set functions: \
-    The scheme for getters is 
+The particle densities can also be set at any moment during runtime using `io.set_<particle>(array_particles_per_cm3)`. Note that this does not represent injection of particles, since it does not implement any source term in the equations. Instead, it spmply re-defines the density spectrum of a given particle species at the current time. For particle injection methods, see below. 
 
-    > io.Edn\_dE\_ + \${Internal name} + () 
-    
-    For example `io.Edn_dE_LepE()`. For setting with an array input_array use
-
-    > io.set_Edn\_dE\_ + \${Internal name} + (input\_array) 
-
-    For example `io.set_Edn_dE_LepE(input_array)`. 
-    Units are 1/cm$^3$ for all.
-* Collecting *all* particles of a species: \
-    Neutrinos may be read out as all-flavour array through `io.Edn_dE_Nu()`, 
-    the summed distributions of positrons and electrons through `io.Edn_dE_LepEP()`,
-    the summed distributions of all muons through `io.Edn_dE_Mu()` and 
-    the summed distributions of positive and negative pions through `io.Edn_dE_Pipm()`.
 * Photons by emitting process: Photons can be separated by the physics process they originate from. \
     If they are generated by a secondary electron/positron population, the pattern is
 
@@ -137,27 +142,6 @@ Access is implemented through the IO class (with corresponding object io):
     > io.Edn\_dE\_LepEP\_ + \${Process abbreviation}
 
     For example `io.Edn_dE_LepEP_pg()`. Here we again use the process abbreviations (bh/pair/pg) introduced [below](#physics-processes) and 'in' for (internally) injected leptons. 
-
-## Physics processes
-
-The following physics processes are included: 
-
-|Process                        |Abbreviation   | Terms entering the differential equations                             |
-|--------                       | ------------  | ------------------------------                                        |   
-|Synchrotron                    | sy            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
-|Inverse Compton                | ic            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
-|$\gamma \gamma$ annihilation   | pair          | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | bh            | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
-|Photo-pion production          | pg            | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
-|Adiabatic expansion            | ad            | $\alpha$ for all particles, $\dot{E}$ for all charged particles       |
-|Escape                         | es            | $\alpha$ for all particles                                            |
-|Pion decay                     | dec           | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                      |
-|Muon decay                     | dec           | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
-|Injection                      | inj           | $Q_{e^{-}}$, $Q_p$                                                    |
-
-**Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
-
-For details on the implementation of the different processes we point to [Gao et al - new paper placeholder].
 
 
 ### Accessing timescales
