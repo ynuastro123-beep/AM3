@@ -36,7 +36,7 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | $\dot{E}_{p}$, $Q_{e^{\pm}}$                           |
+|Photo-pair production          | `bethe_heitler`  | $\\dot{E}\_{p}$, $Q_{e^{\pm}}$                           |
 |Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
@@ -79,7 +79,7 @@ AM3 works with four different energy grids, all equally spaced in logarithmic sp
 
 * **"Leptonic" grid (electrons and positrons).** Access values in eV with `io.get_egrid_lep()`. <br /> Default: 340 bins, from $m_e c^2$ up to 270 EeV.
 
-* **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`. <br /> Default: 314 bins, from $m_pc^2$ up to 40 ZeV, or $4\times10^{22}$ eV.
+* **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`. <br /> Default: 314 bins, from $m_pc^2$ up to 40 ZeV or 40,000 EeV.
 
 * **"Neutrino" grid.** Access values in eV with `io.get_egrid_neutrinos()`. <br /> Default: 464 bins, from 300 eV up to 39 ZeV.
 
