@@ -4,8 +4,8 @@ AM3 calculates the time-dependent evolution of the following particle species, a
 
 |Particle                  | Designation in Python methods   |Internal C++ designation|
 | -------------            | ---------                       | -----------            |
-$$\gamma$$                   | `photons`                    |  LepG          |
-$$\mathrm{e}^-$$             | `electrons`                  |  LepE          |
+$\gamma$                   | `photons`                    |  LepG          |
+$\mathrm{e}^-$             | `electrons`                  |  LepE          |
 $\mathrm{e}^+$             | `positrons`                  |  LepP          |
 $\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |.               |
 $\mathrm{p}$               | `protons`                    |  HadP          |
@@ -30,12 +30,14 @@ $$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,
 
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
+# $\dot{E}_\mathrm{p}$, Q_{\mathrm{e}^{\pm}}
+
 |Process                        |Designation in Python methods   | Terms entering the differential equations               |
 |--------                       | ------------     | ------------------------------                                        |   
-|Synchrotron                    | `syn`            | $$Q_\gamma$$, $$\alpha_\gamma$$, $$\dot{E}$$ for all charged particles      |
+|Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
-|$\gamma \gamma$ annihilation   | `annnihilation`  | $$\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | $$\dot{E}_\mathrm{p}$$, $$Q_{\mathrm{e}^{\pm}}$$                         |
+|$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
+|Photo-pair production          | `bethe_heitler`  | <sub>&#119916;</sub>, <sub>&#119910;</sub>                            | 
 |Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
