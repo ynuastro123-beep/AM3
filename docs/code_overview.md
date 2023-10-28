@@ -89,17 +89,17 @@ To optimize performance or memory consumption, the default energy grids can be s
 
 The sizes of the energy grids are given by parameters defined in `include/AM3/global_defs.h`, as follows:
 
-* Photon grid == $m_e c^2~\exp(($`XI`$ + i) \times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
+* Photon grid: `electron_mass * c**2 * exp((XI + i) * D_X)`, with `i` between `0` and `NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
 
-* "Leptonic" grid == $m_e c^2~\exp(i\times$`D_X`$)$, with $0<=i<$`NBINS_PHO`+`XI`;
+* "Leptonic" grid: `electron_mass * c**2 * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI`.
 
-* "Hadronic" grid == $m_p c^2~\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`-26;
+* "Hadronic" grid:  `proton_mass * c**2 * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI - 26`;
 
-* Neutrino grid == 306 eV $\times\exp(i\times$`D_X`$)$, with $0\leq i<$`NBINS_PHO`+`XI`+124;
+* Neutrino grid: `(306 eV) * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI +124`.
 
-Once manually adjusting the dafault values of `NINS_PHO`=620 and `XI`=-280 and then re-compiling the AM3 library, all particle energy grids will be adjusted according to the above relations.
+By manually changing the default values of `NINS_PHO`=620 and `XI`=-280 and then re-compiling the AM3 library, all particle energy grids will be adjusted according to the above relations.
 
-The grid spacing, `D_X`=0.1, corresponds to a factor of $\exp(0.1)=1.1$ between consecutive energy bins for all particle species. This value should **not** be changed.
+The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.1` between consecutive energy bins for all particle species. This value should **not** be changed.
 
 ## Simulation parameters
 
