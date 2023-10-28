@@ -4,8 +4,8 @@ AM3 calculates the time-dependent evolution of the following particle species, a
 
 |Particle                  | Designation in Python methods   |Internal C++ designation|
 | -------------            | ---------                       | -----------            |
-$\gamma$                   | `photons`                    |  LepG          |
-$\mathrm{e}^-$             | `electrons`                  |  LepE          |
+`$\gamma$`                   | `photons`                    |  LepG          |
+`$\mathrm{e}^-$`             | `electrons`                  |  LepE          |
 $\mathrm{e}^+$             | `positrons`                  |  LepP          |
 $\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |.               |
 $\mathrm{p}$               | `protons`                    |  HadP          |
