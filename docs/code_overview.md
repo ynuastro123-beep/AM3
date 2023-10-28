@@ -89,13 +89,13 @@ To optimize performance or memory consumption, the default energy grids can be s
 
 The sizes of the energy grids are given by parameters defined in `include/AM3/global_defs.h`, as follows:
 
-* Photon grid: `electron_mass * c**2 * exp((XI + i) * D_X)`, with `i` between `0` and `NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
+* Photon grid: `electron_mass * c**2 * exp((XI + i) * D_X)`, with `0 <= i < NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
 
-* "Leptonic" grid: `electron_mass * c**2 * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI`.
+* "Leptonic" grid: `electron_mass * c**2 * exp(i * D_X)`, with `0 <= i < NBINS_PHO + XI`.
 
-* "Hadronic" grid:  `proton_mass * c**2 * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI - 26`;
+* "Hadronic" grid:  `proton_mass * c**2 * exp(i * D_X)`, with `0 <= i < NBINS_PHO + XI - 26`;
 
-* Neutrino grid: `(306 eV) * exp(i * D_X)`, with `i` between `0` and `NBINS_PHO + XI +124`.
+* Neutrino grid: `(306 eV) * exp(i * D_X)`, with `0 <= i < NBINS_PHO + XI +124`.
 
 By manually changing the default values of `NINS_PHO`=620 and `XI`=-280 and then re-compiling the AM3 library, all particle energy grids will be adjusted according to the above relations.
 
