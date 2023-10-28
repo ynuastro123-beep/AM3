@@ -115,8 +115,84 @@ The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.
 
 * A summary of the current parameter values can be produced by calling `rp.PrintParams()`.
 
-### Process switches
-[In the works]
+## Process switches
+
+Interaction channels can be switched on and off individually. For example, setting 
+
+```
+sim.process_electron_compton_cooling = 1
+```
+
+switches on electron energy losses due to inverse Compton scattering. On the contrary, setting a process to `0` makes the solver skip the calculation of that process. This can be used for testing purposes, or to improve the code performance in cases where it is known that a given process is not relevant.
+
+#### Synchrotron and inverse Compton scattering
+
+| Switch syntax                                    | Purpose                    | `particle` options           | `interaction` options.      |
+|----------------------------------                | ------------               | ------------------------     | ------------------           |   
+| `sim.process_<particle>_<interaction>`           | Master switch              | `electron`                   | `syn` (synchrotron)          |
+|----------------------------------                | ------------               | `proton`                     | `compton` (inverse Compton) |
+| `sim.process_<particle>_<interaction>_cooling`   | Switch for energy losses   | `pion`                       |                             |
+|----------------------------------                |----------------------------| `muon`                       |                             |  
+| `sim.process_<particle>_<interaction>_emission`  | Switch for photon emission |                              |                             |
+|----------------------------------                |----------------------------|------------------------------|------------------------|
+`sim.process_ssa`
+| `sim.optimize_compton`                           | Master switch for inverse Compton emission optimization   |-----|------|
+optimize_compton_target_grid", &SimulationManager::optimize_compton_target_grid, "e-/+ inv. Compton kernel optimisation: 1=full target grid, 2=every 2nd target grid point");
+`sim.optimize_compton_emission_grid` | "e-/+ inv. Compton kernel optimisation: 1=full photon out grid, 2=every 2nd photon grid point + interpolation");
+`sim.optimize_compton_target_emax` | "e-/+ inv. Compton kernel optimisation: max. target photon energy.\nDefault:  -XI=280 -> approx. m_e*c^2");
+`sim.optimize_compton_emission_emin` | "e-/+ inv. Compton kernel optimisation: min. out. photon energy to include in IC calculation.\nDefault:  100");
+#### Bethe-Heitler,
+
+| Switch syntax                                    | `particle`           | `interaction`               | Purpose                |
+|                                                  | `bethe_heitler` (proton+photon -> proton+pairs) |   |
+|                                                  | `pp` (proton+proton -> pions+...)               |   |
+
+
+|                                                  | 
+|                                                  | 
+|                                                  |                        |
+
+
+
+
+
+
+process_parse_sed
+process_hadronic
+process_merge_positrons_into_electrons
+process_escape
+process_expansion
+process_adiabatic_coolingz
+
+
+process_secondary_decay
+process_pion_decay
+process_muon_decay
+process_annihilation
+process_annihilation_photon_loss
+process_annihilation_emission
+process_annihilation_emission_8bin
+process_bethe_heitler
+process_bethe_heitler_emission
+process_bethe_heitler_emission_fast
+bethe_heitler_fast_out_electron_grid
+bethe_heitler_fast_incoming_protons_min
+bethe_heitler_fast_target_photon_min
+process_bethe_heitler_cooling
+process_photopion
+process_photopion_emission
+process_photopion_cooling
+process_photopion_photon_loss
+process_photopion_fast
+photopion_fast_target_photon_grid
+photopion_fast_target_photon_max
+process_pp
+process_pp_cooling
+process_pp_emission
+process_pp_emission_pi0_into_cascade
+pp_cascade_parameterisation
+pp_pi0_direct_parameterisation
+pp_transition_to_delta
 
 ### Accessing the particle distributions
 
