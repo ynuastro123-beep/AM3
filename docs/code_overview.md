@@ -7,7 +7,7 @@ AM3 calculates the time-dependent evolution of the following particle species, a
 $\gamma$                   | `photons`                    |  LepG          |
 $\mathrm{e}^-$             | `electrons`                  |  LepE          |
 $\mathrm{e}^+$             | `positrons`                  |  LepP          |
-$\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |.               |
+$\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |                |
 $\mathrm{p}$               | `protons`                    |  HadP          |
 $\mathrm{n}$               | `neutrons`                   |  HadN          |
 $\pi$ (both signs)         | `pions`                      |                |
