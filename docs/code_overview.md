@@ -32,10 +32,10 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 
 |Process                        |Designation in Python methods   | Terms entering the differential equations               |
 |--------                       | ------------     | ------------------------------                                        |   
-|Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
+|Synchrotron                    | `syn`            | $$Q_\gamma$$, $$\alpha_\gamma$$, $$\dot{E}$$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
-|$\gamma \gamma$ annihilation   | `annnihilation`  | `$\alpha_\gamma$`, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | `$\dot{E}_\mathrm{p}$`, `$Q_{\mathrm{e}^{\pm}}$`                         |
+|$\gamma \gamma$ annihilation   | `annnihilation`  | $$\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
+|Photo-pair production          | `bethe_heitler`  | $$\dot{E}_\mathrm{p}$$, $$Q_{\mathrm{e}^{\pm}}$$                         |
 |Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
