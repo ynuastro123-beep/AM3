@@ -127,14 +127,14 @@ switches on electron and positron energy losses due to inverse Compton scatterin
 
 #### Switches for cooling and emission processes
 
-Process | Switch                                    | Default value |
+|Process | Switch                              | Possible values | Default value |
 |----------------------------------|----------------------------|------------------------------|
-| Synchrotron| `sim.process_<particle>_syn`                     | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon`  
-| Inverse Compton| `sim.process_<particle>_compton`             | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
-| Photon-photon pair production | `sim.process_annihilation`    | `1` | 
-| Bethe-Heitler pair production | `sim.process_bethe_heitler`   | `1` |   
-| Photopion production | `sim.process_photopion`   | Switch for energy losses   | `1` |                         
-| Proton-proton interactions | `sim.process_pp`  | `1` |
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon`  
+| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
+| Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
+| Photopion production | `sim.process_photopion`   | Switch for energy losses   |`0` (off) / `1` (on) | `1` |                         
+| Proton-proton interactions | `sim.process_pp`  |`0` (off) / `1` (on) | `1` |
 
 For every master switch listed above, there is an additional `_cooling` switch for energy losses and a `_emission` switch for photon emission.
 
@@ -150,8 +150,8 @@ we tell the solver to account for muon energy losses due to synchrotron, but to 
 
 #### Switches for other physics processes
 
-| Process | Switch                         |         Input | Default value (0/1) |
-|----------------------------|-------------|--------------|------------------------------|
+| Process | Switch                         |         Possible values | Default value (0/1) |
+|----------------------------|----------------------------|------------------------------|-------|----------|
 | Phsyical escape | `sim.process_escape`                     |`0` (off) / `1` (on) | `1` (Note: escape rate depends on escape timescale and escape fractions)  
 | Volume expansion | `sim.process_expansion`             |`0` (off) / `1` (on) | `1` (Note: expansion rate depends on expansion timescale) |
 | Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    |`0` (off) / `1` (on) | `1` (Note: cooling rate depends on expansion timescale) | 
@@ -162,7 +162,7 @@ we tell the solver to account for muon energy losses due to synchrotron, but to 
 
 #### Switches for performance optimization
 
-| Optimized process                | Switch                      | Input                | Default value  | Description  |
+| Optimized process                | Switch                      | Possible values                | Default value  | Description  |
 |----------------------------|----------------------------|------------------------------|-------|----------|
 | Inverse Compton emission | `sim.optimize_compton`                 | `0` (off) / `1` (on) | `1`            | Skip every second energy bin of target photons and emitted photons; neglect target photons with energy above the electron mass; limit minimum energy of emitted photons |
 | Photon-photon pair production    | `sim.optimize_annihilation_pair_emission` | `0` (off) / `1` (on) | `0` | Use 7-bin approximation for emitted pairs |
@@ -173,7 +173,7 @@ As we can see, by default inverse Compton optimization is turned on because it w
 
 #### Physics parameters of proton-proton interactions
 
- Switch                      | Input                | Default value  | Description  |
+| Switch                      | Possible values                | Default value  | Description  |
 |----------------------------|------------------------------|-------|----------|
 | `sim.pp_transition_energy_to_delta_approx` | E [GeV] | `100` | Proton energy below which the delta approximation is used  |
 | `sim.pp_model_charged_pions`               | `0` (SIBYLL)/ `1` (QGSJET) | `0` | Model underlying charged pions from pp interactions        |
@@ -183,14 +183,14 @@ As we can see, by default inverse Compton optimization is turned on because it w
 
 #### Other switches
 
-| Process | Switch                                     |      Input | Default value (0/1) |
+| Process | Switch                            |      Possible values | Default value (0/1) |
 | ------- | -------------------------------------------|-------| ------------- |
 | Trace photon components separately | `sim.process_parse_sed` |`0` (off) / `1` (on) | `0` |
 | Set to 0 to turn off all proton-related processes | `sim.process_hadronic` |`0` (off) / `1` (on) | `1` | 
 | Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` |`0` (off) / `1` (on) | `0` |
 
 
-### Accessing the particle distributions
+## Accessing the particle distributions
 
 The current particle density spectra in $\mathrm{cm}^{-3}$ can be accessed in the form of Numpy arrays using `io.get_<particle>()`, where `<particle>` represents one of the Python particle designations given in the above table. Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.  
 
@@ -217,7 +217,7 @@ The particle densities can also be set at any moment during runtime using `io.se
     For example `io.Edn_dE_LepEP_pg()`. Here we again use the process abbreviations (bh/pair/pg) introduced [below](#physics-processes) and 'in' for (internally) injected leptons. 
 
 
-### Accessing timescales
+## Accessing timescales
 
 Particle timescales (in s) can be accessed through  
 
@@ -230,7 +230,7 @@ $$ t^{-1}_\mathrm{acc} (\gamma) = \frac{\eta e B}{m c \gamma} $$
 
 for a particle of Lorentz factor $\gamma$, mass $m$, electric charge $e$ in a magnetic field $B$. The acceleration efficiency $\eta$ can be set through `rp.eta_Bohm_Lep` (for leptons) and `rp.eta_Bohm_Had` (for hadrons). From this, code-internally also the maximum energy can be determined, balancing losses and acceleration, using `sim.Estimate_MaximumLeptonEnergy()` and `sim.Estimate_MaximumProtonEnergy()`.
 
-### Injection of arbitrary distributions
+## Particle injection 
 
 Arbitrary particle distributions may be injected by passing an input_array (in 1/cm$^3$s) to AM3, following the pattern
 
@@ -243,7 +243,7 @@ The corresponding get-functions follow the pattern
 
 For example `io.Edn_dEdt_ext_HadP()`.
 
-### Internal injection 
+### Injection of protons and electrons in the form of template power-law spectra  
 
 The internal injection arrays are accessed through
 
