@@ -150,15 +150,15 @@ we tell the solver to account for muon energy losses due to synchrotron, but to 
 
 #### Switches for other physics processes
 
-| Process | Switch                                    | Default value (0/1) |
-|----------------------------|----------------------------|------------------------------|
-| Phsyical escape | `sim.process_escape`                     | `1` (escape rate depends on escape timescale and escape fractions)  
-| Volume expansion | `sim.process_expansion`             | `1` (expansion rate depends on expansion timescale) |
-| Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    | `1` ((cooling rate depends on expansion timescale) | 
-| Pion decay | `sim.process_pion_decay`   | `1` (necessary for neutrino emission) |   
-| Muon decay | `sim.process_muon_decay`   | `1` (necessary for neutrino emission) |     
-| Synchrotron self-absorption | `sim.process_ssa` | `1` |
-| Include quantum synchrotron regime | `sim.process_quantum_syn` | `0` (only relevant for strong magnetic fields) |
+| Process | Switch                         |         Input | Default value (0/1) |
+|----------------------------|-------------|--------------|------------------------------|
+| Phsyical escape | `sim.process_escape`                     |`0` (off) / `1` (on) | `1` (Note: escape rate depends on escape timescale and escape fractions)  
+| Volume expansion | `sim.process_expansion`             |`0` (off) / `1` (on) | `1` (Note: expansion rate depends on expansion timescale) |
+| Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    |`0` (off) / `1` (on) | `1` (Note: cooling rate depends on expansion timescale) | 
+| Pion decay | `sim.process_pion_decay`   |`0` (off) / `1` (on) | `1` (Note: necessary to estimate neutrino emission) |   
+| Muon decay | `sim.process_muon_decay`   |`0` (off) / `1` (on) | `1` (Note: necessary to estiamte neutrino emission) |     
+| Synchrotron self-absorption | `sim.process_ssa` |`0` (off) / `1` (on) | `1` |
+| Include quantum synchrotron regime | `sim.process_quantum_syn` |`0` (off) / `1` (on) | `0` (Only relevant for strong magnetic fields) |
 
 #### Switches for performance optimization
 
@@ -183,11 +183,11 @@ As we can see, by default inverse Compton optimization is turned on because it w
 
 #### Other switches
 
-| Process | Switch                                             | Default value (0/1) |
-| ------- | ---------------------------------------------------| ------------- |
-| Trace photon components separately | `sim.process_parse_sed` | `0` |
-| Set to 0 to turn off all proton-related processes | `sim.process_hadronic` | `1` | 
-| Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` | '0' |
+| Process | Switch                                     |      Input | Default value (0/1) |
+| ------- | -------------------------------------------|-------| ------------- |
+| Trace photon components separately | `sim.process_parse_sed` |`0` (off) / `1` (on) | `0` |
+| Set to 0 to turn off all proton-related processes | `sim.process_hadronic` |`0` (off) / `1` (on) | `1` | 
+| Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` |`0` (off) / `1` (on) | `0` |
 
 
 ### Accessing the particle distributions
