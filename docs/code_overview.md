@@ -11,13 +11,13 @@ $\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |                |
 $\mathrm{p}$               | `protons`                    |  HadP          |
 $\mathrm{n}$               | `neutrons`                   |  HadN          |
 $\pi$ (both signs)         | `pions`                      |                |
-$\pi^+$                    | `pi_plus`                   |  Pip           |
-$\pi^-$                    | `pi_minus`                  |  Pim           |
-$\mu$ (both signs and handedness)| `muons`               |                |
-$\mu^-_\mathrm{L}$         | `mu_minus_left`             |  MmL           |
-$\mu^-_\mathrm{R}$         | `mu_minus_right`            |  MmR           |
-$\mu^+_\mathrm{L}$         | `mu_plus_left`              |  MpL           |
-$\mu^+_\mathrm{R}$         | `mu_plus_right`             |  MpR           |
+$\pi^+$                    | `pi_plus`                    |  Pip           |
+$\pi^-$                    | `pi_minus`                   |  Pim           |
+$\mu$ (both signs and handedness)| `muons`                |                |
+$\mu^-_\mathrm{L}$         | `mu_minus_left`              |  MmL           |
+$\mu^-_\mathrm{R}$         | `mu_minus_right`             |  MmR           |
+$\mu^+_\mathrm{L}$         | `mu_plus_left`               |  MpL           |
+$\mu^+_\mathrm{R}$         | `mu_plus_right`              |  MpR           |
 $\nu$ (all flavors)        | `neutrinos`                  |                |
 $\nu_{\mu}$                | `muon_neutrinos`             |  Num           |
 $\bar{\nu}_\mu$            | `muon_anti_neutrinos`        |  NumA          |
@@ -36,15 +36,15 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | ${\dot{E}}_p$, $Q_{e^{\pm}}$                           |
-|Photo-pion production          | `photopion`      | $\\alpha_{\\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
+|Photo-pair production          | `bethe_heitler`  | ${\dot{E}}_p$, $Q_{e^{\pm}}$                                          |
+|Photo-pion production          | `photopion`      | $\\alpha_{\\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$            |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
-|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\\mu^\\pm}$, $Q_{\\nu_\\mu}$                      |
-|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^{\\pm}}$, $Q_{\\nu_\\mu}$, $Q_{\\nu_e}$         |
-|Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                |
+|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\\mu^\\pm}$, $Q_{\\nu_\\mu}$                  |
+|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^{\\pm}}$, $Q_{\\nu_\\mu}$, $Q_{\\nu_e}$     |
+|Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
 **Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
 
@@ -117,82 +117,78 @@ The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.
 
 ## Process switches
 
-Interaction channels can be switched on and off individually. For example, setting 
+Interaction channels can be switched on and off individually by means of binary switches. For example, setting 
 
 ```
 sim.process_electron_compton_cooling = 1
 ```
 
-switches on electron energy losses due to inverse Compton scattering. On the contrary, setting a process to `0` makes the solver skip the calculation of that process. This can be used for testing purposes, or to improve the code performance in cases where it is known that a given process is not relevant.
+switches on electron and positron energy losses due to inverse Compton scattering. On the contrary, setting a process to `0` makes the solver skip the calculation of that process. This can be used for testing purposes, or to improve the code performance in cases where it is known that a given process is not relevant.
 
-#### Synchrotron and inverse Compton scattering
+#### Switches for cooling and emission processes
 
-| Switch syntax                                    | Purpose                    | `particle` options           | `interaction` options.      |
-|----------------------------------                | ------------               | ------------------------     | ------------------           |   
-| `sim.process_<particle>_<interaction>`           | Master switch              | `electron`                   | `syn` (synchrotron)          |
-|----------------------------------                | ------------               | `proton`                     | `compton` (inverse Compton) |
-| `sim.process_<particle>_<interaction>_cooling`   | Switch for energy losses   | `pion`                       |                             |
-|----------------------------------                |----------------------------| `muon`                       |                             |  
-| `sim.process_<particle>_<interaction>_emission`  | Switch for photon emission |                              |                             |
-|----------------------------------                |----------------------------|------------------------------|------------------------|
-`sim.process_ssa`
-| `sim.optimize_compton`                           | Master switch for inverse Compton emission optimization   |-----|------|
-optimize_compton_target_grid", &SimulationManager::optimize_compton_target_grid, "e-/+ inv. Compton kernel optimisation: 1=full target grid, 2=every 2nd target grid point");
-`sim.optimize_compton_emission_grid` | "e-/+ inv. Compton kernel optimisation: 1=full photon out grid, 2=every 2nd photon grid point + interpolation");
-`sim.optimize_compton_target_emax` | "e-/+ inv. Compton kernel optimisation: max. target photon energy.\nDefault:  -XI=280 -> approx. m_e*c^2");
-`sim.optimize_compton_emission_emin` | "e-/+ inv. Compton kernel optimisation: min. out. photon energy to include in IC calculation.\nDefault:  100");
-#### Bethe-Heitler,
+Process | Switch                                    | Default value |
+|----------------------------------|----------------------------|------------------------------|
+| Synchrotron| `sim.process_<particle>_syn`                     | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon`  
+| Inverse Compton| `sim.process_<particle>_compton`             | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Photon-photon pair production | `sim.process_annihilation`    | `1` | 
+| Bethe-Heitler pair production | `sim.process_bethe_heitler`   | `1` |   
+| Photopion production | `sim.process_photopion`   | Switch for energy losses   | `1` |                         
+| Proton-proton interactions | `sim.process_pp`  | `1` |
 
-| Switch syntax                                    | `particle`           | `interaction`               | Purpose                |
-|                                                  | `bethe_heitler` (proton+photon -> proton+pairs) |   |
-|                                                  | `pp` (proton+proton -> pions+...)               |   |
+For every master switch listed above, there is an additional `_cooling` switch for energy losses and a `_emission` switch for photon emission.
+
+For example, by setting
+
+```
+sim.process_muon_syn_cooling = 1
+sim.process_muon_syn_cooling_cooling = 1
+sim.process_muon_syn_cooling_emission = 0
+```
+
+we tell the solver to account for muon energy losses due to synchrotron, but to ignore the resulting photon emission.
+
+#### Switches for other physics processes
+
+| Process | Switch                                    | Default value (0/1) |
+|----------------------------|----------------------------|------------------------------|
+| Phsyical escape | `sim.process_escape`                     | `1` (escape rate depends on escape timescale and escape fractions)  
+| Volume expansion | `sim.process_expansion`             | `1` (expansion rate depends on expansion timescale) |
+| Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    | `1` ((cooling rate depends on expansion timescale) | 
+| Pion decay | `sim.process_pion_decay`   | `1` (necessary for neutrino emission) |   
+| Muon decay | `sim.process_muon_decay`   | `1` (necessary for neutrino emission) |     
+| Synchrotron self-absorption | `sim.process_ssa` | `1` |
+| Include quantum synchrotron regime | `sim.process_quantum_syn` | `0` (only relevant for strong magnetic fields) |
+
+#### Switches for performance optimization
+
+| Optimized process                | Switch                      | Input                | Default value  | Description  |
+|----------------------------|----------------------------|------------------------------|-------|----------|
+| Inverse Compton emission | `sim.optimize_compton`                 | `0` (off) / `1` (on) | `1`            | Skip every second energy bin of target photons and emitted photons; neglect target photons with energy above the electron mass; limit minimum energy of emitted photons |
+| Photon-photon pair production    | `sim.optimize_annihilation_pair_emission` | `0` (off) / `1` (on) | `0` | Use 7-bin approximation for emitted pairs |
+| Bethe-Heitler pair production            | `sim.optimize_bethe_heitler`      | `0` (off) / `1` (on) | `0` | Skip every second energy bin of emitted pairs; neglect target photons with energy above the electron mass; limit minimum energy of interacting protons. |
+| Photopion production                | `sim.optimize_photopion` | `0` (off) / `1` (on) | `0`  | Skip every second energy bin of target photons and emitted photons; neglect target photons with energy above the electron mass |
+
+As we can see, by default inverse Compton optimization is turned on because it works robustly under a variety of different conditions. In order to further reduce computing time other optimizewrs may be also switched on, in which case it is genreally advised to test the results for accuracy.
+
+#### Physics parameters of proton-proton interactions
+
+ Switch                      | Input                | Default value  | Description  |
+|----------------------------|------------------------------|-------|----------|
+| `sim.pp_transition_energy_to_delta_approx` | E [GeV] | `100` | Proton energy below which the delta approximation is used  |
+| `sim.pp_model_charged_pions`               | `0` (SIBYLL)/ `1` (QGSJET) | `0` | Model underlying charged pions from pp interactions        |
+| `sim.pp_model_neutral_pions`               | `0` (SIBYLL)/ `1` (QGSJET)/ `2` (Geant4)/ `3` (Pythia8) | `0` | Model underlying neutral pions from pp interactions        |
 
 
-|                                                  | 
-|                                                  | 
-|                                                  |                        |
 
+#### Other switches
 
+| Process | Switch                                             | Default value (0/1) |
+| ------- | ---------------------------------------------------| ------------- |
+| Trace photon components separately | `sim.process_parse_sed` | `0` |
+| Set to 0 to turn off all proton-related processes | `sim.process_hadronic` | `1` | 
+| Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` | '0' |
 
-
-
-
-process_parse_sed
-process_hadronic
-process_merge_positrons_into_electrons
-process_escape
-process_expansion
-process_adiabatic_coolingz
-
-
-process_secondary_decay
-process_pion_decay
-process_muon_decay
-process_annihilation
-process_annihilation_photon_loss
-process_annihilation_emission
-process_annihilation_emission_8bin
-process_bethe_heitler
-process_bethe_heitler_emission
-process_bethe_heitler_emission_fast
-bethe_heitler_fast_out_electron_grid
-bethe_heitler_fast_incoming_protons_min
-bethe_heitler_fast_target_photon_min
-process_bethe_heitler_cooling
-process_photopion
-process_photopion_emission
-process_photopion_cooling
-process_photopion_photon_loss
-process_photopion_fast
-photopion_fast_target_photon_grid
-photopion_fast_target_photon_max
-process_pp
-process_pp_cooling
-process_pp_emission
-process_pp_emission_pi0_into_cascade
-pp_cascade_parameterisation
-pp_pi0_direct_parameterisation
-pp_transition_to_delta
 
 ### Accessing the particle distributions
 
