@@ -223,7 +223,7 @@ Additionally, by switching on `sim.process_parse_sed=1` before the beginning of 
 
 | Command | `<particle>` options   | `<process>` options | 
 |---------|---------------------|---------------------|
-| io.get_photons_<particle>_<process>() | `injected_electrons`, <br />`annihilation_pairs`, <br />`bethe_heitler_pairs`, <br />`photo_meson_pairs`, <br />`pions`, <br />`muons` | `syn` (synchrotron), <br />`compton` (inverse Compton), <br />`syn_compton` (sum of both) |
+| `io.get_photons_<particle>_<process>()` | `injected_electrons`, <br />`annihilation_pairs`, <br />`bethe_heitler_pairs`, <br />`photo_meson_pairs`, <br />`pions`, <br />`muons` | `syn` (synchrotron), <br />`compton` (inverse Compton), <br />`syn_compton` (sum of both) |
 |`io.get_photons_pi0_decay()` |      -   | -     | 
 
 For example, by calling
