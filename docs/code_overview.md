@@ -155,9 +155,9 @@ We here collect the main switches, a further detailed list can be found [on this
 
 |Process | Switch                              | Value | Default |
 |----------------------------------|------------|---------------|----|
-| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,\
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />
                                                                                         `0` for `pion` and `muon` |
-| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,\ 
+| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br /> 
                                                                                         `0` for `pion` and `muon` |
 | Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
 | Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
