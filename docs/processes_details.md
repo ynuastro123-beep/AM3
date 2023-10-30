@@ -1,5 +1,10 @@
 (sec_list_of_switches)=
 # List of switches
+
+$$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)$$.
+
+
+
 The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes in much detail.
 
 
