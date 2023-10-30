@@ -5,26 +5,28 @@ AM3 calculates the time-dependent evolution of the following particle species, a
 |Particle                  | Designation in Python methods   |Internal C++ designation|
 | -------------            | ---------                       | -----------            |
 $\gamma$                   | `photons`                    |  LepG          |
-$\mathrm{e}^+$ and $\mathrm{e}^-$ | `pairs`               |                |
-$\mathrm{e}^-$             | `electrons`                  |  LepE          |
-$\mathrm{e}^+$             | `positrons`                  |  LepP          |
-$\mathrm{p}$               | `protons`                    |  HadP          |
-$\mathrm{n}$               | `neutrons`                   |  HadN          |
+$\text{e}^+$ and $\text{e}^-$ | `pairs`               |                |
+$\text{e}^-$             | `electrons`                  |  LepE          |
+$\text{e}^+$             | `positrons`                  |  LepP          |
+$\text{p}$               | `protons`                    |  HadP          |
+$\text{n}$               | `neutrons`                   |  HadN          |
 $\pi$ (both signs)         | `pions`                      |                |
 $\pi^+$                    | `pi_plus`                    |  Pip           |
 $\pi^-$                    | `pi_minus`                   |  Pim           |
 $\mu$ (both signs and handedness)| `muons`                |                |
-$\mu^-_\mathrm{L}$         | `mu_minus_left`              |  MmL           |
-$\mu^-_\mathrm{R}$         | `mu_minus_right`             |  MmR           |
-$\mu^+_\mathrm{L}$         | `mu_plus_left`               |  MpL           |
-$\mu^+_\mathrm{R}$         | `mu_plus_right`              |  MpR           |
+$\mu^-_\text{L}$         | `mu_minus_left`              |  MmL           |
+$\mu^-_\text{R}$         | `mu_minus_right`             |  MmR           |
+$\mu^+_\text{L}$         | `mu_plus_left`               |  MpL           |
+$\mu^+_\text{R}$         | `mu_plus_right`              |  MpR           |
 $\nu$ (all flavors)        | `neutrinos`                  |                |
 $\nu_{\mu}$                | `muon_neutrinos`             |  Num           |
 $\bar{\nu}_\mu$            | `muon_anti_neutrinos`        |  NumA          |
-$\nu_\mathrm{e}$           | `electron_neutrinos`         |  Nue           |
-$\bar{\nu}_\mathrm{e}$     | `electron_anti_neutrinos`    |  NueA          |
+$\nu_\text{e}$           | `electron_neutrinos`         |  Nue           |
+$\bar{\nu}_\text{e}$     | `electron_anti_neutrinos`    |  NueA          |
 
 The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
+
+$$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)$$.
 
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
@@ -141,7 +143,7 @@ A summary of the current parameter values can be produced by calling `rp.PrintPa
 
 ## Accessing the current particle density spectra
 
-The current particle density spectra can be accessed in the form of Numpy arrays in units of $\mathrm{cm}^{-3}$, using
+The current particle density spectra can be accessed in the form of Numpy arrays in units of $\text{cm}^{-3}$, using
 
 ```
 io.get_<particle>()
@@ -227,7 +229,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 
 As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
-$$t^{-1}_\mathrm{acc} (E) = \frac{\eta e c B}{E}$$
+$$t^{-1}_\text{acc} (E) = \frac{\eta e c B}{E}$$
 
 for a particle of energy $E$ and electric charge $e$ in a magnetic field $B$. The acceleration efficiency $\eta$ can be set through `rp.eta_Bohm_Lep` (for leptons) and `rp.eta_Bohm_Had` (for hadrons). From this, code-internally also the maximum energy can be determined, balancing losses and acceleration, using `sim.Estimate_MaximumLeptonEnergy()` and `sim.Estimate_MaximumProtonEnergy()`.
 
