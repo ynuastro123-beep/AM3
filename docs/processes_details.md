@@ -1,3 +1,4 @@
+(sec_list_of_switches)=
 # List of switches
 The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes in much detail. Below we give a full list of all switches available, which are attributes of a `SimulationManager` instance `sim`. 
 Note that some are *multiplicative switches* that may be used to turn off all aspects of a certain process.

@@ -8,7 +8,7 @@ Due to library dependencies we stronlgy recommend compiling and using in the sam
 This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same python environment. 
 The latter can be realised by creating a fixed conda environment 
 
-## Prerequisites:
+## Prerequisites
 
 1. python3
     - pybind11: install e.g. through conda `sudo conda install pybind11`
@@ -18,7 +18,7 @@ The latter can be realised by creating a fixed conda environment
 
 3. make
 
-## Making AM3:
+## Making AM3
 
 1. Adjust the paths in the makefile
 
@@ -33,7 +33,7 @@ The latter can be realised by creating a fixed conda environment
     in the relative folder  `libpython/lib/pybind_am3.so`
 
 
-## Importing the library in python:
+## Importing the library in python
 
 In order to use the library add its path `$YOUR_PATH_TO_AM3/libpython/lib` (where `$YOUR_PATH_TO_AM3` should be replaced with the directory where you store AM3) to your `PYTHONPATH`. This can be done by running in a terminal
 

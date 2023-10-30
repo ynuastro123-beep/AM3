@@ -75,13 +75,17 @@ The AM3 Python interface communicates with five classes of the underlying C++ st
 
 AM3 works with four different energy grids, all equally spaced in logarithmic space (base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
 
-* **Photon grid.** Access in eV with `io.get_egrid_photons()`. <br /> Default: 620 bins, from 85 MHz up to 270~EeV.
+* **Photon grid.** Access in eV with `io.get_egrid_photons()`.\
+  Default: 620 bins, from 85 MHz up to 270~EeV.
 
-* **"Leptonic" grid (electrons and positrons).** Access values in eV with `io.get_egrid_lep()`. <br /> Default: 340 bins, from $m_e c^2$ up to 270 EeV.
+* **"Leptonic" grid (electrons and positrons).** Access values in eV with `io.get_egrid_lep()`.\
+  Default: 340 bins, from $m_e c^2$ up to 270 EeV.
 
-* **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`. <br /> Default: 314 bins, from $m_pc^2$ up to 40 ZeV or 40,000 EeV.
+* **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`.\
+  Default: 314 bins, from $m_pc^2$ up to 40 ZeV or 40,000 EeV.
 
-* **"Neutrino" grid.** Access values in eV with `io.get_egrid_neutrinos()`. <br /> Default: 464 bins, from 300 eV up to 39 ZeV.
+* **"Neutrino" grid.** Access values in eV with `io.get_egrid_neutrinos()`.\
+  Default: 464 bins, from 300 eV up to 39 ZeV.
 
 ### Optimizing the energy grids in the C++ source code
 
@@ -89,7 +93,8 @@ To optimize performance or memory consumption, the default energy grids can be s
 
 The sizes of the energy grids are given by parameters defined in `include/AM3/global_defs.h`, as follows:
 
-* Photon grid: `electron_mass * c**2 * exp((XI + i) * D_X)`, with `0 <= i < NBINS_PHO`. <br />The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
+* Photon grid: `electron_mass * c**2 * exp((XI + i) * D_X)`, with `0 <= i < NBINS_PHO`.\
+  The `XI` parameter, which is a negative integer, determines the origin of the photon grid compared to the origin of the electron grid, which is fixed to $m_e$;
 
 * "Leptonic" grid: `electron_mass * c**2 * exp(i * D_X)`, with `0 <= i < NBINS_PHO + XI`.
 
@@ -103,17 +108,35 @@ The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.
 
 ## Simulation parameters
 
-* **Escape timescale, `rp.escape_timescale`.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*. <br />Access current value in seconds with `io.get_escape_timescale()`.<br />It should be set before the beginning of the simulation with `io.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime.<br />**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
+* **Escape timescale, `rp.escape_timescale`.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*.\
+Access current value in seconds with `io.get_escape_timescale()`.\
+It should be set before the beginning of the simulation with `io.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
+**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
 
-* **Escape fraction `rp.escape_fraction_<particle>`,** where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.<br />The absolute rate of physical escape of each particle species is given in $s^{-1}$ by `1/(rp.escape_timescale * rp.escape_fraction_<particle>)`.<br />Access current value in seconds with `io.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds. <br />This may be adjusted before the beginning of the simulation with `io.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.<br />Alternatively, the functions `io.set_escape_fraction_charged_particles(fraction)`and `io.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
+* **Escape fraction `rp.escape_fraction_<particle>`,** where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.\
+  The absolute rate of physical escape of each particle species is given in $s^{-1}$ by `1/(rp.escape_timescale * rp.escape_fraction_<particle>)`.\
+  Access current value in seconds with `io.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.\
+  This may be adjusted before the beginning of the simulation with `io.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.\
+  Alternatively, the functions `io.set_escape_fraction_charged_particles(fraction)`and `io.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
 
-* **Expansion timescale, `rp.expansion_timescale`.** This affects *(1)* the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; *(2)* energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma. <br />Access current value in seconds with `io.get_expansion_timescale()`.<br />It should be set before the beginning of the simulation with `io.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime. <br />**Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
+* **Expansion timescale, `rp.expansion_timescale`.** This affects *(1)* the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; *(2)* energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma.\
+  Access current value in seconds with `io.get_expansion_timescale()`.\
+  It should be set before the beginning of the simulation with `io.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
+  **Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
 
-- **Magnetic field strength, `rp.mag_field`.** This magnetic field is considered homogeneous and isotropic.<br />Access current value in gauss using `io.get_mag_field()`.<br />It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
+- **Magnetic field strength, `rp.mag_field`.** This magnetic field is considered homogeneous and isotropic.\
+  Access current value in gauss using `io.get_mag_field()`\
+  It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
 
-- **Density of target protons for pp interactions, `rp.pp_target_proton_density`**. This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`sim.process_pp=1`, see switch section below).<br />Access current value in protons per cubic centimeter using `io.get_pp_target_proton_density()` (default: 0.0).<br />If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `io.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
+- **Density of target protons for pp interactions, `rp.pp_target_proton_density`**. This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`sim.process_pp=1`, see switch section below).\
+  Access current value in protons per cubic centimeter using `io.get_pp_target_proton_density()` (default: 0.0).\
+  If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `io.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
 
-* **Time step of the numerical solver, `rp.dt`.** This controls the precision of the solver in the time domain.<br />Access current value in seconds with `io.get_solver_time_step()`.<br />The default value is a rather conservative `1e-3 * rp.escape_timescale`.<br />It may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.<br />For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
+* **Time step of the numerical solver, `rp.dt`.** This controls the precision of the solver in the time domain.\
+  Access current value in seconds with `io.get_solver_time_step()`.\
+  The default value is a rather conservative `1e-3 * rp.escape_timescale`.\
+  It may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.\
+  For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
 
 * A summary of the current parameter values can be produced by calling `rp.PrintParams()`.
 
@@ -126,16 +149,19 @@ sim.process_electron_compton_cooling = 1
 ```
 
 switches on electron and positron energy losses due to inverse Compton scattering. On the contrary, setting a process to `0` makes the solver skip the calculation of that process. This can be used for testing purposes, or to improve the code performance in cases where it is known that a given process is not relevant.
+We here collect the main switches, a further detailed list can be found [on this page](sec_list_of_switches).
 
 #### Switches for energy loss and secondary emission
 
 |Process | Switch                              | Value | Default |
 |----------------------------------|------------|---------------|----|
-| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
-| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,\
+                                                                                        `0` for `pion` and `muon` |
+| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,\ 
+                                                                                        `0` for `pion` and `muon` |
 | Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
 | Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
-| Photopion production | `sim.process_photopion`   | `0` (off)/<br />`1` (on)   |`1` |                         
+| Photopion production | `sim.process_photopion`   | `0` (off)/`1` (on)   |`1` |                         
 | Proton-proton interactions | `sim.process_pp`  |`0` (off) / `1` (on) | `1` |
 
 For every master switch listed above, there is an additional `_cooling` switch for energy losses and a `_emission` switch for photon emission.
