@@ -36,7 +36,7 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | ${\dot{E}}_p$, $Q_{e^{\pm}}$                                          |
+|Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                          |
 |Photo-pion production          | `photopion`      | $\\alpha_{\\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$            |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
@@ -155,10 +155,8 @@ We here collect the main switches, a further detailed list can be found [on this
 
 |Process | Switch                              | Value | Default |
 |----------------------------------|------------|---------------|----|
-| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />
-                                                                                        `0` for `pion` and `muon` |
-| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br /> 
-                                                                                        `0` for `pion` and `muon` |
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br /> `0` for `pion` and `muon` |
 | Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
 | Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
 | Photopion production | `sim.process_photopion`   | `0` (off)/`1` (on)   |`1` |                         
