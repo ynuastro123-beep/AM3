@@ -247,8 +247,8 @@ The possible <particle> and <process> terms are listed below.
 
 |----------------------|---------------------|------------|
 | `<particle>` options | `<process>` options | Definition |
-|======================|=====================|============|
-| `photon`             | `ssa`               | Attenuation due to synchrotron self-absorption |
+|----------------------|---------------------|------------|
+| `photon`             | `ssa`               | Attenuation due to synchrotron self\-absorption |
 |                      | `compton`           | Upscattering due to inverse Compton |
 |                      | `escape`            | Physical escape |
 |                      | `annihilation`      | Annihilation into pairs |
@@ -260,17 +260,17 @@ The possible <particle> and <process> terms are listed below.
 | `electron` | `syn` | Synchrotron interaction timescale |
 |            | `compton` | Inverse Compton interaction timescale |
 |            | `escape` | Sink timescale due to phsyical escape |
-|            | `emission_from_annihilation` | Pair emission from photon-photon annihilation |
-|            | `emission_from_bethe_heitler` | Pair emission from Bethe-Heitler |
+|            | `emission_from_annihilation` | Pair emission from photon\-photon annihilation |
+|            | `emission_from_bethe_heitler` | Pair emission from Bethe\-Heitler |
 |            | `emission_from_muon_decay` | Electron and positron emission from muon decay | 
 |            | `acceleration` | Acceleration timescale (see below) |
 |----------------------|---------------------|------------|
 | `proton`  | `syn` | Synchrotron interaction timescale |
 |           | `compton` | Inverse Compton interaction timescale |
 |           | `escape` | Sink timescale due to phsyical escape |
-|           | `bethe_heitler` | Proton Bethe-Heitler interaction |
+|           | `bethe_heitler` | Proton Bethe\-Heitler interaction |
 |           | `photopion` | Proton photopion interaction | 
-|           | `pp` | Proton-proton interactions |
+|           | `pp` | Proton\-proton interactions |
 |           | `acceleration` | Acceleration timescale (see below) | 
 |----------------------|---------------------|------------|
 | `pion`    | `syn` | Synchrotron interaction timescale
