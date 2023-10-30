@@ -77,7 +77,7 @@ The AM3 Python interface communicates with five classes of the underlying C++ st
 AM3 works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
 
 - **Photon grid.** Access in eV with `io.get_egrid_photons()`.\
-  Default: 620 bins, from 85 MHz up to 270~EeV.
+  Default: 620 bins, from 85 MHz up to 270 EeV.
 
 -  **"Leptonic" grid (electrons and positrons).** Access values in eV with `io.get_egrid_lep()`.\
   Default: 340 bins, from $m_e c^2$ up to 270 EeV.
