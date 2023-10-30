@@ -43,7 +43,7 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
 |Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                      |
-|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
+|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_{\mu}}$, $Q_{\nu_{e}}$           |
 |Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
 **Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
