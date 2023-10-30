@@ -133,7 +133,7 @@ switches on electron and positron energy losses due to inverse Compton scatterin
 | Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
 | Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
 | Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
-| Photopion production | `sim.process_photopion`   | `0` (off) / `1` (on)   |`0` (off) / `1` (on) | `1` |                         
+| Photopion production | `sim.process_photopion`   | `0` (off) / `1` (on)   |`1` |                         
 | Proton-proton interactions | `sim.process_pp`  |`0` (off) / `1` (on) | `1` |
 
 For every master switch listed above, there is an additional `_cooling` switch for energy losses and a `_emission` switch for photon emission.
