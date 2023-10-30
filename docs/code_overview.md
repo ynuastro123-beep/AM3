@@ -26,7 +26,7 @@ $\bar{\nu}_\mathrm{e}$     | `electron_anti_neutrinos`    |  NueA          |
 
 The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
 
-$$\partial_t n(E,t)=-\partial_E \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)$$.
+$$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)$$.
 
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
@@ -83,7 +83,7 @@ AM3 works with four different energy grids, all equally spaced in logarithmic sp
   Default: 340 bins, from $m_e c^2$ up to 270 EeV.
 
 - **"Hadronic" grid (protons, neutrons, pions, and muons).** Access  values in eV with `io.get_egrid_had()`.\
-  Default: 314 bins, from $m_pc^2$ up to 40 ZeV or 40,000 EeV.
+  Default: 314 bins, from $m_p c^2$ up to 40 ZeV or 40,000 EeV.
 
 -  **"Neutrino" grid.** Access values in eV with `io.get_egrid_neutrinos()`.\
   Default: 464 bins, from 300 eV up to 39 ZeV.
