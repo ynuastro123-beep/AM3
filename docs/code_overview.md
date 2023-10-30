@@ -129,12 +129,12 @@ switches on electron and positron energy losses due to inverse Compton scatterin
 
 |Process | Switch                              | Value | Default |
 |----------------------------------|------------|---------------|----|
-| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off)/<br />`1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
-| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off)/<br />`1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
-| Photon-photon pair production | `sim.process_annihilation`    |`0` (off)/<br />`1` (on) | `1` | 
-| Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off)/<br />`1` (on) | `1` |   
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
+| Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
+| Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
 | Photopion production | `sim.process_photopion`   | `0` (off)/<br />`1` (on)   |`1` |                         
-| Proton-proton interactions | `sim.process_pp`  |`0` (off)/<br />`1` (on) | `1` |
+| Proton-proton interactions | `sim.process_pp`  |`0` (off) / `1` (on) | `1` |
 
 For every master switch listed above, there is an additional `_cooling` switch for energy losses and a `_emission` switch for photon emission.
 
@@ -152,13 +152,13 @@ we tell the solver to account for muon energy losses due to synchrotron, but to 
 
 | Process | Switch                         | Values | Default |
 |----------------------------|------------------|-------------------|-------|
-| Phsyical escape | `sim.process_escape`                     |`0` (off)/<br />`1` (on) | `1` (Note: escape rate depends on escape timescale and escape fractions)  
-| Volume expansion | `sim.process_expansion`             |`0` (off)/<br />`1` (on) | `1` (Note: expansion rate depends on expansion timescale) |
-| Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    |`0` (off)/<br />`1` (on) | `1` (Note: cooling rate depends on expansion timescale) | 
-| Pion decay | `sim.process_pion_decay`   |`0` (off)/<br />`1` (on) | `1` (Note: necessary to estimate neutrino emission) |   
-| Muon decay | `sim.process_muon_decay`   |`0` (off)/<br />`1` (on) | `1` (Note: necessary to estiamte neutrino emission) |     
-| Synchrotron self-absorption | `sim.process_ssa` |`0` (off)/<br />`1` (on) | `1` |
-| Include quantum synchrotron regime | `sim.process_quantum_syn` |`0` (off)/<br />`1` (on) | `0` (Only relevant for strong magnetic fields) |
+| Phsyical escape | `sim.process_escape`                     |`0` (off) / `1` (on) | `1` (Note: escape rate depends on escape timescale and escape fractions)  
+| Volume expansion | `sim.process_expansion`             |`0` (off) / `1` (on) | `1` (Note: expansion rate depends on expansion timescale) |
+| Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    |`0` (off) / `1` (on) | `1` (Note: cooling rate depends on expansion timescale) | 
+| Pion decay | `sim.process_pion_decay`   |`0` (off) / `1` (on) | `1` (Note: necessary to estimate neutrino emission) |   
+| Muon decay | `sim.process_muon_decay`   |`0` (off) / `1` (on) | `1` (Note: necessary to estiamte neutrino emission) |     
+| Synchrotron self-absorption | `sim.process_ssa` |`0` (off) / `1` (on) | `1` |
+| Include quantum synchrotron regime | `sim.process_quantum_syn` |`0` (off) / `1` (on) | `0` (Only relevant for strong magnetic fields) |
 
 #### Switches for performance optimization
 
@@ -185,9 +185,9 @@ As we can see, by default inverse Compton optimization is turned on because it w
 
 | Process | Switch                            | Value | Default |
 | ------- | -------------------------------------------|---------------| ------------- |
-| Trace photon components separately | `sim.process_parse_sed` |`0` (off)/<br />`1` (on) | `0` |
-| Set to 0 to turn off all proton-related processes | `sim.process_hadronic` |`0` (off)/<br />`1` (on) | `1` | 
-| Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` |`0` (off)/<br />`1` (on) | `0` |
+| Trace photon components separately | `sim.process_parse_sed` |`0` (off) / `1` (on) | `0` |
+| Set to 0 to turn off all proton-related processes | `sim.process_hadronic` |`0` (off) / `1` (on) | `1` | 
+| Account for electrons and positrons separately (`0`) or together (`1`) | `sim.process_merge_positrons_into_electrons` |`0` (off) / `1` (on) | `0` |
 
 
 ## Accessing the particle distributions
