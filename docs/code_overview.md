@@ -245,8 +245,9 @@ io.get_t_<particle>_<process>() # array with timescales in seconds
 
 The possible <particle> and <process> terms are listed below.
 
++----------------------|---------------------|------------+
 | `<particle>` options | `<process>` options | Definition |
-| --------- | ------------------------------- | ----------------- |
++======================|=====================|============+
 | `photon`             | `ssa`               | Attenuation due to synchrotron self-absorption |
 |                      | `compton`           | Upscattering due to inverse Compton |
 |                      | `escape`            | Physical escape |
@@ -255,7 +256,7 @@ The possible <particle> and <process> terms are listed below.
 |                      | `emission_from_ic`  | Total inverse Compton emission timescale |
 |                      | `emission_from_pi0` | Total emission timescale from neutral pion decay |
 |                      | `photopion`         | Total emission timescale from photopion secondaries |
-| --------- | ------------------------------- | ----------------- |
++----------------------|---------------------|------------+
 | `electron` | `syn` | Synchrotron interaction timescale |
 |            | `compton` | Inverse Compton interaction timescale |
 |            | `escape` | Sink timescale due to phsyical escape |
