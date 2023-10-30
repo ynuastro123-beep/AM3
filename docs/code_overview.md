@@ -255,7 +255,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 |                      | `emission_from_ic`  | Total inverse Compton emission timescale |
 |                      | `emission_from_pi0` | Total emission timescale from neutral pion decay |
 |                      | `photopion`         | Total emission timescale from photopion secondaries |
-|----------------------|---------------------|------------|
+||||
 | `electron` | `syn` | Synchrotron interaction timescale |
 |            | `compton` | Inverse Compton interaction timescale |
 |            | `escape` | Sink timescale due to phsyical escape |
@@ -263,7 +263,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 |            | `emission_from_bethe_heitler` | Pair emission from Bethe\-Heitler |
 |            | `emission_from_muon_decay` | Electron and positron emission from muon decay | 
 |            | `acceleration` | Acceleration timescale (see below) |
-|----------------------|---------------------|------------|
+||||
 | `proton`  | `syn` | Synchrotron interaction timescale |
 |           | `compton` | Inverse Compton interaction timescale |
 |           | `escape` | Sink timescale due to phsyical escape |
@@ -271,12 +271,11 @@ The possible `<particle>` and `<process>` terms are listed below.
 |           | `photopion` | Proton photopion interaction | 
 |           | `pp` | Proton\-proton interactions |
 |           | `acceleration` | Acceleration timescale (see below) | 
-|----------------------|---------------------|------------|
+||||
 | `pion`    | `syn` | Synchrotron interaction timescale
 | `muon`    | `compton` | Inverse Compton interaction timescale
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `decay` | Sink timescale due to decay |
-|----------------------|---------------------|------------|
 
 As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
