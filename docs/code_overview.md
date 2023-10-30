@@ -36,14 +36,14 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                          |
-|Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$            |
+|Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
+|Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
 |Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
-|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                  |
-|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$     |
+|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                      |
+|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
 |Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
 **Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
