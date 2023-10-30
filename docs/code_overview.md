@@ -243,9 +243,8 @@ Interaction timescales can be accessed with the following syntax:
 io.get_t_<particle>_<process>() # array with timescales in seconds
 ```
 
-The possible <particle> and <process> terms are listed below.
+The possible `<particle>` and `<process>` terms are listed below.
 
-|----------------------|---------------------|------------|
 | `<particle>` options | `<process>` options | Definition |
 |----------------------|---------------------|------------|
 | `photon`             | `ssa`               | Attenuation due to synchrotron self\-absorption |
