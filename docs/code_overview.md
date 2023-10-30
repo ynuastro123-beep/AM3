@@ -151,7 +151,7 @@ we tell the solver to account for muon energy losses due to synchrotron, but to 
 #### Switches for other physics processes
 
 | Process | Switch                         | Values | Default |
-|----------------------------|----------------------------|---------------|-------|----------|
+|----------------------------|----------------------------|---------------|-------|
 | Phsyical escape | `sim.process_escape`                     |`0` (off) / `1` (on) | `1` (Note: escape rate depends on escape timescale and escape fractions)  
 | Volume expansion | `sim.process_expansion`             |`0` (off) / `1` (on) | `1` (Note: expansion rate depends on expansion timescale) |
 | Adiabatic cooling of charged particles | `sim.process_adiabatic_cooling`    |`0` (off) / `1` (on) | `1` (Note: cooling rate depends on expansion timescale) | 
