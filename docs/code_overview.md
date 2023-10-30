@@ -125,11 +125,11 @@ sim.process_electron_compton_cooling = 1
 
 switches on electron and positron energy losses due to inverse Compton scattering. On the contrary, setting a process to `0` makes the solver skip the calculation of that process. This can be used for testing purposes, or to improve the code performance in cases where it is known that a given process is not relevant.
 
-#### Switches for cooling and emission processes
+#### Switches for energy loss and secondary emission
 
 |Process | Switch                              | Possible values | Default value |
-|----------------------------------|----------------------------|------------------------------|
-| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon`  
+|----------------------------------|----------------------------|------------------------------|----|
+| Synchrotron| `sim.process_<particle>_syn`                     |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
 | Inverse Compton| `sim.process_<particle>_compton`             |`0` (off) / `1` (on) | `1` for `electron` and `proton`,<br />`0` for `pion` and `muon` |
 | Photon-photon pair production | `sim.process_annihilation`    |`0` (off) / `1` (on) | `1` | 
 | Bethe-Heitler pair production | `sim.process_bethe_heitler`   |`0` (off) / `1` (on) | `1` |   
