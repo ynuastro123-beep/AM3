@@ -264,7 +264,7 @@ The possible <particle> and <process> terms are listed below.
 |            | `emission_from_bethe_heitler` | Pair emission from Bethe-Heitler |
 |            | `emission_from_muon_decay` | Electron and positron emission from muon decay | 
 |            | `acceleration` | Acceleration timescale (see below) |
-| --------- | ------------------------------- | ----------------- |
++----------------------|---------------------|------------+
 | `proton`  | `syn` | Synchrotron interaction timescale |
 |           | `compton` | Inverse Compton interaction timescale |
 |           | `escape` | Sink timescale due to phsyical escape |
@@ -272,11 +272,12 @@ The possible <particle> and <process> terms are listed below.
 |           | `photopion` | Proton photopion interaction | 
 |           | `pp` | Proton-proton interactions |
 |           | `acceleration` | Acceleration timescale (see below) | 
-| --------- | ------------------------------- | ----------------- |
++----------------------|---------------------|------------+
 | `pion`    | `syn` | Synchrotron interaction timescale
 | `muon`    | `compton` | Inverse Compton interaction timescale
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `decay` | Sink timescale due to decay |
++----------------------|---------------------|------------+
 
 As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
@@ -338,9 +339,4 @@ io.set_powerlaw_injection_parameters_electrons(volume, # cm
 
 ```
 
-This can be performed at any time during the simulation, and it overwrites any injection of the same particle species previously defined using this method or using `io.set_injection_rate_<particle>()`.
-
-The parameters for the internal injection are stored in the `RunParams` class. For an object `rp` of that class, specify the total injection power density through `rp.p_in` [erg/cm$^3$s]. Then, `rp.FRACe` and `rp.FRACp` specify the fraction of that power density passed to electrons and protons. From this the normalisation constants are calculated. \
-The power-law indices and maximum/minimum/break energies are adjusted as follows:
-- Electrons: Use `rp.e_inj_Emin_eV`, `rp.e_inj_Emax_eV`, `rp.e_inj_Ebreak_eV` to specify the minimum, maximum and break energy (all in eV). Then `rp.e_inj_index` is the power-law index $p$ for power-law injection (or the low-energy index $p_1$ for broken power-law injection), `rp.e_inj_index_high` is the high-energy power-law index $p_2$ and `rp.e_inj_cutoff_steepness` the steepness of the exponential power-law cutoff ($A_\mathrm{cutoff}$ above).
-- Protons: Use `rp.p_inj_Emin_eV`, `rp.p_inj_Emax_eV`, `rp.p_inj_Ebreak_eV` to specify the minimum, maximum and break energy (all in eV). Then `rp.p_inj_index` is the power-law index $p$ for power-law injection (or the low-energy index $p_1$ for broken power-law injection), `rp.p_inj_index_high` is the high-energy power-law index $p_2$ and `rp.p_inj_cutoff_steepness` the steepness of the exponential power-law cutoff ($A_\mathrm{cutoff}$ above).
+This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `io.set_injection_rate_<particle>()`.
