@@ -241,22 +241,57 @@ $$ t^{-1}_\mathrm{acc} (\gamma) = \frac{\eta e B}{m c \gamma} $$
 
 for a particle of Lorentz factor $\gamma$, mass $m$, electric charge $e$ in a magnetic field $B$. The acceleration efficiency $\eta$ can be set through `rp.eta_Bohm_Lep` (for leptons) and `rp.eta_Bohm_Had` (for hadrons). From this, code-internally also the maximum energy can be determined, balancing losses and acceleration, using `sim.Estimate_MaximumLeptonEnergy()` and `sim.Estimate_MaximumProtonEnergy()`.
 
-## Particle injection 
+## Particle injection
 
-Arbitrary particle distributions may be injected by passing an input_array (in 1/cm$^3$s) to AM3, following the pattern
+To inject a given particle distribution, use the respective "set injection" methods of the I/O module:
 
-> io.set\_Edn\_dEdt\_ext\_ + \${Particle internal name} + (input_array)
+```
+io.set_injection_rate_<particle>(array_in_particle_number_per_second_per_cm3)
+```
 
-For example `io.set_Edn_dEdt_ext_HadP(input_array)`. Please ensure before that the array size is correct, no internal checks are implemented! \
-The corresponding get-functions follow the pattern 
+where `<particle>` represents one of the names provided at the beginning of this overview. Generic names like `pairs`, `muons`, and `pions` are not available here, since the specific species must be specified (e.g. `io.set_injection_rate_pi0`). The array size must correspond to the size of the energy grid of the respective species.
 
-> io.Edn\_dEdt\_ext\_ + \${Particle internal name}
+Injection rate arrays are initialized to zeros, and can be defined prior to the beginning of the time-dependent simulation and also at any point during the simulation. The current injection rates can be accessed through
 
-For example `io.Edn_dEdt_ext_HadP()`.
+```
+io.get_injection_rate_<particle>()
+```
+
+which returns an array containing the number of particles injected per cubic centimeter per second. This does not include injection due to particle interactions, but refers only to the injection rates set by the user.
+
+In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an eternal photon field, such as from a broad line region surrounding an AGN jet (see `examples/exaples_in_python/example_blazar_external_field.ipynb`). 
 
 ### Injection of protons and electrons in the form of template power-law spectra  
 
-The internal injection arrays are accessed through
+Additionally to the above-mentioned injeciton methods, cosmic-ray electrons and protons can also be injected in the form of a power-law spectrum by means of template functions:
+
+```
+io.set_powerlaw_injection_parameters_electrons(volume_in_cm3, 
+                                               injection_luminosity_in_erg_per_s,
+                                               emin_in_eV, 
+                                               ebreak_in_eV,
+                                               emax_in_eV,
+                                               index_below_break, 
+                                               index_above_break,
+                                               cutoff_steepness)
+```
+
+and similarly for protons. For example, to inject a simple $E^{-2}$ power-law proton spectrum from cold protons up to a PeV with a simple exponential cutoff, we would use
+
+```
+light_speed = 3e10 # cm/s
+volume = 4/3. * np.pi * (io.get_escape_timescale * light_speed) ** 3 # cm
+io.set_powerlaw_injection_parameters_electrons(volume, # cm
+                                               1e45,   # erg/s
+                                               1e9,    # eV
+                                               1e9,    # eV
+                                               1e15,   # eV
+                                               2.0,  
+                                               2.0,
+                                               1.0     # cutoff steepness
+                                               )
+
+```
 
 > io.Edn\_dEdt\_int\_ + \${Particle internal name}
 
