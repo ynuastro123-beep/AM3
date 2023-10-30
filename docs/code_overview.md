@@ -42,8 +42,8 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
-|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\\mu^\\pm}$, $Q_{\\nu_\\mu}$                  |
-|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^{\\pm}}$, $Q_{\\nu_\\mu}$, $Q_{\\nu_e}$     |
+|Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                  |
+|Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^\pm}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$     |
 |Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
 **Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
@@ -107,7 +107,7 @@ By manually changing the default values of `NINS_PHO`=620 and `XI`=-280 and then
 
 The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.1` between consecutive energy bins for all particle species. This value should **not** be changed.
 
-## Simulation parameters
+## Simulation parameters describing the source region
 
 -  **Escape timescale, `rp.escape_timescale`.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*.\
 Access current value in seconds with `io.get_escape_timescale()`.\
@@ -229,7 +229,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 
 As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
-$$ t^{-1}_\mathrm{acc} (E) = \frac{\eta e c B}{E} $$
+$$t^{-1}_\mathrm{acc} (E) = \frac{\eta e c B}{E}$$
 
 for a particle of energy $E$ and electric charge $e$ in a magnetic field $B$. The acceleration efficiency $\eta$ can be set through `rp.eta_Bohm_Lep` (for leptons) and `rp.eta_Bohm_Had` (for hadrons). From this, code-internally also the maximum energy can be determined, balancing losses and acceleration, using `sim.Estimate_MaximumLeptonEnergy()` and `sim.Estimate_MaximumProtonEnergy()`.
 
