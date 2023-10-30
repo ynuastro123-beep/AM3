@@ -1,6 +1,6 @@
 # Overview of AM3
 
-AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic magnetic field:
+AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
 
 |Particle                  | Designation in Python methods   |Internal C++ designation|
 | -------------            | ---------                       | -----------            |
@@ -26,7 +26,7 @@ $\bar{\nu}_\mathrm{e}$     | `electron_anti_neutrinos`    |  NueA          |
 
 The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
 
-$$ \partial_{t}n(E,t)=-\partial_{E} \dot{E}({E,t})n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) $$.
+$$ \partial_t n(E,t)=-\partial_E \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) $$.
 
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
