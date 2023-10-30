@@ -111,6 +111,8 @@ The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.
 
 - **Magnetic field strength, `rp.mag_field`.** This magnetic field is considered homogeneous and isotropic.<br />Access current value in gauss using `io.get_mag_field()`.<br />It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
 
+- **Density of target protons for pp interactions, `rp.pp_target_proton_density`**. This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`sim.process_pp=1`, see switch section below).<br />Access current value in protons per cubic centimeter using `io.get_pp_target_proton_density()` (default: 0.0).<br />If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `io.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
+
 * **Time step of the numerical solver, `rp.dt`.** This controls the precision of the solver in the time domain.<br />Access current value in seconds with `io.get_solver_time_step()`.<br />The default value is a rather conservative `1e-3 * rp.escape_timescale`.<br />It may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.<br />For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
 
 * A summary of the current parameter values can be produced by calling `rp.PrintParams()`.
@@ -275,7 +277,7 @@ The possible <particle> and <process> terms are listed below.
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `decay` | Sink timescale due to decay |
 
-As we can see above, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
+As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
 $$ t^{-1}_\mathrm{acc} (\gamma) = \frac{\eta e B}{m c \gamma} $$
 
@@ -291,7 +293,7 @@ io.set_injection_rate_<particle>(array_in_particle_number_per_second_per_cm3)
 
 where `<particle>` represents one of the names provided at the beginning of this overview. Generic names like `pairs`, `muons`, and `pions` are not available here, since the specific species must be specified (e.g. `io.set_injection_rate_pi0`). The array size must correspond to the size of the energy grid of the respective species.
 
-Injection rate arrays are initialized to zeros, and can be defined prior to the beginning of the time-dependent simulation and also at any point during the simulation. The current injection rates can be accessed through
+The current injection rates can be accessed through
 
 ```
 io.get_injection_rate_<particle>()
@@ -301,7 +303,9 @@ which returns an array containing the number of particles injected per cubic cen
 
 In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an eternal photon field, such as from a broad line region surrounding an AGN jet (see `examples/exaples_in_python/example_blazar_external_field.ipynb`). 
 
-### Injection of protons and electrons in the form of template power-law spectra  
+Injection rate arrays are initialized to zeros, and can be set prior to the beginning of the time-dependent simulation or at any point during the simulation. Once an injection spectrum is defined using the above method, an injection term is aded to the equations. Particles of that species will be injected into the system at the given rates at every time stap until the end of the simulation, or until the same method is called again with a different input. 
+
+### Injection of protons and electrons using template power-law spectra
 
 Additionally to the above-mentioned injeciton methods, cosmic-ray electrons and protons can also be injected in the form of a power-law spectrum by means of template functions:
 
@@ -316,7 +320,7 @@ io.set_powerlaw_injection_parameters_electrons(volume_in_cm3,
                                                cutoff_steepness)
 ```
 
-and similarly for protons. For example, to inject a simple $E^{-2}$ power-law proton spectrum from cold protons up to a PeV with a simple exponential cutoff, we would use
+and similarly for protons. For example, to inject a simple $E^{-2}$ power-law proton spectrum ranging from cold protons up to 1 PeV with a simple exponential cutoff, we would use
 
 ```
 light_speed = 3e10 # cm/s
@@ -333,37 +337,7 @@ io.set_powerlaw_injection_parameters_electrons(volume, # cm
 
 ```
 
-> io.Edn\_dEdt\_int\_ + \${Particle internal name}
-
-For example `io.Edn_dEdt_int_HadP()`. \
-Three different shapes for the internal injection (as a function of particle Lorentz factor $\gamma$) can be selected: 
-1. Mono-energetic injection: 
-
-    $$  
-    Q (\gamma) = 
-    \begin{cases} 
-    C & \text{if } \gamma_\mathrm{min} < \gamma < \gamma_\mathrm{max} \\ 
-    0  & \text{else} \end{cases} 
-    $$ 
-
-2. Power-law injection:
-
-    $$ 
-    Q(\gamma) = 
-    \begin{cases} 
-    C \gamma^{-p} \mathrm{exp}(A_\mathrm{cutoff} \, \gamma/ \gamma_\mathrm{max}) & \text{if } \gamma_\mathrm{min} < \gamma  \\
-    0 & \text{else} \end{cases} 
-    $$ 
-
-3. Broken power-law injection:
-
-    $$ 
-    Q(\gamma) = 
-    \begin{cases} 
-    C_1 \gamma^{-p_1} & \text{if } \gamma_\mathrm{min} < \gamma  < \gamma_\mathrm{break}\\
-    C_2 \gamma^{-p_2} \mathrm{exp}(A_\mathrm{cutoff} \, \gamma/ \gamma_\mathrm{max}) & \text{if } \gamma_\mathrm{break} < \gamma  \\
-    0 & \text{else} \end{cases} 
-    $$ 
+This can be performed at any time during the simulation, and it overwrites any injection of the same particle species previously defined using this method or using `io.set_injection_rate_<particle>()`.
 
 The parameters for the internal injection are stored in the `RunParams` class. For an object `rp` of that class, specify the total injection power density through `rp.p_in` [erg/cm$^3$s]. Then, `rp.FRACe` and `rp.FRACp` specify the fraction of that power density passed to electrons and protons. From this the normalisation constants are calculated. \
 The power-law indices and maximum/minimum/break energies are adjusted as follows:
