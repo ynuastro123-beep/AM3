@@ -26,7 +26,7 @@ $\bar{\nu}_\text{e}$     | `electron_anti_neutrinos`    |  NueA          |
 
 The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
 
-$$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)$$.
+$$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) \, .$$
 
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
@@ -74,7 +74,7 @@ The AM3 Python interface communicates with five classes of the underlying C++ st
 
 ## Energy Grids
 
-AM3 works with four different energy grids, all equally spaced in logarithmic space (base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
+AM3 works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). These grids are specified at the pre-compiler level and therefore cannot be changed once the AM3 shared library is compiled.
 
 - **Photon grid.** Access in eV with `io.get_egrid_photons()`.\
   Default: 620 bins, from 85 MHz up to 270~EeV.
@@ -229,7 +229,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 
 As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
 
-$$t^{-1}_\text{acc} (E) = \frac{\eta e c B}{E}$$
+$$t^{-1}_{\text{acc}} (E) = \frac{\eta e c B}{E}$$
 
 for a particle of energy $E$ and electric charge $e$ in a magnetic field $B$. The acceleration efficiency $\eta$ can be set through `rp.eta_Bohm_Lep` (for leptons) and `rp.eta_Bohm_Had` (for hadrons). From this, code-internally also the maximum energy can be determined, balancing losses and acceleration, using `sim.Estimate_MaximumLeptonEnergy()` and `sim.Estimate_MaximumProtonEnergy()`.
 
