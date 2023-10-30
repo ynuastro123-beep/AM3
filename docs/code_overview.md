@@ -192,7 +192,7 @@ As we can see, by default inverse Compton optimization is turned on because it w
 
 ## Accessing the current particle density spectra
 
-The current particle density spectra can be accessed in the form of Numpy arrays in units of $\mathrm{cm}^{-3}$, using `io.get_<particle>()`, where `<particle>` represents one of the [Python particle designations](gttps://gitlab.desy.de/am3/am3/). Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.  
+The current particle density spectra can be accessed in the form of Numpy arrays in units of $\mathrm{cm}^{-3}$, using `io.get_<particle>()`, where `<particle>` represents one of the [Python particle designations](https://gitlab.desy.de/am3/am3/-/blob/main/docs/code_overview.md?plain=1#L5). Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.  
 
 The particle densities can also be set at any moment during runtime using `io.set_<particle>(array_particles_per_cm3)`. Note that this does not represent injection of particles, since it does not implement any source term in the equations. Instead, it spmply re-defines the density spectrum of a given particle species at the current time. For particle injection methods, see below. 
 
