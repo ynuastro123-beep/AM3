@@ -61,21 +61,20 @@ For proton-proton interactions, additional switches to select the interaction de
 
 | Switch                      | Value | Default | Description  |
 |----------------------------|-------------------|-------|----------|
-
-| Inverse Compton emission | 
+| Inverse Compton emission | | | | 
 |`sim.optimize_compton_emission_emin` | Gridpoint | 100 | Min. Grid point photon emission |
 |`sim.optimize_compton_emission_emax` | Gridpoint | 280 | Max. point photon emission |
 |`sim.optimize_compton_target_emax`   | Gridpoint | 280 | Max. Grid point target photon field |
 |`sim.optimize_compton_target_grid`	  | $k$         | 2 | Use every $k$-th bin of target photon field
 |`sim.optimize_compton`                 | `0` (off)/<br />`1` (on) | `1`            | All of the above with default values |
-| Photon-photon pair production    | 
+| Photon-photon pair production    |  | | | 
 |`sim.optimize_annihilation_pair_emission` | `0` (off)/<br />`1` (on) | `0` | Use 7-bin approximation for emitted pairs |
-| Bethe-Heitler pair production            | 
+| Bethe-Heitler pair production            |  | | | 
 | `sim.optimize_bethe_heitler_outgoing_pairs_grid` |$k$ | 2 | Skip every $k$-th energy bin of emitted pairs|
 | `sim.optimize_bethe_heitler_incoming_protons_min` | Gridpoint | 70 | Min. Grid point target photon field | 
 | `sim.optimize_bethe_heitler_target_photon_max` | Gridpoint | 280 | Max. Grid point target photon field | 
 | `sim.optimize_bethe_heitler`      | `0` (off)/<br />`1` (on) | `0` | All of the above with default values |
-| Photopion production   | 
+| Photopion production   |  | | | 
 | `sim.optimize_photopion_target_photon_grid` |$k$ | 2 | Skip every $k$-th energy bin of target photons|
 | `sim.optimize_photopion_target_photon_max` | Gridpoint | 280 | Max. Grid point target photon field | 
 | `sim.optimize_photopion` | `0` (off)/<br />`1` (on) | `0`  | All of the above with default values|
