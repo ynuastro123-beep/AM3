@@ -6,60 +6,67 @@ Here we provide a brief(!) overview of the different steps neccessary to set up 
 
 ```python
 import pybind_AM3 as am3
+import numpy as np
 ```
 
-### Initialize the data arrays and source parameters class
+### Initialize the data arrays and classes
 
 ```python
 dat = am3.AM3Arrays()
 rp = am3.RunParams()
-```
-
-### Set the source parameters
-
-```python
-
-rp.e_inj_Emin_eV = 1.e4
-rp.e_inj_Emax_eV = 1.e6
-rp.e_inj_index = 2.0
-
-rp.p_in = 1.e44 #erg/s/cm3
-rp.FRACe = 0.5
-rp.FRACp = 0.0
-rp.dt = 1.e-3 * 1.e16/3.e10
-rp.B_co = 0.1
-rp.t_esc = 1.e16/3.e10
-
-```
-
-### Intialize Physics Handler, Simulation manager and InputOutput
-
-``` python
 ph = am3.PhysicsHandler(rp, dat)
 sim= am3.SimulationManager(rp, ph)
 io = am3.IO(sim, rp, dat)
 ```
 
+### Set the source parameters
+
+```python
+c0 = 3.e10
+
+Radius = 1.e15 # cm
+Volume = 4/3*np.pi * Radius **3 # cm3
+Emin_e = 1.e4 # eV
+Emax_e = 1.e6 # eV
+Pjet = 1.e44 # erg/s
+Bfield = 0.1 # G
+
+
+io.set_electron_powerlaw_injection_parameters(Volume, 
+                                              Pjet,
+                                              Emin_e,
+                                              Emin_e,
+                                              Emax_e,
+                                              2.0,
+                                              2.0,
+                                              1.0)
+
+io.set_solver_time_step(1e-3 * Radius / c0)
+io.set_mag_field(Bfield)
+io.set_escape_timescale(Radius/c0)
+
+```
+
 ### Adjust the processes using switches 
 
 ```python
+io.set_verbosity_level(0) # Less printing at each timestep
+
+sim.process_electron_syn = 1 # electron synchrotron: ON
+sim.process_electron_compton = 1 # electron inverse Compton: ON
 
 sim.process_in = 1 # internal injection: ON
 sim.internal_inj_type = 1 #internal injection type: 1= power-law
 
-sim.process_esy = 1 # electron synchrotron: ON
+sim.process_annihilation = 0 # gamma-gamma annihilation: OFF
 
-sim.process_eic = 1 # electron inverse Compton: ON
+sim.process_escape = 1 # escape: ON
 
-sim.process_pair = 0 # gamma-gamma annihilation: OFF
-
-sim.process_es = 1 # escape: ON
-sim.escape_type = 1 # escape type: 1 = free-streaming for all particles
-
-sim.process_adi = 0 # adiabatic cooling: OFF
-sim.process_exp = 0 # volume expansion term: OFF
+sim.process_adiabatic_cooling = 0 # adiabatic cooling: OFF
+sim.process_expansion = 0 # volume expansion term: OFF
 
 sim.process_parse_sed = 1
+
 ```
 
 ### Initialise Kernels and clear particles

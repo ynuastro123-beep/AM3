@@ -1,3 +1,4 @@
+(code_overview)=
 # Overview of AM3
 
 AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
