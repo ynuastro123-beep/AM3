@@ -108,39 +108,53 @@ By manually changing the default values of `NINS_PHO`=620 and `XI`=-280 and then
 
 The logarithmic grid spacing, `D_X=0.1`, corresponds to a factor of `exp(0.1)=1.1` between consecutive energy bins for all particle species. This value should **not** be changed.
 
-## Simulation parameters describing the source region
+## Simulation Parameters
 
--  **Escape timescale, `rp.escape_timescale`.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*.\
-Access current value in seconds with `io.get_escape_timescale()`.\
-It should be set before the beginning of the simulation with `io.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
-**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
+|  Escape timescale, `rp.escape_timescale`<br />*This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles (see escape fractions below)*.|
+|----------------------|
+| Access current value in seconds with `io.get_escape_timescale()`.|
+| It should be set before the beginning of the simulation with `io.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime. |
 
--  **Escape fraction `rp.escape_fraction_<particle>`,** where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.\
-  The absolute rate of physical escape of each particle species is given in $s^{-1}$ by `1/(rp.escape_timescale * rp.escape_fraction_<particle>)`.\
-  Access current value in seconds with `io.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.\
-  This may be adjusted before the beginning of the simulation with `io.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.\
-  Alternatively, the functions `io.set_escape_fraction_charged_particles(fraction)`and `io.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
+**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation. 
 
--  **Expansion timescale, `rp.expansion_timescale`.** This affects *(1)* the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; *(2)* energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma.\
-  Access current value in seconds with `io.get_expansion_timescale()`.\
-  It should be set before the beginning of the simulation with `io.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
-  **Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
+| Escape fraction `rp.escape_fraction_<particle>`<br />*Here, `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.* |
+|----------------------|
+| The absolute rate of physical escape of each particle species is given in $s^{-1}$ by `1/(rp.escape_timescale * rp.escape_fraction_<particle>)`.|
+| Access current value in seconds with `io.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.|
+| This may be adjusted before the beginning of the simulation with `io.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.|
+|The functions `io.set_escape_fraction_charged_particles(fraction)`and `io.set_escape_fraction_neutral_particles(fraction)` can also be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.|
 
-- **Magnetic field strength, `rp.mag_field`.** This magnetic field is considered homogeneous and isotropic.\
-  Access current value in gauss using `io.get_mag_field()`\
-  It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
+| Expansion timescale, `rp.expansion_timescale` <br />*Physical expansion of the simulated region*|
+|----------------------|
+| Access current value in seconds with `io.get_expansion_timescale()`.|
+| It should be set before the beginning of the simulation with `io.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime.|
+  
+**Note 1:** The expansion timescale affects (a) the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; and (b) energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma.
 
-- **Density of target protons for pp interactions, `rp.pp_target_proton_density`**. This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`sim.process_pp=1`, see switch section below).\
-  Access current value in protons per cubic centimeter using `io.get_pp_target_proton_density()` (default: 0.0).\
-  If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `io.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
+**Note 2:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
 
-- **Time step of the numerical solver, `rp.dt`.** This controls the precision of the solver in the time domain.\
-  Access current value in seconds with `io.get_solver_time_step()`.\
-  The default value is a rather conservative `1e-3 * rp.escape_timescale`.\
-  It may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.\
-  For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
+| Magnetic field strength, `rp.mag_field` <br />*The magnetic field is considered homogeneous and isotropic.*|
+|----------------------|
+| Access current value in gauss using `io.get_mag_field()`|
+| It should be set before the beginning of the simulation with `io.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value.|
 
-A summary of the current parameter values can be produced by calling `rp.PrintParams()`.
+| Density of target protons, `rp.pp_target_proton_density` <br />*Density of target protons for pp interactions, assumed to be homogeneously distributed*|
+|----------------------|
+| Access current value in protons per cubic centimeter using `io.get_pp_target_proton_density()` (default: 0.0)|
+| If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `io.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.|
+
+**Note:** This parameter is only relevant when pp interactions are turned on (`sim.process_pp=1`, see switch section below).
+
+| Time step of the numerical solver, `rp.dt` <br />*This controls the precision of the solver in the time domain.*|
+|----------------------|
+| Access current value in seconds with `io.get_solver_time_step()`.|
+| The default value is a conservative `1e-3 * rp.escape_timescale`.|
+| This value may be adjusted before the beginning of the simulation  via `io.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.|
+
+**Note:** For a typical AGN simulation (see external field notebook under `examples`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems (see *Word of caution* section below)
+
+|`rp.PrintParams()` prints a summary of the current parameter values.|
+|------------|
 
 ## Accessing the current particle density spectra
 
@@ -289,3 +303,11 @@ io.set_powerlaw_injection_parameters_electrons(volume, # cm
 ```
 
 This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `io.set_injection_rate_<particle>()`.
+
+## Word of caution
+
+- **Radiation energy density.**: In principle, it is possible to reach a regime of catastrophically high radiation densities where the solver actually crashes due to numerical instability. The typical signature of this unstable regime is an exponential photon buildup followed by the replacement of densities and interaction rates with `nan`s. This may be triggered by high injection luminosities of cosmic-ray electrons, cosmic-ray protons, or external photons, coupled with a strong magnetic field, or a low escape rate that leads to unphysical particle pileup over time. **AM3 has no inbuilt sanity check for the selected simulation parameters, the injected particle rates, or the current radiation density levels. It is up to the user to verify at the end of the simulation that the densities and interaction rates are finite so as to confirm the validity of the predicted emission.**
+
+- **Solver time step.**: As discussed under *Simulation Parameters*, the timestep of the numerical solver can be adjusted by the user for efficiency purposes. For example, in the AGN simulaton provided under `examples/examples_in_python`, the system is optically thin and a timestep of 10% of the dynamical timescale was sufficient to capture even the fastest high-energy interactions. The numerical solver may not capture the process correctly if the time step selected is several orders of magnitude larger than the interaction timescales. Therefore, when simulating very optically thick environments, an adequately small time step has to be adopted by the user. **AM3 does not internally check the relationship between the selected solver time step and the interaction timescales, nor the potential innaccuracies that can arise from setting time steps that are too large.** It is up to the user to test the accuracy of the results by checking that the predicted emission spectrum remains the same when reducing the solver time step.
+
+- **Flexibility of the model.** One of the useful features of this release of AM3 is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM3 to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM3 team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is solely responsible for comprehensively testing and validating the code when applying it to their specific purpose.**
