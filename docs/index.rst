@@ -31,8 +31,8 @@ In this open-source release, we are making AM3 available with all its current fe
 If you use AM3 for you project, please cite 
 Klinger at el (in preparation)
 
-You want to contribute to AM3? Great! You will need to register for a DESY gitlab account. For this, go to `[gitlab.desy.de]<https://gitlab.desy.de/>`_ and select 'sign in with Helmholtz AAI'. Most (international) universities/science centers should be in the list, alternatively you can also register with your google account (by selecting 'google' from the list).
-Once your account is requested, send an email to `[gitlab.service@desy.de]<mailto:gitlab.service@desy.de>`_, asking to enable your account (potentially specifying that you wish to contribute to AM3). If you have issues with this, contact us through `[contact-am3@desy.de]<mailto:contact-am3@desy.de>`_.
+You want to contribute to AM3? Great! You will need to register for a DESY gitlab account. For this, go to `gitlab.desy.de <https://gitlab.desy.de/>`_ and select 'sign in with Helmholtz AAI'. Most (international) universities/science centers should be in the list, alternatively you can also register with your google account (by selecting 'google' from the list).
+Once your account is requested, send an email to `gitlab.service@desy.de <mailto:gitlab.service@desy.de>`_ , asking to enable your account (potentially specifying that you wish to contribute to AM3). If you have issues with this, contact us through `contact-am3@desy.de <mailto:contact-am3@desy.de>`_.
 
 
 (Inextensive) list of papers based on AM3:
