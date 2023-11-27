@@ -1,83 +1,105 @@
 # Running AM3
 
-Here we provide a brief(!) overview of the different steps neccessary to set up and run a simulation in AM3. We recommend looking at the Quickstart and the Detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work.
+Here we provide a brief(!) overview of the different steps neccessary to set up and run a simulation in AM3, using a simple leptonic case. We recommend looking at the Quickstart and the Detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work.
 
 ### Import the library
 
 ```python
-import pybind_AM3 as am3
+import sys
+sys.path.append("../../libpython/") # adjust this to point to your compiled library. 
+import am3lib as am3lib
 import numpy as np
 ```
 
-### Initialize the data arrays and classes
+### Initialize am3
 
 ```python
-dat = am3.AM3Arrays()
-rp = am3.RunParams()
-ph = am3.PhysicsHandler(rp, dat)
-sim= am3.SimulationManager(rp, ph)
-io = am3.IO(sim, rp, dat)
+am3 = am3lib.AM3()
 ```
 
+
+### Set the energy address
+
+Set photon energy grid to $10^{-6} -- 10^{22}$ eV ($10^3$ is the minimum of the neutrino grid, irrelevant for a leptonic scenario).
+
+```python
+am3.update_energy_grid(1e-6, 1e3, 1e22)
+```
+
+
 ### Set the source parameters
+
+Specifying the Radius of a spherical radiation zone, the injection power (in the comoving frame) and magnetic field. 
 
 ```python
 c0 = 3.e10
 
 Radius = 1.e15 # cm
 Volume = 4/3*np.pi * Radius **3 # cm3
-Emin_e = 1.e4 # eV
-Emax_e = 1.e6 # eV
 Pjet = 1.e44 # erg/s
 Bfield = 0.1 # G
 
 
-io.set_electron_powerlaw_injection_parameters(Volume, 
-                                              Pjet,
-                                              Emin_e,
-                                              Emin_e,
-                                              Emax_e,
-                                              2.0,
-                                              2.0,
-                                              1.0)
+am3.set_mag_field(Bfield)
+am3.set_escape_timescale(Radius/c0)
+am3.set_solver_time_step(1e-2 * Radius/c0)
 
-io.set_solver_time_step(1e-3 * Radius / c0)
-io.set_mag_field(Bfield)
-io.set_escape_timescale(Radius/c0)
+```
 
+### Set injection
+
+Inject a simple single power law distribution of electrons.
+
+```python
+am3.set_powerlaw_injection_parameters_electrons(
+    Volume, 
+    Pjet,
+    2. * m_e_GeV * 1e9, # power-law minimum Lorentz factor of electrons: 2
+    2. * m_e_GeV * 1e9, # repeat minimum Lorentz factor to make broken power law a single power law
+    1.e3 * m_e_GeV * 1e9, # power-law minimum Lorentz factor of electrons: 1000
+    2.0, # power law index of electrons
+    2.0, # repeat power law index of electrons to make broken power law a single power law
+    1.0) # simple exponential cutoff
 ```
 
 ### Adjust the processes using switches 
 
 ```python
-io.set_verbosity_level(0) # Less printing at each timestep
+# excape
+am3.set_process_escape(1)
 
-sim.process_electron_syn = 1 # electron synchrotron: ON
-sim.process_electron_compton = 1 # electron inverse Compton: ON
+# expansion related
+am3.set_process_adiabatic_cooling(0)
+am3.set_process_expansion(0)
 
-sim.process_in = 1 # internal injection: ON
-sim.internal_inj_type = 1 #internal injection type: 1= power-law
+# synchrotron
+am3.set_process_electron_syn(1)
+am3.set_process_ssa(1)
 
-sim.process_annihilation = 0 # gamma-gamma annihilation: OFF
+# inverse Compton
+am3.set_process_electron_compton(1)
 
-sim.process_escape = 1 # escape: ON
+# pair production (gamma+gamma -> e- + e+)
+am3.set_process_annihilation(1)
 
-sim.process_adiabatic_cooling = 0 # adiabatic cooling: OFF
-sim.process_expansion = 0 # volume expansion term: OFF
 
-sim.process_parse_sed = 1
+# parse SED by components
+am3.set_process_parse_sed(1)
 
 ```
 
-### Initialise Kernels and clear particles
+### Initialise Kernels and clear particle arrays
+
+The Kernels are pre-computed for each run, accounting for the specified processes and grids.
 
 ```python
-sim.InitKernels()
-sim.Clear_Particles()
+am3.init_kernels()
+am3.clear_particle_densities()
 ```
 
 ### Evolve one timestep
 
+Now evolve the system by the time-step defined above (in s). 
 ```python
-sim.EvolveStep()
+am3.evolve_step()
 ```
