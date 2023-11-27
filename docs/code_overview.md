@@ -89,7 +89,7 @@ The proton, neutron, pion and muon grid has a minimum energy of $1$ GeV (corresp
 
 For all grids, the grid length may be accessed with  `am3.get_grid_size_<grid_type>`, and the conversion between eV and the grid index with `am3.eV_to_<grid_type>_grid_index`, where `<grid_type>` can again be `photons`, `lep`, `had` and `neutrinos`.
 
-## Simulation parameters describing the source region
+## Simulation Parameters
 
 -  **Escape timescale $t_\mathrm{esc}$.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*.\
 Access current value in seconds with `am3.get_escape_timescale()`.\
@@ -270,9 +270,25 @@ am3.set_powerlaw_injection_parameters_electrons(volume, # cm
 
 ```
 
+<<<<<<< HEAD
 This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`.
 
 
 ## Profile timing
 
 If you want to measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`. 
+=======
+This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `io.set_injection_rate_<particle>()`.
+
+## Word of caution
+
+- **Radiation energy density.**: In principle, it is possible to reach a regime of catastrophically high radiation densities where the solver actually crashes due to numerical instability. The typical signature of this unstable regime is an exponential photon buildup followed by the replacement of densities and interaction rates with `nan`s. This may be triggered by high injection luminosities of cosmic-ray electrons, cosmic-ray protons, or external photons, coupled with a strong magnetic field, or a low escape rate that leads to unphysical particle pileup over time. **AM3 has no inbuilt sanity check for the selected simulation parameters, the injected particle rates, or the current radiation density levels. It is up to the user to verify at the end of the simulation that the densities and interaction rates are finite so as to confirm the validity of the predicted emission.**
+
+<br>
+
+- **Solver time step.**: As discussed under *Simulation Parameters*, the timestep of the numerical solver can be adjusted by the user for efficiency purposes. For example, in the AGN simulaton provided under `examples/examples_in_python`, the system is optically thin and a timestep of 10% of the dynamical timescale was sufficient to capture even the fastest high-energy interactions. The numerical solver may not capture the process correctly if the time step selected is several orders of magnitude larger than the interaction timescales. Therefore, when simulating very optically thick environments, an adequately small time step has to be adopted by the user. **AM3 does not internally check the relationship between the selected solver time step and the interaction timescales, nor the potential innaccuracies that can arise from setting time steps that are too large. It is up to the user to test the accuracy of the results, for example by checking that the predicted emission spectrum remains the same when a smaller solver time step is selected.**
+
+<br>
+
+- **Flexibility of the model.** One of the useful features of this release of AM3 is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM3 to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM3 team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is solely responsible for comprehensively testing and validating the code when applying it to their specific purpose.**
+>>>>>>> 4b381fc5f87565581773e46e7dc24ae638159476
