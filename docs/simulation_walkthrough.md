@@ -1,6 +1,6 @@
 # Running AM3
 
-Here we provide a brief(!) overview of the different steps neccessary to set up and run a simulation in AM3, using a simple leptonic case. We recommend looking at the Quickstart and the Detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work.
+Here we provide a brief(!) overview of the different steps neccessary to set up and run a simulation in AM3, using a simple leptonic case. We recommend looking at the quickstart and the detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work and providing examples of how to use the switches.
 
 ### Import the library
 
@@ -18,7 +18,7 @@ am3 = am3lib.AM3()
 ```
 
 
-### Set the energy address
+### Set the energy grids
 
 Set photon energy grid to $10^{-6} -- 10^{22}$ eV ($10^3$ is the minimum of the neutrino grid, irrelevant for a leptonic scenario).
 
@@ -66,25 +66,28 @@ am3.set_powerlaw_injection_parameters_electrons(
 
 ```python
 # excape
-am3.set_process_escape(1)
+am3.set_process_escape(1) # Escape of all aprticles on the escape timescale
 
 # expansion related
-am3.set_process_adiabatic_cooling(0)
-am3.set_process_expansion(0)
+am3.set_process_adiabatic_cooling(0) # No adiabatic cooling
+am3.set_process_expansion(0) # No volume dilution due to expansion
 
 # synchrotron
-am3.set_process_electron_syn(1)
-am3.set_process_ssa(1)
+am3.set_process_electron_syn(1) # Electron synchrotron emission and cooling on
+am3.set_process_ssa(1) # Electron Synchrotron Self-Absorption on
 
 # inverse Compton
-am3.set_process_electron_compton(1)
+am3.set_process_electron_compton(1) # Electron inverse Compton on
 
 # pair production (gamma+gamma -> e- + e+)
-am3.set_process_annihilation(1)
+am3.set_process_annihilation(1) 
 
 
 # parse SED by components
 am3.set_process_parse_sed(1)
+
+# switch off all  hadronic processs
+am3.set_process_hadronic(0)
 
 ```
 

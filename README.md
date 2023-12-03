@@ -41,12 +41,12 @@ Once your account is requested, send an email to [gitlab.service@desy.de](mailto
     - Pip
 
 2. If compiling and running from Python: 
-    - C++11 or above
-    - gsl library for mathematical special functions in C++ (`sudo apt install libgsl-dev`)
+    - C++11 or aove compiler & make (e.g. `sudo apt install make` and  `sudo apt install gcc-c++` using apt)
+    - gsl library for mathematical special functions in C++ (e.g. `sudo apt install libgsl-dev libgsl` using apt)
     - eigen library for matrix operations (currently included in the repo)
     - Python 3.x
-    - pybind11
-    - numpy
+    - pybind11 (e.g. `conda install pybind11` using conda)
+    - numpy (e.g. `conda install numpy` using numpy)
 
 Running directly in AM3s native language C++ is also possible, removing the requirements of \[Python 3.x, pybind11, numpy \] from the above list.
 

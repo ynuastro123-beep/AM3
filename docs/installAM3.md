@@ -2,21 +2,23 @@
 
 AM3 can be installed either through docker or by compiling the code yourself. 
 Here we describe how to run compile the code yourself and import it into python,
-for [this page](sec_run_with_docker) for running using docker or [this page](sec_run_with_c++)  for running directly in C++.
+see [this page](sec_run_with_docker) for running using docker or [this page](sec_run_with_c++)  for running directly in C++.
 
 Due to library dependencies we stronlgy recommend compiling and using in the same environment! 
 This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same python environment. 
-The latter can be realised by creating a fixed conda environment 
+The latter can be realised by creating a fixed conda environment in which you first compile and later also run the code. 
 
 ## Prerequisites
 
 1. python3
     - pybind11: install e.g. through conda `sudo conda install pybind11`
+    - numpy
 
 2. g++
-    - gsl library: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install libgsl-dev`
+    - gsl library: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install libgsl-dev libgsl`
+    - C++ compiler: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install gcc-c++`
 
-3. make
+3. make: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install make`
 
 ## Making AM3
 
