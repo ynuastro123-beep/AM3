@@ -60,6 +60,7 @@ For proton-proton interactions, additional switches to select the interaction de
 - `am3.set_pp_transition_energy_to_delta_approx()` sets the proton energy below which the delta approximation is used in GeV. Default value is `100`. 
 - `am3.set_pp_model_charged_pions()`  sets the model underlying charged pions from pp interactions. Pass `0` (SIBYLL)/ `1` (QGSJET). Default value is `0`.
 - `am3.set_pp_model_neutral_pions()`  sets the model underlying neutral  pions from pp interactions. Pass `0` (SIBYLL)/ `1` (QGSJET)/ `2` (Geant4)/ `3` (Pythia8). Default value is `0`.
+- `set_process_pp_emission_pi0_into_cascade()` is used to specify the treatment of neutral pion decay. Pass `0` to use same treatment as for photo-pion produced neutral pions, or `1` to use the treatment of Kafexhiu et al 2014. Default is `0`.
 
 
 
@@ -68,27 +69,23 @@ For proton-proton interactions, additional switches to select the interaction de
 | Switch                      | Value | Default | Description  |
 |----------------------------|-------------------|-------|----------|
 | Inverse Compton emission | | | | 
-|`am3.set_optimize_compton_emission_emin()` | Gridpoint | 100 | Min. Grid point photon emission |
-|`am3.set_optimize_compton_emission_emax()` | Gridpoint | 280 | Max. point photon emission |
-|`am3.set_optimize_compton_target_emax()`   | Gridpoint | 280 | Max. Grid point target photon field |
-|`am3.set_optimize_compton_target_grid()`	  | `0` (off)/<br />`1` (on)          | 2 | Use every second bin of target photon field
-|`am3.set_optimize_compton()`                 | `0` (off)/<br />`1` (on) | `1`            | All of the above with default values |
+|`am3.set_optimize_compton_emission_emin()` | Energy | $10^{-3}$eV | Min. energy point photon emission |
+|`am3.set_optimize_compton_target_emax()`   | Energy | $10^{6}$MeV | Max. Grid energy target photon field |
+|`am3.set_optimize_compton_target_grid()`	  | `0` (off)/<br />`1` (on)          | 1 | Use every second bin of target photon field |
+|`am3.set_optimize_compton_emission_grid()` | `0` (off)/<br />`1` (on)          | 1 | Calculate every second bin of emitted photon field (interpolate inbetween) |
 | Photon-photon pair production    |  | | | 
 |`am3.set_optimize_annihilation_pair_emission()` | `0` (off)/<br />`1` (on) | `0` | Use 7-bin approximation for emitted pairs |
 | Bethe-Heitler pair production            |  | | | 
-| `am3.set_optimize_bethe_heitler_outgoing_pairs_grid()` |`0` (off)/<br />`1` (on)| 2 | Skip every $k$-th energy bin of emitted pairs|
-| `am3.set_optimize_bethe_heitler_incoming_protons_min()` | Gridpoint | 70 | Min. Grid point target photon field | 
-| `am3.set_optimize_bethe_heitler_target_photon_max()` | Gridpoint | 280 | Max. Grid point target photon field | 
-| `am3.set_optimize_bethe_heitler()`      | `0` (off)/<br />`1` (on) | `0` | All of the above with default values |
+| `am3.set_optimize_bethe_heitler_outgoing_pairs_grid()` |`0` (off)/<br />`1` (on)| 1 | Skip every second energy bin of emitted pairs|
+| `am3.set_optimize_bethe_heitler_incoming_protons_min()` | Energy | 1 TeV | Min. energy target protons | 
+| `am3.set_optimize_bethe_heitler_target_photon_max()` | Energy | $\sim$ 511 keV | Max. energy target photon field | 
 | Photopion production   |  | | | 
-| `am3.set_optimize_photopion_target_photon_grid()` |$k$ | 2 | Skip every $k$-th energy bin of target photons|
-| `am3.set_optimize_photopion_target_photon_max()` | Gridpoint | 280 | Max. Grid point target photon field | 
-| `am3.set_optimize_photopion()` | `0` (off)/<br />`1` (on) | `0`  | All of the above with default values|
+| `am3.set_optimize_photopion_target_photon_grid()` |`0` (off)/<br />`1` (on) | 1 | Skip every 2nd energy bin of target photons|
+| `am3.set_optimize_photopion_target_photon_max()` | Energy | $\sim$ 511 keV | Max. energy target photon field | 
 | Solver  |  | | | 
 
 
-Note that the $280$-th photon grid point corresponds to the electron rest mass.\
-As we can see, by default inverse Compton optimization is turned on because it works robustly under a variety of different conditions. In order to further reduce computing time other optimizewrs may be also switched on, in which case it is genreally advised to test the results for accuracy.
+If optimizers are switched on it is advised to test the results for accuracy.
 
 #### Other switches
 

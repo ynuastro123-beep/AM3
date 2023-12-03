@@ -32,7 +32,7 @@ $$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t)
 This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
 
 
-|Process                        |Designation in Python methods   | Terms entering the differential equations               |
+|Process                        |Designation in Python methods   | Terms in the PDE              |
 |--------                       | ------------     | ------------------------------                                        |   
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
@@ -53,7 +53,6 @@ For details on the implementation of the different processes we point to [Gao et
 
 
 ## Basic code structure
-
 
 
 Because the Python interface allows the user to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
