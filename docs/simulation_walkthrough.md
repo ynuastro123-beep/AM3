@@ -23,7 +23,7 @@ am3 = am3lib.AM3()
 Set photon energy grid to $10^{-6} -- 10^{22}$ eV ($10^3$ is the minimum of the neutrino grid, irrelevant for a leptonic scenario).
 
 ```python
-am3.update_energy_grid(1e-6, 1e3, 1e22)
+am3.set_energy_grid(1e-6, 1e3, 1e22)
 ```
 
 
@@ -33,6 +33,7 @@ Specifying the Radius of a spherical radiation zone, the injection power (in the
 
 ```python
 c0 = 3.e10
+m_e_GeV = 0.511 * 1.e3
 
 Radius = 1.e15 # cm
 Volume = 4/3*np.pi * Radius **3 # cm3
@@ -93,11 +94,11 @@ am3.set_process_hadronic(0)
 
 ### Initialise Kernels and clear particle arrays
 
-The Kernels are pre-computed for each run, accounting for the specified processes and grids.
+The Kernels are pre-computed for each run, accounting for the specified processes and grids. Then, clear all arrays and internal arrays and re-initialize the solvers.
 
 ```python
 am3.init_kernels()
-am3.clear_particle_densities()
+am3.clear_am3()
 ```
 
 ### Evolve one timestep

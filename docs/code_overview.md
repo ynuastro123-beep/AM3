@@ -70,7 +70,7 @@ Internally, each physics process is implemented in a separate C++ module, contai
 AM3 works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
 While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
 
-`am3.update_energy_grid (minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
+`am3.set_energy_grid (minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
 
 The proton, neutron, pion and muon grid has a minimum energy of $1$ GeV (corresponding approximately to the proton rest mass). The electron grid has minimum energy $m_e c^2$. 
 
@@ -269,7 +269,9 @@ am3.set_powerlaw_injection_parameters_electrons(volume, # cm
 
 ```
 
-This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`.
+This method can be called at any time during the simulation. If you want to use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM3 will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
+
+**Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM3 only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
 
 ## Profile timing
 

@@ -94,4 +94,4 @@ If optimizers are switched on it is advised to test the results for accuracy.
 | Trace photon components | `am3.set_process_parse_sed()` |`0` (off) / `1` (on) | `0` |
 | Turn off all hadronic processes | `am3.set_process_hadronic()` |`0` (off) / `1` (on) | `1` | 
 | Electrons and positrons separately (`0`) or together (`1`) | `am3.set_process_merge_positrons_into_electrons` |`0` (off) / `1` (on) | `0` |
-| Calculate maximal energies for injection | `am3.set_estimate_max_energies()` |`0` (off) / `1` (on) | `0` |
+| Calculate maximal energies for template injection | `am3.set_estimate_max_energies()` |`0` (off) / `1` (on) | `0` |
