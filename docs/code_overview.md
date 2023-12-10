@@ -29,7 +29,24 @@ The evolution of particle number density spectra $n$ as a function of time $t$ i
 
 $$\partial_{t} n(E,t)=-\partial_{E} \dot{E}(E,t)n(E,t)-\alpha(E,t) n(E,t)+Q(E,t) \, .$$
 
-This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. Specifically, the following physics processes are taken into account: 
+This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alpha(E,t)$ ] and injection/source [ $Q(E,t)$ ]. 
+For the computation the equations are re-written on a logarithmic energy grid, using $x=\ln E/E_0$ with different energy scales that can be specified by the user (see below for the energy grid). Then, the above equation takes the form 
+
+$$  \partial_{t}n(x,t)=-\partial_{x}\left[A(x,t)n(x,t)\right]-\alpha(x,t)n(x,t)+\epsilon(x,t) \, ,
+  \label{equ:overalllogarithmicform}
+$$
+
+with the substitutions 
+$$
+  x=\ln \frac{E}{E_0}, \hspace{5mm} 
+  n(x)\equiv\frac{\dd^2 N}{\dd x \dd V} = E n(E), \hspace{5mm}
+  A(x)=\dfrac{\dot{E}(E)}{E}, \hspace{5mm}
+  \epsilon(x)=E Q(E), \hspace{5mm}
+  \alpha(x)=\alpha(E)\, .
+$$
+Note that code-internally the signs of the cooling and skin terms are reversed.
+
+The following physics processes are taken into account: 
 
 
 |Process                        |Designation in Python methods   | Terms in the PDE              |
@@ -47,9 +64,9 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 |Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^{\pm}}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
 |Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
-**Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in injection. Arbitrary injection is possible by passing arrays. 
+**Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
 
-For details on the implementation of the different processes we point to [Gao et al - new paper placeholder]. The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
+For details on the implementation of the different processes we point to [Klinger et al - new paper placeholder]. The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
 
 
 ## Basic code structure
