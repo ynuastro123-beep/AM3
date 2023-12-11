@@ -64,7 +64,7 @@ The following physics processes are taken into account:
 |Muon decay                     | `muon_decay`     | $\alpha_{\mu^\pm}$, $Q_{e^{\pm}}$, $Q_{\nu_\mu}$, $Q_{\nu_e}$           |
 |Injection                      | `injection`      | $Q_{e^{-}}$, $Q_{p}$                                                  |
 
-**Notes**: (1) Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. (2) Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
+**Notes**: *(1)* Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. *(2)* Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
 
 For details on the implementation of the different processes we point to [Klinger et al - new paper placeholder]. The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
 
