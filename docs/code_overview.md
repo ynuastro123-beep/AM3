@@ -39,7 +39,7 @@ $$
 with the substitutions 
 $$
   x=\ln \frac{E}{E_0}, \hspace{5mm} 
-  n(x)\equiv\frac{\dd^2 N}{\dd x \dd V} = E n(E), \hspace{5mm}
+  n(x)\equiv\frac{\partial^2 N}{\partial x \partial V} = E n(E), \hspace{5mm}
   A(x)=\dfrac{\dot{E}(E)}{E}, \hspace{5mm}
   \epsilon(x)=E Q(E), \hspace{5mm}
   \alpha(x)=\alpha(E)\, .
