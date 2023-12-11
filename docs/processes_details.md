@@ -54,13 +54,13 @@ A range of additional processes may be included using the following:
 | Synchrotron self-absorption | `am3.set_process_ssa()` |`0` (off) / `1` (on) | `1` |
 | Include quantum synchrotron regime | `am3.set_process_quantum_syn()` |`0` (off) / `1` (on) | `0` |
 
-Notes: *(1)*The escape rate depends on escape timescale and escape fractions, while both expansion and adiabatic cooling rate depend on the expansion timescale. *(2)* Pion and muon decay are necessary to estimate neutrino emission. *(3)* Quantum synchrotron (relevant in case of strong magnetic fields) is only included for electrons. 
+Notes: *(1)* The escape rate depends on escape timescale and escape fractions, while both expansion and adiabatic cooling rate depend on the expansion timescale. *(2)* Pion and muon decay are necessary to estimate neutrino emission. *(3)* Quantum synchrotron (relevant in case of strong magnetic fields) is only included for electrons. 
 
 For proton-proton interactions, additional switches to select the interaction description and the transition to the $\delta$-function description are available:
-- `am3.set_pp_transition_energy_to_delta_approx()` sets the proton energy below which the delta approximation is used in GeV. Default value is `100`. 
+- `am3.set_pp_transition_energy_to_delta_approx()` sets the proton energy below which the delta approximation is used in eV. Default value is 100 GeV. 
 - `am3.set_pp_model_charged_pions()`  sets the model underlying charged pions from pp interactions. Pass `0` (SIBYLL)/ `1` (QGSJET). Default value is `0`.
 - `am3.set_pp_model_neutral_pions()`  sets the model underlying neutral  pions from pp interactions. Pass `0` (SIBYLL)/ `1` (QGSJET)/ `2` (Geant4)/ `3` (Pythia8). Default value is `0`.
-- `set_process_pp_emission_pi0_into_cascade()` is used to specify the treatment of neutral pion decay. Pass `0` to use same treatment as for photo-pion produced neutral pions, or `1` to use the treatment of Kafexhiu et al 2014. Default is `0`.
+- `set_process_pp_emission_pi0_into_cascade()` is used to specify the treatment of neutral pion decay. Pass `0` to use the Kelner+ (2006) treatment combined with the decay as photo-pion produced neutral pions, or `1` to use the treatment of Kafexhiu et al 2014. Default is `0`.
 
 
 
@@ -69,8 +69,8 @@ For proton-proton interactions, additional switches to select the interaction de
 | Switch                      | Value | Default | Description  |
 |----------------------------|-------------------|-------|----------|
 | Inverse Compton emission | | | | 
-|`am3.set_optimize_compton_emission_emin()` | Energy | $10^{-3}$eV | Min. energy point photon emission |
-|`am3.set_optimize_compton_target_emax()`   | Energy | $10^{6}$MeV | Max. Grid energy target photon field |
+|`am3.set_optimize_compton_emission_emin()` | Energy | $10^{-3}$ eV | Min. energy point photon emission |
+|`am3.set_optimize_compton_target_emax()`   | Energy | $10^{6}$ eV | Max. Grid energy target photon field |
 |`am3.set_optimize_compton_target_grid()`	  | `0` (off)/<br />`1` (on)          | 1 | Use every second bin of target photon field |
 |`am3.set_optimize_compton_emission_grid()` | `0` (off)/<br />`1` (on)          | 1 | Calculate every second bin of emitted photon field (interpolate inbetween) |
 | Photon-photon pair production    |  | | | 
@@ -82,8 +82,6 @@ For proton-proton interactions, additional switches to select the interaction de
 | Photopion production   |  | | | 
 | `am3.set_optimize_photopion_target_photon_grid()` |`0` (off)/<br />`1` (on) | 1 | Skip every 2nd energy bin of target photons|
 | `am3.set_optimize_photopion_target_photon_max()` | Energy | $\sim$ 511 keV | Max. energy target photon field | 
-| Solver  |  | | | 
-
 
 If optimizers are switched on it is advised to test the results for accuracy.
 

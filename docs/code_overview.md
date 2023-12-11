@@ -3,27 +3,27 @@
 
 AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
 
-|Particle                  | Designation in Python methods   |Internal C++ designation|
-| -------------            | ---------                       | -----------            |
-$\gamma$                   | `photons`                    |  LepG          |
-$\text{e}^+$ and $\text{e}^-$ | `pairs`               |                |
-$\text{e}^-$             | `electrons`                  |  LepE          |
-$\text{e}^+$             | `positrons`                  |  LepP          |
-$\text{p}$               | `protons`                    |  HadP          |
-$\text{n}$               | `neutrons`                   |  HadN          |
-$\pi$ (both signs)         | `pions`                      |                |
-$\pi^+$                    | `pi_plus`                    |  Pip           |
-$\pi^-$                    | `pi_minus`                   |  Pim           |
-$\mu$ (both signs and handedness)| `muons`                |                |
-$\mu^-_\text{L}$         | `mu_minus_left`              |  MmL           |
-$\mu^-_\text{R}$         | `mu_minus_right`             |  MmR           |
-$\mu^+_\text{L}$         | `mu_plus_left`               |  MpL           |
-$\mu^+_\text{R}$         | `mu_plus_right`              |  MpR           |
-$\nu$ (all flavors)        | `neutrinos`                  |                |
-$\nu_{\mu}$                | `muon_neutrinos`             |  Num           |
-$\bar{\nu}_\mu$            | `muon_anti_neutrinos`        |  NumA          |
-$\nu_\text{e}$           | `electron_neutrinos`         |  Nue           |
-$\bar{\nu}_\text{e}$     | `electron_anti_neutrinos`    |  NueA          |
+|Particle                  | Designation in Python methods  |
+| -------------            | ---------                      
+$\gamma$                   | `photons`                    | 
+$\text{e}^+$ and $\text{e}^-$ | `pairs`               |
+$\text{e}^-$             | `electrons`                  |
+$\text{e}^+$             | `positrons`                  |
+$\text{p}$               | `protons`                    | 
+$\text{n}$               | `neutrons`                   |
+$\pi$ (both signs)         | `pions`                      | 
+$\pi^+$                    | `pion_plus`                    |
+$\pi^-$                    | `pion_minus`                   |
+$\mu$ (both signs and handedness)| `muons`                |
+$\mu^-_\text{L}$         | `mu_minus_left`              |
+$\mu^-_\text{R}$         | `mu_minus_right`             |
+$\mu^+_\text{L}$         | `mu_plus_left`               |
+$\mu^+_\text{R}$         | `mu_plus_right`              |
+$\nu$ (all flavors)        | `neutrinos`                  |
+$\nu_{\mu}$                | `muon_neutrinos`             |
+$\bar{\nu}_\mu$            | `muon_anti_neutrinos`        | 
+$\nu_\text{e}$           | `electron_neutrinos`         |
+$\bar{\nu}_\text{e}$     | `electron_anti_neutrinos`    |
 
 The evolution of particle number density spectra $n$ as a function of time $t$ is calculated numerically by solving a system of time-dependent partial differential equations of the form
 
@@ -56,7 +56,7 @@ The following physics processes are taken into account:
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
 |Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
 |Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
-|Proton-proton interactions     | `pp`             | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
+|Proton-proton interactions     | `proton_proton`  | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
 |Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
@@ -85,11 +85,11 @@ Internally, each physics process is implemented in a separate C++ module, contai
 ## Energy Grids
 
 AM3 works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
-While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
+While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids can initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
 
 `am3.set_energy_grid (minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
 
-The proton, neutron, pion and muon grid has a minimum energy of $1$ GeV (corresponding approximately to the proton rest mass). The electron grid has minimum energy $m_e c^2$. 
+The proton, neutron, pion and muon grid has a minimum energy of $1$ GeV (corresponding approximately to the proton rest mass). The electron grid has minimum energy $m_e c^2$. If the grids are not explicitly initialized, they take the default values.
 
 - **Photon grid.** Access in eV with `am3.get_egrid_photons()`.\
   Default: 620 bins, from 85 MHz up to 270 EeV.
