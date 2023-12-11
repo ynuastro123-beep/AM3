@@ -17,9 +17,9 @@
 
 # -- Project information -----------------------------------------------------
 
-project = 'AM3 test documentation'
-copyright = '2023, Annika'
-author = 'Annika'
+project = 'AM3 documentation'
+copyright = '2023, Marc Klinger, Annika Rudolph, Xavier Rodrigues, Chengchao Yuan, Gaetan Fichet de Clairfontaine'
+author = 'Marc Klinger, Annika Rudolph, Xavier Rodrigues, Chengchao Yuan, Gaetan Fichet de Clairfontaine'
 
 # The full version, including alpha/beta/rc tags
 release = '1.0'
