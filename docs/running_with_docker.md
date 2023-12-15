@@ -1,66 +1,98 @@
 (sec_run_with_docker)=
 # Running with Docker
 
+Alternatively, the code may be run through a Graphical User Interface (GUI) which makes use of docker to provide a platform-independent access.
+
 ## Prerequisites
 
 - Docker
 - Python 3.x
-- Pip
+- matplotlib, numpy, astropy, seaborn (we suggest to install via pip)
+- PyGObject: https://pygobject.readthedocs.io/en/latest/getting_started.html
+- Latex with basic packages
 
-## Installation
+## Docker on Linux
 
-You can install the code via Docker using different files based on your OS:
+1. Move the following files to the AM3 base directory: `AM3.py`, `Dockerfile`, `GUI_AM3.py`, `docker_jupytercert.pem`, `docker_jupyterkey.key`, `logo.png`
 
-### Linux
+2. Build and run the docker 
 
+We recommend first giving sudo rights to docker, replace `<username>` with your user name on your local machine:
 ```bash
-$ sudo ./linux/install_linux.sh
+$ sudo usermod -aG docker <username>
+```
+Depending on your operating system, you may have to start docker. On Ubuntu and Debian it should start automatically, for others like Fedora run
+```bash
+$ systemctl start docker
+```
+Pull Ubuntu 22.04
+```bash
+$ docker pull ubuntu:22.04
+```
+Build the docker image with
+```bash
+$ docker build -t am3_gui .
+```
+and run it: 
+```bash
+$ docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
 ```
 
-### Mac (Intel)
-
+3. Run the GUI! 
+Now, finally you can run the GUI through
 ```bash
-$ sudo ./max_intel/install_mac.sh
+$ python3 GUI_AM3.py
 ```
 
-### Mac (AMR - M1 / M2)
 
+## Docker on Mac
+
+1. Move the following files to the AM3 base directory: `AM3.py`, `Dockerfile`, `GUI_AM3.py`, `docker_jupytercert.pem`, `docker_jupyterkey.key`, `logo.png`
+
+2. Build and run the docker 
+
+Turn on the Docker app and pull Ubuntu 22.04
 ```bash
-$ sudo ./mac_M1/install_mac_M1.sh
+$ docker pull arm64v8/ubuntu:22.04
+```
+Build the docker image with 
+```bash
+$ docker build -t am3_gui .
+```
+and run it: 
+```bash
+$ docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
 ```
 
-Make sure to use sudo and give rights to use these executables.
-
-## Running the code
-
-To run the code, pass the necessary arguments to the installation commands. For example on Linux:
-
+3. Run the GUI! 
+Now, finally you can run the GUI through
 ```bash
-$ ./linux/install_linux.sh {"rblob":1.0+17,"magfield":0.05,"egammamin":1e+2,"egammabrk":1e+5,"egammamax":1e+5,"eindex":2.0"eindex_brk":3.0,"elum":1e+42,"lorentz":25,"z":0.01}
+$ python3 GUI_AM3.py
 ```
 
-Replace the values in the JSON object with the desired parameters.
+## The GUI
 
-### Running the GUI
+The GUI is based on the detailed AGN example with an external photon field. It is running with all speed optinizing options turned on and evolves the system for XX dynamical timescales (after which the system can be assumed to have reached a steady state). 
 
-Warning : the GUI has only been tested on Linux. 
+### Parameters and running
 
-To run the GUI code, install the required libraries via pip :
+To run the code click on `Launch Shell Script`. The following parameters can be adjusted by using the sliders of the GUI: 
+*Source parameters*
+- $R_\mathrm{blob}$: The radius of the emitting spherical blob (with volume $4/3 \pi R_\mathrm{blob}^3$ and escape timescale $t_\mathrm{esc} = R_\mathrm{blob} /c$). The slider represents $log_{10}(R_\mathrm{blob}/cm)$.
+- $B$: The comoving magnetic field. The slider represents $log_{10}(B/G)$.
 
-```bash
-$ pip install requirements_GUI.txt
-```
 
-Then, with sudo and giving full rights :
+*Electron parameters*
 
-```bash
-python3 GUI_AM3.py
-```
+*Proton parameters*
 
-### GUI Panels
+*External fields parameters*
 
-The GUI has several panels:
 
-- Parameters Input: Contains sliders for adjusting parameters, and a "Load from File" button to load a file with the same format as the passing argument seen before. Click "Launch Shell Script" to run AM3 with the selected parameters.
+### Plotting
 
-- Parameters: Displays the electron/proton distribution, external fields (if any), and geometry of the problem. Click "Generate Params" to update the display.
+Running the code will generate a folder `output` in your base directory. Here, text files collecting the observed spectral energy distribution, the comoving particle distributions and the cooling timescales are collected. Those can be plotted in the GUI:
+
+- *SED*
+- *Energy Densities*
+- *Timescales* 
