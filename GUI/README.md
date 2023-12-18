@@ -1,4 +1,3 @@
-(sec_run_with_docker)=
 # Running with Docker
 
 Alternatively, the code may be run through a Graphical User Interface (GUI) which makes use of docker to provide a platform-independent access.
