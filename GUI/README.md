@@ -1,97 +1,138 @@
+(sec_run_with_docker)=
 # Running with Docker
 
 Alternatively, the code may be run through a Graphical User Interface (GUI) which makes use of docker to provide a platform-independent access.
 
 ## Prerequisites
 
-- Docker
-- Python 3.x
-- matplotlib, numpy, astropy, seaborn (we suggest to install via pip)
-- PyGObject: https://pygobject.readthedocs.io/en/latest/getting_started.html
-- Latex with basic packages
+Before beginning, ensure you have the following installed:
+- **Docker**: [Get Docker](https://www.docker.com/get-started)
+- **Python 3.x**: Check if Python 3.x is installed.
+- **Python Libraries**: Install `matplotlib`, `numpy`, `astropy`, `seaborn` via pip.
+- **PyGObject**: [PyGObject Guide](https://pygobject.readthedocs.io/en/latest/getting_started.html)
+- **LaTeX**: Ensure basic LaTeX packages are installed.
 
-## Docker on Linux
+## Setup and Execution
 
-1. Move the following files to the AM3 base directory: `AM3.py`, `Dockerfile`, `GUI_AM3.py`, `docker_jupytercert.pem`, `docker_jupyterkey.key`, `logo.png`
+### Docker on Linux
 
-2. Build and run the docker 
+1. **Prepare the AM3 Directory**:
+   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM3 base directory.
 
-We recommend first giving sudo rights to docker, replace `<username>` with your user name on your local machine:
-```bash
-$ sudo usermod -aG docker <username>
-```
-Depending on your operating system, you may have to start docker. On Ubuntu and Debian it should start automatically, for others like Fedora run
-```bash
-$ systemctl start docker
-```
-Pull Ubuntu 22.04
-```bash
-$ docker pull ubuntu:22.04
-```
-Build the docker image with
-```bash
-$ docker build -t am3_gui .
-```
-and run it: 
-```bash
-$ docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
-```
+2. **Docker Configuration**:
+   - **Grant Docker Sudo Rights**:
+     ```bash
+     sudo usermod -aG docker <username>
+     ```
+   - **Start Docker** (if necessary):
+     ```bash
+     systemctl start docker
+     ```
+   - **Pull Ubuntu Image**:
+     ```bash
+     docker pull ubuntu:22.04
+     ```
 
-3. Run the GUI! 
-Now, finally you can run the GUI through
-```bash
-$ python3 GUI_AM3.py
-```
+3. **Build and Run Docker Image**:
+   - Build:
+     ```bash
+     docker build -f Docker_GUI -t am3_gui .
+     ```
+   - Run:
+     ```bash
+     docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
+     ```
 
+4. **Launch the GUI**:
+   ```bash
+   python3 GUI_AM3.py
+    ```
 
 ## Docker on Mac
 
-1. Move the following files to the AM3 base directory: `AM3.py`, `Dockerfile`, `GUI_AM3.py`, `docker_jupytercert.pem`, `docker_jupyterkey.key`, `logo.png`
+1. **Prepare the AM3 Directory**:
+   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM3 base directory.
+   
+2. **Docker Configuration**:
+   - **Grant Docker Sudo Rights**:
+     ```bash
+     sudo usermod -aG docker <username>
+     ```
+   - **Start the Docker App** 
+        
+   - **Pull Ubuntu Image**:
+     For Mac Intel chip:
+     ```bash
+     docker pull ubuntu:22.04
+     ```
+     For Mac M1/2/3 systems:
+     ```bash
+     docker pull arm64v8/ubuntu:22.04
+     ```
+3. **Build and Run Docker Image**:
+   - Build:
+     ```bash
+     docker build -f Docker_GUI -t am3_gui .
+     ```
+   - Run:
+     ```bash
+     docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
+     ```
 
-2. Build and run the docker 
-
-Turn on the Docker app and pull Ubuntu 22.04
-```bash
-$ docker pull arm64v8/ubuntu:22.04
-```
-Build the docker image with 
-```bash
-$ docker build -t am3_gui .
-```
-and run it: 
-```bash
-$ docker run -d --rm --name am3_gui am3_gui tail -f /dev/null
-```
-
-3. Run the GUI! 
-Now, finally you can run the GUI through
-```bash
-$ python3 GUI_AM3.py
-```
+4. **Launch the GUI**:
+   ```bash
+   python3 GUI_AM3.py
+    ```
 
 ## The GUI
 
-The GUI is based on the detailed AGN example with an external photon field. It is running with all speed optinizing options turned on and evolves the system for XX dynamical timescales (after which the system can be assumed to have reached a steady state). 
+The GUI leverages a detailed AGN example with an external photon field. It operates with all speed-optimizing options enabled, evolving the system over XX dynamical timescales to reach a steady state.
 
-### Parameters and running
+### Parameters and Running
 
-To run the code click on `Launch Shell Script`. The following parameters can be adjusted by using the sliders of the GUI: 
-*Source parameters*
-- $R_\mathrm{blob}$: The radius of the emitting spherical blob (with volume $4/3 \pi R_\mathrm{blob}^3$ and escape timescale $t_\mathrm{esc} = R_\mathrm{blob} /c$). The slider represents $log_{10}(R_\mathrm{blob}/cm)$.
-- $B$: The comoving magnetic field. The slider represents $log_{10}(B/G)$.
+To execute the code, click on `Launch Shell Script`. The GUI allows adjustment of the following parameters using sliders:
 
+#### Source Parameters
+- $R'_{\rm blob}$: Radius of the emitting spherical blob. Slider for $\log_{\rm 10}(R_{\rm blob}/\rm{cm})$.
+- $B'$: Comoving magnetic field strength. Slider for $\log_{\rm 10}(B/\rm{G})$.
+- $\Gamma$: Bulk Lorentz factor of the blob.
+- $R_{\rm diss}$: Dissipation radius. Slider for $\log_{\rm 10}(R_{\rm diss}/\rm{cm})$.
+- $z$: Redshift of the source.
 
-*Electron parameters*
+#### Electron Parameters
+- $\gamma'_{\rm e, min}$: Minimal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma'_{\rm e, min})$.
+- $\gamma'_{\rm e, max}$: Maximal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma'_{\rm e, max})$.
+- $p_{\rm e}$: Powerlaw distribution index. 
+- $L'{\rm _e}$: Comoving luminosity in electrons. Slider for $\log_{\rm 10}(L'_{\rm e}/\rm{erg}\cdot \rm{cm}^{-1})$.
 
-*Proton parameters*
+#### Proton Parameters
+- $\gamma'_{\rm p, min}$: Minimal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma'_{\rm p, min})$.
+- $\gamma'_{\rm p, max}$: Maximal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma'_{\rm p, max})$.
+- $p_{\rm p}$: Powerlaw distribution index. 
+- $L'_{\rm p}$: Comoving luminosity in protons. Slider for $\log_{\rm 10}(L'_{\rm p}/\rm{erg}\cdot\rm{cm}^{-1})$.
 
-*External fields parameters*
+#### External Fields Parameters
+- $M_{\rm BH}$: Black hole mass. Slider for $\log_{\rm 10}(M_{\rm BH}/M_\odot)$. 
+- $L_{\rm disk}$: Accretion disk luminosity. Slider for $\log_{\rm 10}(L_{\rm disk}/\rm{erg}\cdot\rm{cm}^{-1})$.
+- $T_{\rm torus}$: Dust torus temperature. Slider for $\log_{\rm 10}(T_{\rm torus}/\rm{K})$.
+- $R_{\rm BLR}$: Broad line region radius. Slider for $\log_{\rm 10}(R_{\rm BLR}/\rm{cm})$.
+- $R_{\rm torus}$: Torus radius. Slider for $\log_{\rm 10}(R_{\rm torus}/\rm{cm})$.
 
+Options to disable components:
+- [ ] Turn off protons
+- [ ] Turn off external fields
 
 ### Plotting
 
-Running the code will generate a folder `output` in your base directory. Here, text files collecting the observed spectral energy distribution, the comoving particle distributions and the cooling timescales are collected. Those can be plotted in the GUI:
+Running the code generates an `output` folder in the base directory containing:
+- Observed spectral energy distribution files
+- Comoving particle distributions
+- Cooling timescales
 
+These can be visualized in the GUI under:
 - *SED*
 - *Energy Densities*
-- *Timescales* 
+- *Timescales*
+
+The terminal panel (read-only mode) displays the evolution of various processes.
+
