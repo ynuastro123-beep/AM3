@@ -93,7 +93,7 @@ To execute the code, click on `Launch Shell Script`. The GUI allows adjustment o
 
 #### Source Parameters
 - $R_{\rm blob}^{'}$: Radius of the emitting spherical blob. Slider for $\log_{\rm 10}(R_{\rm blob}^{'}/\rm{cm})$.
-- $B\'$: Comoving magnetic field strength. Slider for $\log_{\rm 10}(B/\rm{G})$.
+- $B\'$: Comoving magnetic field strength. Slider for $\log_{\rm 10}(B^{'}/\rm{G})$.
 - $\Gamma$: Bulk Lorentz factor of the blob.
 - $R_{\rm diss}$: Dissipation radius. Slider for $\log_{\rm 10}(R_{\rm diss}/\rm{cm})$.
 - $z$: Redshift of the source.
