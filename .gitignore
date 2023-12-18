@@ -2,3 +2,12 @@
 docs/build/
 docs/_static/
 docs/_templates/
+
+*.o
+*.so
+*.pyc
+*.ipynb_checkpoints
+*.pdf
+*.png
+# *.npy
+*.h5
