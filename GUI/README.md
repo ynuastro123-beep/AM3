@@ -92,23 +92,23 @@ The GUI leverages a detailed AGN example with an external photon field. It opera
 To execute the code, click on `Launch Shell Script`. The GUI allows adjustment of the following parameters using sliders:
 
 #### Source Parameters
-- $R'_{\rm blob}$: Radius of the emitting spherical blob. Slider for $\log_{\rm 10}(R_{\rm blob}/\rm{cm})$.
-- $B'$: Comoving magnetic field strength. Slider for $\log_{\rm 10}(B/\rm{G})$.
+- $R_{\rm blob}^{'}$: Radius of the emitting spherical blob. Slider for $\log_{\rm 10}(R_{\rm blob}^{'}/\rm{cm})$.
+- $B\'$: Comoving magnetic field strength. Slider for $\log_{\rm 10}(B/\rm{G})$.
 - $\Gamma$: Bulk Lorentz factor of the blob.
 - $R_{\rm diss}$: Dissipation radius. Slider for $\log_{\rm 10}(R_{\rm diss}/\rm{cm})$.
 - $z$: Redshift of the source.
 
 #### Electron Parameters
-- $\gamma'_{\rm e, min}$: Minimal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma'_{\rm e, min})$.
-- $\gamma'_{\rm e, max}$: Maximal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma'_{\rm e, max})$.
+- $\gamma_{\rm e, min}^{'}$: Minimal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma_{\rm e, min}^{'})$.
+- $\gamma_{\rm e, max}^{'}$: Maximal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma_{\rm e, max}^{'})$.
 - $p_{\rm e}$: Powerlaw distribution index. 
-- $L'{\rm _e}$: Comoving luminosity in electrons. Slider for $\log_{\rm 10}(L'_{\rm e}/\rm{erg}\cdot \rm{cm}^{-1})$.
+- $L_{\rm _e}^{'}$: Comoving luminosity in electrons. Slider for $\log_{\rm 10}(L_{\rm e}^{'}/\rm{erg}\cdot \rm{cm}^{-1})$.
 
 #### Proton Parameters
-- $\gamma'_{\rm p, min}$: Minimal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma'_{\rm p, min})$.
-- $\gamma'_{\rm p, max}$: Maximal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma'_{\rm p, max})$.
+- $\gamma_{\rm p, min}^{'}$: Minimal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma_{\rm p, min}^{'})$.
+- $\gamma\'_{\rm p, max}$: Maximal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma_{\rm p, max}^{'})$.
 - $p_{\rm p}$: Powerlaw distribution index. 
-- $L'_{\rm p}$: Comoving luminosity in protons. Slider for $\log_{\rm 10}(L'_{\rm p}/\rm{erg}\cdot\rm{cm}^{-1})$.
+- $L_{\rm p}^{'}$: Comoving luminosity in protons. Slider for $\log_{\rm 10}(L_{\rm p}^{'}/\rm{erg}\cdot\rm{cm}^{-1})$.
 
 #### External Fields Parameters
 - $M_{\rm BH}$: Black hole mass. Slider for $\log_{\rm 10}(M_{\rm BH}/M_\odot)$. 
