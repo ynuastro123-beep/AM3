@@ -99,14 +99,14 @@ To execute the code, click on `Launch Shell Script`. The GUI allows adjustment o
 - $z$: Redshift of the source.
 
 #### Electron Parameters
-- $\gamma_{\rm e, min}^{'}$: Minimal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma_{\rm e, min}^{'})$.
-- $\gamma_{\rm e, max}^{'}$: Maximal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(gamma_{\rm e, max}^{'})$.
+- $\gamma_{\rm e, min}^{'}$: Minimal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(\gamma_{\rm e, min}^{'})$.
+- $\gamma_{\rm e, max}^{'}$: Maximal Lorentz factor of the electrons. Slider for $\log_{\rm 10}(\gamma_{\rm e, max}^{'})$.
 - $p_{\rm e}$: Powerlaw distribution index. 
-- $L_{\rm _e}^{'}$: Comoving luminosity in electrons. Slider for $\log_{\rm 10}(L_{\rm e}^{'}/\rm{erg}\cdot \rm{cm}^{-1})$.
+- $L_{\rm e}^{'}$: Comoving luminosity in electrons. Slider for $\log_{\rm 10}(L_{\rm e}^{'}/\rm{erg}\cdot \rm{cm}^{-1})$.
 
 #### Proton Parameters
-- $\gamma_{\rm p, min}^{'}$: Minimal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma_{\rm p, min}^{'})$.
-- $\gamma\'_{\rm p, max}$: Maximal Lorentz factor of the protons. Slider for $\log_{\rm 10}(gamma_{\rm p, max}^{'})$.
+- $\gamma_{\rm p, min}^{'}$: Minimal Lorentz factor of the protons. Slider for $\log_{\rm 10}(\gamma_{\rm p, min}^{'})$.
+- $\gamma_{\rm p, max}^{'}$: Maximal Lorentz factor of the protons. Slider for $\log_{\rm 10}(\gamma_{\rm p, max}^{'})$.
 - $p_{\rm p}$: Powerlaw distribution index. 
 - $L_{\rm p}^{'}$: Comoving luminosity in protons. Slider for $\log_{\rm 10}(L_{\rm p}^{'}/\rm{erg}\cdot\rm{cm}^{-1})$.
 
