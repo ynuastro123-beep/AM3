@@ -30,7 +30,7 @@ You want to contribute to :math:`{\rm AM}^3`? Great! You will need to register f
 Once your account is requested, send an email to `gitlab.service@desy.de <mailto:gitlab.service@desy.de>`_ , asking to enable your account (potentially specifying that you wish to contribute to :math:`\text{AM}^3`). If you have issues with this or any other question, contact us through `contact-am3@desy.de <mailto:contact-am3@desy.de>`_.
 
 
-(Inextensive) list of papers based on :math:`\mathrm{AM^3}`:
+(Inextensive) list of papers based on :math:`AM^3`:
 ******************************************
 .. include:: list_of_papers.md
    :parser: myst_parser.sphinx_
