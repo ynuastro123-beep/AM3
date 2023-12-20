@@ -33,17 +33,14 @@ This includes terms representing cooling [ $\dot{E}(E,t)$ ], escape/sink [ $\alp
 For the computation the equations are re-written on a logarithmic energy grid, using $x=\ln E/E_0$ with different energy scales that can be specified by the user (see below for the energy grid). Then, the above equation takes the form 
 
 $$  \partial_{t}n(x,t)=-\partial_{x}\left[A(x,t)n(x,t)\right]-\alpha(x,t)n(x,t)+\epsilon(x,t) \, ,
-  \label{equ:overalllogarithmicform}
-$$
+  \label{equ:overalllogarithmicform} $$
 
 with the substitutions 
-$$
-  x=\ln \frac{E}{E_0}, \hspace{5mm} 
+$$ x=\ln \frac{E}{E_0}, \hspace{5mm} 
   n(x)\equiv\frac{\partial^2 N}{\partial x \partial V} = E n(E), \hspace{5mm}
   A(x)=\dfrac{\dot{E}(E)}{E}, \hspace{5mm}
   \epsilon(x)=E Q(E), \hspace{5mm}
-  \alpha(x)=\alpha(E)\, .
-$$
+  \alpha(x)=\alpha(E)\, .$$
 Note that code-internally the signs of the cooling and skin terms are reversed.
 
 The following physics processes are taken into account: 

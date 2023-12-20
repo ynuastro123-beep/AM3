@@ -2,11 +2,6 @@
    sphinx-quickstart on Sat Sep 23 17:52:17 2023.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
-
-**********************************************************
-[THIS REPOSITORY IS STILL UNDER CONSTRUCTION. STAY TUNED!]
-**********************************************************
-
 *********************************************************************
 Welcome to the AM3 (Astrophysical Multi-Messenger Modeling) Software!
 *********************************************************************
