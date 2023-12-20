@@ -915,6 +915,62 @@ vector<double> AM3::get_muons()
 	return res;
 }
 
+vector<double> AM3::get_mu_minus_left_photopion()
+{
+	return dat.muon_minus_left_pg;
+}
+
+vector<double> AM3::get_mu_minus_right_photopion()
+{
+	return dat.muon_minus_right_pg;
+}
+
+vector<double> AM3::get_mu_plus_left_photopion()
+{
+	return dat.muon_plus_left_pg;
+}
+
+vector<double> AM3::get_mu_plus_right_photopion()
+{
+	return dat.muon_plus_right_pg;
+}
+
+vector<double> AM3::get_muons_photopion()
+{
+	vector<double> res = dat.muon_minus_left_pg;
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] += dat.muon_minus_right_pg[i]+dat.muon_plus_left_pg[i] + dat.muon_plus_right_pg[i];
+	return res;
+}
+
+vector<double> AM3::get_mu_minus_left_proton_proton()
+{
+	return dat.muon_minus_left_pp;
+}
+
+vector<double> AM3::get_mu_minus_right_proton_proton()
+{
+	return dat.muon_minus_right_pp;
+}
+
+vector<double> AM3::get_mu_plus_left_proton_proton()
+{
+	return dat.muon_plus_left_pp;
+}
+
+vector<double> AM3::get_mu_plus_right_proton_proton()
+{
+	return dat.muon_plus_right_pp;
+}
+
+vector<double> AM3::get_muons_proton_proton()
+{
+	vector<double> res = dat.muon_minus_left_pp;
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] += dat.muon_minus_right_pp[i]+dat.muon_plus_left_pp[i] + dat.muon_plus_right_pp[i];
+	return res;
+}
+
 // neutrinos
 
 vector<double> AM3::get_electron_neutrinos()
@@ -938,6 +994,54 @@ vector<double> AM3::get_neutrinos()
 	vector<double> res = dat.neutrino_el;
 	for (int i = 0; i < dat.nbins_nu; i++)
 		res[i] += dat.neutrino_el_anti[i] + dat.neutrino_mu[i] + dat.neutrino_mu_anti[i];
+	return res;
+}
+// photopion neutrinos
+vector<double> AM3::get_electron_neutrinos_photopion()
+{
+	return dat.neutrino_el_pg;
+}
+vector<double> AM3::get_electron_anti_neutrinos_photopion()
+{
+	return dat.neutrino_el_anti_pg;
+}
+vector<double> AM3::get_muon_neutrinos_photopion()
+{
+	return dat.neutrino_mu_pg;
+}
+vector<double> AM3::get_muon_anti_neutrinos_photopion()
+{
+	return dat.neutrino_mu_anti_pg;
+}
+vector<double> AM3::get_neutrinos_photopion()
+{
+	vector<double> res = dat.neutrino_el_pg;
+	for (int i = 0; i < dat.nbins_nu; i++)
+		res[i] += dat.neutrino_el_anti_pg[i] + dat.neutrino_mu_pg[i] + dat.neutrino_mu_anti_pg[i];
+	return res;
+}
+// proton proton neutrinos
+vector<double> AM3::get_electron_neutrinos_proton_proton()
+{
+	return dat.neutrino_el_pp;
+}
+vector<double> AM3::get_electron_anti_neutrinos_proton_proton()
+{
+	return dat.neutrino_el_anti_pp;
+}
+vector<double> AM3::get_muon_neutrinos_proton_proton()
+{
+	return dat.neutrino_mu_pp;
+}
+vector<double> AM3::get_muon_anti_neutrinos_proton_proton()
+{
+	return dat.neutrino_mu_anti_pp;
+}
+vector<double> AM3::get_neutrinos_proton_proton()
+{
+	vector<double> res = dat.neutrino_el_pp;
+	for (int i = 0; i < dat.nbins_nu; i++)
+		res[i] += dat.neutrino_el_anti_pp[i] + dat.neutrino_mu_pp[i] + dat.neutrino_mu_anti_pp[i];
 	return res;
 }
 
