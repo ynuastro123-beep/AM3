@@ -16,24 +16,6 @@
 #include <vector>
 #include <tuple>
 
-//! naming rules for particles:
-//! LepE = electrons, LepG = photons, HadP = protons, 
-//! HadN = neutrons, Nu = neutrinos, Pi = pions, Mu = muons
-//! muons
-    //! MpL = left-handed positive muons
-    //! MpR = right-handed positive muons
-    //! MmL = left-handed negative muons
-    //! MmR = right-handed negative muons
-//! neutrinos
-    //! NUe = electron neutrinos
-    //! NueA = anti-electron neutrinos
-    //! Num = muon neutrinos
-    //! NumA = anti-muon neutrinos
-//! pions
-    //! Pip = positive pions
-    //! Pim = negative pions
-    //! Pi0 = neutral pions
-
 
 /**
  * @class AM3
@@ -421,11 +403,7 @@ class AM3
     vector<double> get_pions_proton_proton(); //! return charged pion spectrum from p-p in cm^-3
     
     //! muons
-    //! MpL = left-handed positive muons
-    //! MpR = right-handed positive muons
-    //! MmL = left-handed negative muons
-    //! MmR = right-handed negative muons
-    //! Mu = all muons
+    
     vector<double> get_mu_plus_left(); 
     vector<double> get_mu_plus_right();
     vector<double> get_mu_minus_left();
@@ -433,17 +411,17 @@ class AM3
     vector<double> get_muons();
     
     // //! pg = p-gamma muons
-    // vector<double> get_mu_plus_left_pg(); 
-    // vector<double> get_mu_plus_right_pg();
-    // vector<double> get_mu_minus_left_pg();
-    // vector<double> get_mu_minus_right_pg();
-    // vector<double> get_muons_pg();
+    vector<double> get_mu_plus_left_photopion(); 
+    vector<double> get_mu_plus_right_photopion();
+    vector<double> get_mu_minus_left_photopion();
+    vector<double> get_mu_minus_right_photopion();
+    vector<double> get_muons_photopion();
     // //! pp = p-p muons
-    // vector<double> get_mu_plus_left_pp(); 
-    // vector<double> get_mu_plus_right_pp();
-    // vector<double> get_mu_minus_left_pp();
-    // vector<double> get_mu_minus_right_pp();
-    // vector<double> get_muons_pp();
+    vector<double> get_mu_plus_left_proton_proton(); 
+    vector<double> get_mu_plus_right_proton_proton();
+    vector<double> get_mu_minus_left_proton_proton();
+    vector<double> get_mu_minus_right_proton_proton();
+    vector<double> get_muons_proton_proton();
     
     //! neutrinos
     vector<double> get_electron_neutrinos(); //! Return electron neutrino spectrum, , Edn/dE, in cm^-3
@@ -452,16 +430,16 @@ class AM3
     vector<double> get_muon_anti_neutrinos(); //! Return anti-muon neutrino spectrum, , Edn/dE, in cm^-3
     vector<double> get_neutrinos(); //! Return all-flavor neutrino spectrum, , Edn/dE, in cm^-3
     // // components
-    // vector<double> get_electron_neutrinos_pg(); //! electron neutrinos
-    // vector<double> get_electron_anti_neutrinos_pg(); //! Anti-electron neutrinos
-    // vector<double> get_muon_neutrinos_pg(); //! muon neutrinos
-    // vector<double> get_muon_anti_neutrinos_pg(); //! anti-muon neutrinos
-    // vector<double> get_neutrinos_pg(); //! all flavor neutrinos
-    // vector<double> get_electron_neutrinos_pp(); //! electron neutrinos
-    // vector<double> get_electron_anti_neutrinos_pp(); //! Anti-electron neutrinos
-    // vector<double> get_muon_neutrinos_pp(); //! muon neutrinos
-    // vector<double> get_muon_anti_neutrinos_pp(); //! anti-muon neutrinos
-    // vector<double> get_neutrinos_pp(); //! all flavor neutrinos
+    vector<double> get_electron_neutrinos_photopion(); //! electron neutrinos
+    vector<double> get_electron_anti_neutrinos_photopion(); //! Anti-electron neutrinos
+    vector<double> get_muon_neutrinos_photopion(); //! muon neutrinos
+    vector<double> get_muon_anti_neutrinos_photopion(); //! anti-muon neutrinos
+    vector<double> get_neutrinos_photopion(); //! all flavor neutrinos
+    vector<double> get_electron_neutrinos_proton_proton(); //! electron neutrinos
+    vector<double> get_electron_anti_neutrinos_proton_proton(); //! Anti-electron neutrinos
+    vector<double> get_muon_neutrinos_proton_proton(); //! muon neutrinos
+    vector<double> get_muon_anti_neutrinos_proton_proton(); //! anti-muon neutrinos
+    vector<double> get_neutrinos_proton_proton(); //! all flavor neutrinos
 
     //! electrons/positrons
     vector<double> get_electrons(); 

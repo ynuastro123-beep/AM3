@@ -429,13 +429,23 @@ PYBIND11_MODULE(am3lib, am3lib)
 	am3.def("get_pion_plus_proton_proton", GET_ARGS_VEC(AM3, get_pion_plus_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of positive proton-proton pions");
 	am3.def("get_pion_minus_proton_proton", GET_ARGS_VEC(AM3, get_pion_minus_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of negative proton-proton pions");
 
-
 	am3.def("get_muons", GET_ARGS_VEC(AM3, get_muons, double), "Get array with EdN_dEdV [1/cm³] of all muons");
 	am3.def("get_mu_minus_left", GET_ARGS_VEC(AM3, get_mu_minus_left, double), "Get array with EdN_dEdV [1/cm³] of left-handed negative muons");
 	am3.def("get_mu_minus_right", GET_ARGS_VEC(AM3, get_mu_minus_right, double), "Get array with EdN_dEdV [1/cm³] of right-handed negative muons");
 	am3.def("get_mu_plus_left", GET_ARGS_VEC(AM3, get_mu_plus_left, double), "Get array with EdN_dEdV [1/cm³] of left-handed positive muons");
 	am3.def("get_mu_plus_right", GET_ARGS_VEC(AM3, get_mu_plus_right, double), "Get array with EdN_dEdV [1/cm³] of right-handed positive muons");
 
+	am3.def("get_muons_photopion", GET_ARGS_VEC(AM3, get_muons_photopion, double), "Get array with EdN_dEdV [1/cm³] of all photopion produced muons");
+	am3.def("get_mu_minus_left_photopion", GET_ARGS_VEC(AM3, get_mu_minus_left_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced left-handed negative muons");
+	am3.def("get_mu_minus_right_photopion", GET_ARGS_VEC(AM3, get_mu_minus_right_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced right-handed negative muons");
+	am3.def("get_mu_plus_left_photopion", GET_ARGS_VEC(AM3, get_mu_plus_left_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced left-handed positive muons");
+	am3.def("get_mu_plus_right_photopion", GET_ARGS_VEC(AM3, get_mu_plus_right_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced right-handed positive muons");
+
+	am3.def("get_muons_proton_proton", GET_ARGS_VEC(AM3, get_muons_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of all proton-proton produced muons");
+	am3.def("get_mu_minus_left_proton_proton", GET_ARGS_VEC(AM3, get_mu_minus_left_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced left-handed negative muons");
+	am3.def("get_mu_minus_right_proton_proton", GET_ARGS_VEC(AM3, get_mu_minus_right_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced right-handed negative muons");
+	am3.def("get_mu_plus_left_proton_proton", GET_ARGS_VEC(AM3, get_mu_plus_left_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced left-handed positive muons");
+	am3.def("get_mu_plus_right_proton_proton", GET_ARGS_VEC(AM3, get_mu_plus_right_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced right-handed positive muons");
 
 	am3.def("get_neutrinos", GET_ARGS_VEC(AM3, get_neutrinos, double), "Get array with EdN_dEdV [1/cm³] of neutrinos and anti-neutrinos of all flavors");
 	am3.def("get_electron_neutrinos", GET_ARGS_VEC(AM3, get_electron_neutrinos, double), "Get array with EdN_dEdV [1/cm³] of electron-flavored neutrinos");
@@ -443,6 +453,17 @@ PYBIND11_MODULE(am3lib, am3lib)
 	am3.def("get_muon_neutrinos", GET_ARGS_VEC(AM3, get_muon_neutrinos, double), "Get array with EdN_dEdV [1/cm³] of muon-flavored neutrinos");
 	am3.def("get_muon_anti_neutrinos", GET_ARGS_VEC(AM3, get_muon_anti_neutrinos, double), "Get array with EdN_dEdV [1/cm³] of muon-flavored anti neutrinos");
 
+	am3.def("get_neutrinos_photopion", GET_ARGS_VEC(AM3, get_neutrinos_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced neutrinos and anti-neutrinos of all flavors");
+	am3.def("get_electron_neutrinos_photopion", GET_ARGS_VEC(AM3, get_electron_neutrinos_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced electron-flavored neutrinos");
+	am3.def("get_electron_anti_neutrinos_photopion", GET_ARGS_VEC(AM3, get_electron_anti_neutrinos_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced electron-flavored anti neutrinos");
+	am3.def("get_muon_neutrinos_photopion", GET_ARGS_VEC(AM3, get_muon_neutrinos_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced muon-flavored neutrinos");
+	am3.def("get_muon_anti_neutrinos_photopion", GET_ARGS_VEC(AM3, get_muon_anti_neutrinos_photopion, double), "Get array with EdN_dEdV [1/cm³] of photopion produced muon-flavored anti neutrinos");
+
+	am3.def("get_neutrinos_proton_proton", GET_ARGS_VEC(AM3, get_neutrinos_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced neutrinos and anti-neutrinos of all flavors");
+	am3.def("get_electron_neutrinos_proton_proton", GET_ARGS_VEC(AM3, get_electron_neutrinos_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced electron-flavored neutrinos");
+	am3.def("get_electron_anti_neutrinos_proton_proton", GET_ARGS_VEC(AM3, get_electron_anti_neutrinos_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced electron-flavored anti neutrinos");
+	am3.def("get_muon_neutrinos_proton_proton", GET_ARGS_VEC(AM3, get_muon_neutrinos_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced muon-flavored neutrinos");
+	am3.def("get_muon_anti_neutrinos_proton_proton", GET_ARGS_VEC(AM3, get_muon_anti_neutrinos_proton_proton, double), "Get array with EdN_dEdV [1/cm³] of proton-proton produced muon-flavored anti neutrinos");
 
 	am3.def("get_electrons", GET_ARGS_VEC(AM3, get_electrons, double), "Get array with the current values of EdN_dEdV [1/cm³] for electrons.\nIf `get_process_merge_positrons_into_electrons() == 1`, this array will not be updated; the densities of electrons and positrons can only be checked via get_pairs().");
 	am3.def("get_positrons", GET_ARGS_VEC(AM3, get_positrons, double), "Get array with the current values of EdN_dEdV [1/cm³] for positrons.\nIf `get_process_merge_positrons_into_electrons() == 1`, this array will not be updated; the densities of electrons and positrons can only be checked via get_pairs().");
