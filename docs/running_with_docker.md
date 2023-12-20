@@ -17,7 +17,7 @@ Before beginning, ensure you have the following installed:
 ### Docker on Linux
 
 1. **Prepare the AM3 Directory**:
-   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM3 base directory.
+   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM$^3$ base directory.
 
 2. **Docker Configuration**:
    - **Grant Docker Sudo Rights**:
@@ -51,7 +51,7 @@ Before beginning, ensure you have the following installed:
 ## Docker on Mac
 
 1. **Prepare the AM3 Directory**:
-   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM3 base directory.
+   Move `AM3_ex_blazars.py`, `Docker_GUI`, `GUI_AM3.py`, `logo.png` to the AM$^3$ base directory.
    
 2. **Docker Configuration**:
    - **Grant Docker Sudo Rights**:

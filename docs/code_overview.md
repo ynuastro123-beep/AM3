@@ -1,7 +1,7 @@
 (code_overview)=
-# Overview of AM3
+# Overview of AM$^3$
 
-AM3 calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
+AM$^3$ calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
 
 |Particle                  | Designation in Python methods  |
 | -------------            | ---------                      
@@ -63,7 +63,7 @@ The following physics processes are taken into account:
 
 **Notes**: *(1)* Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. *(2)* Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
 
-For details on the implementation of the different processes we point to [Klinger et al - new paper placeholder]. The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
+For details on the implementation of the different processes we point to [Klinger et al - new paper placeholder]. The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
 
 
 ## Basic code structure
@@ -71,9 +71,9 @@ For details on the implementation of the different processes we point to [Klinge
 
 Because the Python interface allows the user to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
 
-In the following, we assume that AM3 has been compiled using `make clean; make lib` and imported as a Python module using `import am3lib`. 
+In the following, we assume that AM$^3$ has been compiled using `make clean; make lib` and imported as a Python module using `import am3lib`. 
 
-Running AM3 is possible through an user-interface class called `AM3` which communicates with the underlying C++ structure. This class is also mirrored in the python interface. At the beginning of each run it is thus neccesarry to initialize an `AM3` object:
+Running AM$^3$ is possible through an user-interface class called `AM3` which communicates with the underlying C++ structure. This class is also mirrored in the python interface. At the beginning of each run it is thus neccesarry to initialize an `AM3` object:
 
 `am3 = am3lib.AM3()`
 
@@ -81,7 +81,7 @@ Internally, each physics process is implemented in a separate C++ module, contai
 
 ## Energy Grids
 
-AM3 works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
+AM$^3$ works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
 While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids can initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
 
 `am3.set_energy_grid (minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
@@ -283,9 +283,9 @@ am3.set_powerlaw_injection_parameters_electrons(volume, # cm
 
 ```
 
-This method can be called at any time during the simulation. If you want to use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM3 will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
+This method can be called at any time during the simulation. If you want to use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM$^3$ will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
 
-**Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM3 only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
+**Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM$^3$ only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
 
 ## Profile timing
 
@@ -295,9 +295,9 @@ This method can be called at any time during the simulation. It overwrites any i
 
 ## Word of caution
 
-- **Radiation energy density.**: In principle, it is possible to reach a regime of catastrophically high radiation densities where the solver actually crashes due to numerical instability. The typical signature of this unstable regime is an exponential photon buildup followed by the replacement of densities and interaction rates with `nan`s. This may be triggered by high injection luminosities of cosmic-ray electrons, cosmic-ray protons, or external photons, coupled with a strong magnetic field, or a low escape rate that leads to unphysical particle pileup over time. **AM3 has no inbuilt sanity check for the selected simulation parameters, the injected particle rates, or the current radiation density levels. It is up to the user to verify at the end of the simulation that the densities and interaction rates are finite so as to confirm the validity of the predicted emission.**
+- **Radiation energy density.**: In principle, it is possible to reach a regime of catastrophically high radiation densities where the solver actually crashes due to numerical instability. The typical signature of this unstable regime is an exponential photon buildup followed by the replacement of densities and interaction rates with `nan`s. This may be triggered by high injection luminosities of cosmic-ray electrons, cosmic-ray protons, or external photons, coupled with a strong magnetic field, or a low escape rate that leads to unphysical particle pileup over time. **AM$^3$ has no inbuilt sanity check for the selected simulation parameters, the injected particle rates, or the current radiation density levels. It is up to the user to verify at the end of the simulation that the densities and interaction rates are finite so as to confirm the validity of the predicted emission.**
 
 
-- **Solver time step.**: As discussed under *Simulation Parameters*, the timestep of the numerical solver can be adjusted by the user for efficiency purposes. For example, in the AGN simulaton provided under `examples/examples_in_python`, the system is optically thin and a timestep of 10% of the dynamical timescale was sufficient to capture even the fastest high-energy interactions. The numerical solver may not capture the process correctly if the time step selected is several orders of magnitude larger than the interaction timescales. Therefore, when simulating very optically thick environments, an adequately small time step has to be adopted by the user. **AM3 does not internally check the relationship between the selected solver time step and the interaction timescales, nor the potential innaccuracies that can arise from setting time steps that are too large. It is up to the user to test the accuracy of the results, for example by checking that the predicted emission spectrum remains the same when a smaller solver time step is selected.**
+- **Solver time step.**: As discussed under *Simulation Parameters*, the timestep of the numerical solver can be adjusted by the user for efficiency purposes. For example, in the AGN simulaton provided under `examples/examples_in_python`, the system is optically thin and a timestep of 10% of the dynamical timescale was sufficient to capture even the fastest high-energy interactions. The numerical solver may not capture the process correctly if the time step selected is several orders of magnitude larger than the interaction timescales. Therefore, when simulating very optically thick environments, an adequately small time step has to be adopted by the user. **AM$^3$ does not internally check the relationship between the selected solver time step and the interaction timescales, nor the potential innaccuracies that can arise from setting time steps that are too large. It is up to the user to test the accuracy of the results, for example by checking that the predicted emission spectrum remains the same when a smaller solver time step is selected.**
 
-- **Flexibility of the model.** One of the useful features of this release of AM3 is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM3 to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM3 team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is solely responsible for comprehensively testing and validating the code when applying it to their specific purpose.**
+- **Flexibility of the model.** One of the useful features of this release of AM$^3$ is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM$^3$ to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM$^3$ team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is solely responsible for comprehensively testing and validating the code when applying it to their specific purpose.**

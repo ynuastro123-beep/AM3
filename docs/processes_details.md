@@ -1,7 +1,7 @@
 (sec_list_of_switches)=
 # List of switches
 
-The flexibility of AM3 is implemented by *switches* which allow to turn on/off processes and optimizations: Interaction channels can be switched on and off individually by means of binary switches. For example, running 
+The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and optimizations: Interaction channels can be switched on and off individually by means of binary switches. For example, running 
 
 ```
 am3.set_process_electron_compton_cooling(1)
