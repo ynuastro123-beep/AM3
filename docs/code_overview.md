@@ -164,21 +164,24 @@ am3.get_pairs_<process>() # array with particles per cubic centimeter
 
 where `<process>` can be `injected`, `annihilation`, `bethe_heitler`, or `photopion`.
 
-Additionally, by switching on `sim.process_parse_sed=1` before the beginning of the simulation, the photons emitted by the different processes are also accounted for separately, and their density spectra can be accessed with the following command syntax:
+Additionally, by switching on `sim.process_parse_sed=1` before the beginning of the simulation, the photons and neutrinos emitted by the different processes are also accounted for separately, and their density spectra can be accessed with the following command syntax:
 
 | Command | `<particle>` options   | `<process>` options | 
 |---------|---------------------|---------------------|
 | `am3.get_photons_<particle>_<process>()` | `injected_electrons`, <br />`annihilation_pairs`, <br />`bethe_heitler_pairs`, <br />`photo_meson_pairs`, <br />`pions`, <br />`muons` | `syn` (synchrotron), <br />`compton` (inverse Compton), <br />`syn_compton` (sum of both) |
-|`am3.get_photons_pi0_decay()` |      -   | -     | 
+|`am3.get_photons_pi0_decay_<process>()` |      -   | `photopion`   <br /> `proton_proton`   | 
+|`am3.get_<neutrino_species>_<process>()` |     `neutrinos`, <br />`muon_neutrinos`, <br />`muon_anti_neutrinos`, <br />`electron_neutrinos`, <br />`electron_anti_neutrinos`,  | `photopion`   <br /> `proton_proton`   | 
 
 For example, by calling
-
 ```
 am3.get_photons_photo_meson_pairs_compton() # array in photons per cubic centimeter 
 ```
+we retrieve an array with the density spectrum of inverse Compton radiation emitted by electron/positron pairs produced via the photo-meson process. For neutrinos we call 
 
-we retrieve an array with the density spectrum of inverse Compton radiation emitted by electron/positron pairs produced via the photo-meson process.
-
+```
+am3.get_neutrinos_proton_protonn() # array in neutirnos per cubic centimeter 
+```
+to get all neutrinos from proton-proton interactions.
 
 ## Accessing interaction timescales
 
