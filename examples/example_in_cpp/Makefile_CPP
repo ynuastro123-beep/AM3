@@ -1,0 +1,36 @@
+# See https://am3.readthedocs.io/en/latest/running_from_cpp.html for the instructions
+PATH_TO_MAIN = .
+PATH_TO_AM3 = .
+
+CPP = c++
+
+CPPFLAGS2 = -fPIC -O4 -std=c++11 -lgsl -lgslcblas
+# The following for debugging mode:
+#CPPFLAGS = -fopenmp -O0 -g -std=c++11 
+
+# Linking flag for Eigen
+PATH_TO_EIGEN = $(PATH_TO_AM3)/include/libEigen
+
+# Linking flags for compiling shared library
+INCLU = -I$(PATH_TO_AM3)/include -I$(PATH_TO_EIGEN) 
+
+# AM3 modules
+AM3_SRCS = $(wildcard $(PATH_TO_AM3)/src/*.cc)
+AM3_OBJS = $(AM3_SRCS:.cc=.o)
+AM3_HEADERS = $(wildcard $(PATH_TO_AM3)/include/AM3/*.h)
+
+$(PATH_TO_AM3)/src/%.o : $(PATH_TO_AM3)/src/%.cc
+	@echo "Compiling AM3 library..."
+	$(CPP) $(CPPFLAGS2)  $(INCLU) -c -o $@ $<
+
+all : $(PATH_TO_MAIN)/TestAM3withCpp
+
+$(PATH_TO_MAIN)/TestAM3withCpp :  $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) 
+	$(CPP) $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) -o $(PATH_TO_MAIN)/TestAM3withCpp $(CPPFLAGS2)
+
+$(PATH_TO_MAIN)/TestAM3withCpp.o : $(PATH_TO_MAIN)/TestAM3withCpp.cc
+	$(CPP) $(CPPFLAGS2)  $(INCLU) -c $(PATH_TO_MAIN)/TestAM3withCpp.cc -o $(PATH_TO_MAIN)/TestAM3withCpp.o
+
+.PHONY: clean
+clean:
+	rm -f $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) 
