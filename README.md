@@ -73,7 +73,7 @@ The directory `examples/examples_in_python` contains Jupyter notebooks each cont
 
 
 ## Alternatives
-- C++ : An example for a workflow in C++ can be found in `examples/examples_in_cpp`.
+- C++ : An example for a workflow in C++ can be found in `example/examples_in_cpp`.
 - Using Docker/a GUI: See `GUI/README.md` for a detailed instruction. 
 
 # (Inextensive) list of papers based on AM$^3$
