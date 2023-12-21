@@ -57,12 +57,6 @@ TARGET_LIB = libpython/am3lib.so
 lib : $(TARGET_LIB) 
 	@echo "Compiled. Type:" $(LIBTYPE)
 
-# Compile executable based on examples/AM3_main.cc and the GRB protons simple case 
-main_grbprotons : AM3_main_grbprotons.exe
-	@echo "Compiled. Type:" $(LIBTYPE) 
-
-main: AM3_main.exe
-	@echo "Compiled. Type:" $(LIBTYPE) 
 
 libpython/%.o : libpython/%.cc
 	$(CC_SHARED) $(CPPFLAGS_SHARED) $(INCLU_SHARED) -o $@ -c $^ $(LDFLAGS_SHARED)
@@ -82,14 +76,6 @@ else
 endif
 
 
-AM3_main_grbprotons.exe : $(OBJS) $(AM3_HEADERS) examples/AM3_main_grbprotons.o Makefile
-	$(LD)  $(OBJS) examples/AM3_main_grbprotons.o -o bin/AM3_main_grbprotons.exe $(LDFLAGS) 
-
-AM3_main.exe : $(OBJS) $(AM3_HEADERS) examples/AM3_main.o Makefile
-	$(LD)  $(OBJS) examples/AM3_main.o -o bin/AM3_main.exe $(LDFLAGS) 
-
-AM3_extfields.exe : $(OBJS) $(AM3_HEADERS) examples/AM3_extfields.o Makefile
-	$(LD) $(OBJS) examples/AM3_extfields.o -o bin/AM3_extfields.exe $(LDFLAGS)
 
 $(TARGET_LIB) : libpython/python_interface.o $(OBJS) $(AM3_HEADERS)
 	@echo "Calling targetlib..."
