@@ -23,7 +23,7 @@ Among the state-of-the-art multi-messenger simulation tools  `[see Cerruti et al
 
 In this open-source release, we are making :math:`{\rm AM^3}`  available with all its current features. The solver consists of a C++ library that can be compiled and deployed directly. Alternatively, we provide Python users with an interface that allows you to compile a shared library exposing all of :math:`{\rm AM^3}` 's high-level functions to Python 3. This means you can run simulations with :math:`{\rm AM^3}`  in pure Python without any significant loss of efficiency.
 
-If you use :math:`{\rm AM^3}`  for you project, please cite 
+If you use :math:`{\rm AM^3}`  for your project, please cite 
 Klinger at el (2023) `[arXiv e-print 2312.13371] <https://arxiv.org/abs/2312.13371>`_
 
 
