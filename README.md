@@ -26,7 +26,7 @@ A detailed user guide can be found under [this readthedocs](https://am3.readthed
 Below we give (brief) instructions on installation and executions while referring to the readthedocs for a more detailed explanation and documentation of all available features.
 
 If you use AM$^3$ for you project, please cite 
-Klinger at el (in preparation)
+Klinger at el (2023) [arXiv e-print 2312.13371](https://arxiv.org/abs/2312.13371)
 
 You want to contribute to AM$^3$? Great! You will need to register for a DESY gitlab account. For this, go to [gitlab.desy.de](https://gitlab.desy.de/) and select 'sign in with Helmholtz AAI'. Most (international) universities/science centers should be in the list, alternatively you can also register with your google account (by selecting 'google' from the list).
 Once your account is requested, send an email to [gitlab.service@desy.de](mailto:gitlab.service@desy.de), asking to enable your account (potentially specifying that you wish to contribute to AM$^3$). If you have issues with this or have any other question, contact us through [contact-am3@desy.de](mailto:contact-am3@desy.de).
