@@ -1303,7 +1303,7 @@ void SimulationManager::Calc_PI()
 
 		SA_Pim_pg->updateDeltaT(rp.dt);
 		dat.pion_minus_pg = SA_Pip->evolve(
-			rp.mag_field, dat.photons_on_had_grid, apip, Apip, qpip_pg, 
+			rp.mag_field, dat.photons_on_had_grid, apim, Apim, qpim_pg, 
 			dat.pion_minus_pg);
 	}
 	// p-p pion component
@@ -1319,7 +1319,7 @@ void SimulationManager::Calc_PI()
 
 		SA_Pim_pp->updateDeltaT(rp.dt);
 		dat.pion_minus_pp = SA_Pip->evolve(
-			rp.mag_field, dat.photons_on_had_grid, apip, Apip, qpip_pp, 
+			rp.mag_field, dat.photons_on_had_grid, apim, Apim, qpim_pp, 
 			dat.pion_minus_pp);
 	}
 
