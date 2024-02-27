@@ -1,5 +1,7 @@
 # Installation
 
+Download the [latest release](https://gitlab.desy.de/am3/am3), or clone the repository with `git clone https://gitlab.desy.de/am3/am3.git`
+
 AM$^3$ can be installed either through docker or by compiling the code yourself. 
 Here we describe how to run compile the code yourself and import it into python,
 see [this page](sec_run_with_docker) for running using docker or [this page](sec_run_with_c++)  for running directly in C++.
