@@ -6,3 +6,4 @@
  - [Rudolph et al, ApJ 950 (2023)](https://doi.org/10.3847/1538-4357/acc861)
  - [Yuan et al, ApJ 956 (2023)](https://doi.org/10.3847/1538-4357/acf615)
  - [Rudolph et al, arXiv 2309.08667 (2023)](https://arxiv.org/abs/2309.08667)
+ - [Yuan et al, arXiv: 2401.09320 (2024)](https://arxiv.org/abs/2401.09320)
