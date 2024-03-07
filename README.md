@@ -7,8 +7,6 @@
      align="middle"/>
 </p>
 
-  
-  
 
 # Overview
 
@@ -39,32 +37,25 @@ This is a very short explanation how to compile and run AM$^3$, a more detailed 
 
 ## Prerequisites
 
-    - C++11 or aove compiler & make (e.g. `sudo apt install make` and  `sudo apt install gcc-c++` using apt)
+    - C++11 or above compiler & make (e.g. `sudo apt install make` and  `sudo apt install gcc-c++` using apt)
     - gsl library for mathematical special functions in C++ (e.g. `sudo apt install libgsl-dev libgsl` using apt)
-    - eigen library for matrix operations (currently included in the repo)
+    - eigen3 library for matrix operations (e.g. `sudo apt install libeigen3-dev`)
     - Python 3.x
-    - pybind11 (e.g. `conda install pybind11` using conda)
-    - potentially numpy (e.g. `conda install numpy` using numpy)
 
 Running directly in AM3s native language C++ is also possible, removing the requirements of \[Python 3.x, pybind11, numpy \] from the above list.
 
 ## Compiling and importing the library
-**1. Making AM$^3$** 
 
-Simply use `make` in the root AM$^3$ directory to compile and link AM$^3$ for the first time using the Makefile provided. For remaking remember to `make clean` first. 
-
-Running `make lib` compiles the core C++ library followed by the shared Python library. 
-If successful, this should appear as `$PYTHON_ROOT/lib/pybind_am3.so`, where `$PYTHON_ROOT` is the root directory of this repository.
-
-To build AM$^3$ Python library on MacOS, use the local python3 (e.g., from `/usr/local/bin/python3`) instead of the conda/anaconda one to avoid pybind11 issues.
-
-**2. Import the library to python**
-It is important to add the absolute path of the `lib/` subdirectory to your `PYTHONPATH`.
-
-You can then import it as a module in the beginning if your Python routine:
+am3 is using `scikit-build-core` to build a python package. If you just want to use am3 from Python, just run
 
 ```
-import pybind_am3 as am3
+pip install .
+```
+in the root of this repository.
+
+After that, you should be able to
+```
+import am3
 ```
 
 **3. Examples in python** 
