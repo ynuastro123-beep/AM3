@@ -7,6 +7,7 @@ name = "am3"
 version = "1.0.1"
 description = "AM³ is a software package for simulating lepto-hadronic interactions in astrophysical environments."
 license = {text = "BSD-3-Clause"}
+readme = "README.md"
 authors = [
     {name = "Annika Rudolph", email = "annika.rudolph@desy.de"},
     {name = "Xavier de Sousa Ferreira Rodrigues", email = "xavier.rodrigues@desy.de"},
