@@ -2,9 +2,10 @@
    sphinx-quickstart on Sat Sep 23 17:52:17 2023.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
-*********************************************************************
+
+*************************************************************************************
 Welcome to the :math:`{\rm AM^3}`  (Astrophysical Multi-Messenger Modeling) Software!
-*********************************************************************
+*************************************************************************************
 
 .. image:: ./media/logo.png
    :align: center
@@ -17,7 +18,7 @@ Welcome to the :math:`{\rm AM^3}`  (Astrophysical Multi-Messenger Modeling) Soft
 It solves the time-dependent partial differential equations for the energy spectra of electrons, positrons, protons, neutrons, photons, neutrinos as well as charged secondaries (pions and muons), immersed in an isotropic magnetic field. Crucially, it accounts for the fact that photons and charged secondaries emitted in electromagnetic and hadronic interactions feed back into the interaction rates in a time-dependent manner, therefore grasping non-linear effects including electromagnetic cascades. 
 
 Among the state-of-the-art multi-messenger simulation tools  `[see Cerruti et al (2021)] <https://doi.org/10.22323/1.395.0979>`_
-:math:`{\rm AM^3}`  is the most computationally efficient, making it possible to scan vast source parameter scans and fit the observational data. It has been deployed to explain multi-wavelength observations from blazars, gamma-ray bursts and tidal disruption events, for a full list of references using :math:`{\rm AM^3}` see :ref:`below<(Inextensive) list of papers based on AM3:>`.
+:math:`{\rm AM^3}`  is the most computationally efficient, making it possible to scan vast source parameter scans and fit the observational data. It has been deployed to explain multi-wavelength observations from blazars, gamma-ray bursts and tidal disruption events, for a full list of references using :math:`{\rm AM^3}` see :ref:`below <papers>`.
 
 
 
@@ -31,8 +32,11 @@ You want to contribute to :math:`{\rm AM^3}`  ? Great! You will need to register
 Once your account is requested, send an email to `gitlab.service@desy.de <mailto:gitlab.service@desy.de>`_ , asking to enable your account (potentially specifying that you wish to contribute to :math:`{\rm AM^3}`  ). If you have issues with this or any other question, contact us through `contact-am3@desy.de <mailto:contact-am3@desy.de>`_.
 
 
-(Inextensive) list of papers based on :math:`{\rm AM^3}`  :
-******************************************
+.. _papers:
+
+(Inextensive) list of papers based on :math:`{\rm AM^3}`
+********************************************************
+
 .. include:: list_of_papers.md
    :parser: myst_parser.sphinx_
 
