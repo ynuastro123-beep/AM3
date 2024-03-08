@@ -30,14 +30,13 @@ You want to contribute to AM³? Great! You will need to register for a DESY gitl
 Once your account is requested, send an email to [gitlab.service@desy.de](mailto:gitlab.service@desy.de), asking to enable your account (potentially specifying that you wish to contribute to AM³). If you have issues with this or have any other question, contact us through [contact-am3@desy.de](mailto:contact-am3@desy.de).
 
 
-
 # Installation \& Execution: Manual Installation \& Execution through Python interface
 
 This is a very short explanation how to compile and run AM³, a more detailed description can be found in [this readthedocs](https://am3.readthedocs.io/en/latest/).
 
 ## Prerequisites
 
-- C++11 or above compiler & cmake (e.g. `sudo apt install gcc-c++ cmake` using apt)
+- C++11 or above compiler & cmake (e.g. `sudo apt install g++ cmake` using apt)
 - gsl library for mathematical special functions in C++ (e.g. `sudo apt install libgsl-dev libgsl` using apt)
 - eigen3 library for matrix operations (e.g. `sudo apt install libeigen3-dev`)
 - Python 3.x
