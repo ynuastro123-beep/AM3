@@ -65,7 +65,7 @@ The following physics processes are taken into account:
 
 **Notes**: *(1)* Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. *(2)* Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
 
-For details on the implementation of the different processes we point to [Klinger et al - new paper placeholder]. The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
+For details on the implementation of the different processes we point to Klinger at el (2023) `[arXiv e-print 2312.13371] <https://arxiv.org/abs/2312.13371>`_. The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
 
 
 ## Basic code structure
@@ -86,7 +86,7 @@ Internally, each physics process is implemented in a separate C++ module, contai
 AM$^3$ works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
 While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids can initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
 
-`am3.set_energy_grid (minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
+`am3.update_energy_grid(minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
 
 The proton, neutron, pion and muon grid has a minimum energy of $1$ GeV (corresponding approximately to the proton rest mass). The electron grid has minimum energy $m_e c^2$. If the grids are not explicitly initialized, they take the default values.
 
@@ -112,8 +112,8 @@ It should be set before the beginning of the simulation with `am3.set_escape_tim
 **Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
 
 -  **Escape fraction $\eta_{X, \mathrm{esc}}$.** where $X$ can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.\
-  The absolute rate of physical escape of each particle species is given in $s^{-1}$ by $1/ t_\mathrm{esc} \eta_{X, esc}$.\
-  Access current value in seconds with `am3.get_escape_timescale()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.\
+  The absolute rate of physical escape of each particle species is given in $s^{-1}$ by $\eta_{X, esc}/ t_\mathrm{esc}$.\
+  Access current value with `am3.get_escape_fraction_<particle>()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.\
   This may be adjusted before the beginning of the simulation with `am3.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.\
   Alternatively, the functions `am3.set_escape_fraction_charged_particles(fraction)`and `am3.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
 
@@ -122,8 +122,8 @@ It should be set before the beginning of the simulation with `am3.set_escape_tim
   It should be set before the beginning of the simulation with `am3.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
   **Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
 
-- **Magnetic field strength $B$.** This magnetic field is considered homogeneous and isotropic.\
-  Access current value in gauss using `am3.get_mag_field()`\
+- **Magnetic field strength $B$.** This turbulent magnetic field is considered homogeneous and isotropic.\
+  Access current value in Gauss using `am3.get_mag_field()`\
   It should be set before the beginning of the simulation with `am3.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
 
 - **Density of target protons for pp interactions $n_\mathrm{pp}$.** This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`am3.set_process_pp(1)`, see [List of switches](sec_list_of_switches)).\
@@ -146,7 +146,7 @@ The current particle density spectra can be accessed in the form of Numpy arrays
 am3.get_<particle>()
 ```
 
-where `<particle>` represents one of the Python particle designations provided at the beginning of this overview. For example, `am3.get_photons()` returns the current photon density spectrum per cubic  centimeter. Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.
+where `<particle>` represents one of the Python particle designations provided at the beginning of this overview. For example, `am3.get_photons()` returns the current photon density spectrum per cubic centimeter. Before the first step of the time-dependent solver is performed, all particle densities are initialized to zero.
 
 The particle densities can also be set at any moment during runtime using
 
@@ -158,15 +158,15 @@ Note, however, that this does not simulate particle injection, since it does not
 
 #### Accessing particle emission from a specific process
 
-It is possible to access the current density spectrum of electron-positron pairs produced by specific processes by using
+When switching on `am3.set_process_parse_sed(True)`, it is possible to access the current density spectrum of secondaries produced by specific processes, following the structure:
 
 ```
-am3.get_pairs_<process>() # array with particles per cubic centimeter
+am3.get_<paritcle>_<process>() # array with particles per cubic centimeter
 ```
 
-where `<process>` can be `injected`, `annihilation`, `bethe_heitler`, or `photopion`.
-
-Additionally, by switching on `sim.process_parse_sed=1` before the beginning of the simulation, the photons and neutrinos emitted by the different processes are also accounted for separately, and their density spectra can be accessed with the following command syntax:
+For pions, muons and neutrinos, `<process>` can be `photopion`, or `proton_proton`.
+For electron-positron pairs, `<process>` can be `injected`, `annihilation`, `bethe_heitler`, `photopion`, or `proton_proton`.
+For photons, we implemented the following options:
 
 | Command | `<particle>` options   | `<process>` options | 
 |---------|---------------------|---------------------|
@@ -181,9 +181,9 @@ am3.get_photons_photo_meson_pairs_compton() # array in photons per cubic centime
 we retrieve an array with the density spectrum of inverse Compton radiation emitted by electron/positron pairs produced via the photo-meson process. For neutrinos we call 
 
 ```
-am3.get_neutrinos_proton_protonn() # array in neutirnos per cubic centimeter 
+am3.get_neutrinos_proton_proton() # array in neutirnos per cubic centimeter 
 ```
-to get all neutrinos from proton-proton interactions.
+to get neutrinos of all falvours from proton-proton interactions.
 
 ## Accessing interaction timescales
 
@@ -236,7 +236,7 @@ The current values for the acceleration factors may be retrieved replacing `set`
 
 ## Particle injection
 
-To inject a given particle distribution, use the respective "set injection" methods of the I/O module:
+To inject a given particle distribution, use the respective "set injection" methods:
 
 ```
 am3.set_injection_rate_<particle>(array_in_particle_number_per_second_per_cm3)
@@ -252,23 +252,24 @@ am3.get_injection_rate_<particle>()
 
 which returns an array containing the number of particles injected per cubic centimeter per second. This does not include injection due to particle interactions, but refers only to the injection rates set by the user.
 
-In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an eternal photon field, such as from a broad line region surrounding an AGN jet (see `examples/exaples_in_python/example_blazar_external_field.ipynb`). 
+In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an external photon field, such as from a broad line region surrounding an AGN jet (see `examples/exaples_in_python/example_blazar_external_field.ipynb`). 
 
 Injection rate arrays are initialized to zeros, and can be set prior to the beginning of the time-dependent simulation or at any point during the simulation. Once an injection spectrum is defined using the above method, an injection term is aded to the equations. Particles of that species will be injected into the system at the given rates at every time stap until the end of the simulation, or until the same method is called again with a different input. 
 
-### Injection of protons and electrons using template power-law spectra
+### Injection of protons and electrons using template broken power-law spectra
 
-Additionally to the above-mentioned injeciton methods, cosmic-ray electrons and protons can also be injected in the form of a power-law spectrum by means of template functions:
+Additionally to the above-mentioned injeciton methods, cosmic-ray electrons and protons can also be injected in the form of a broken-power-law spectrum by means of template functions:
 
 ```
-am3.set_powerlaw_injection_parameters_electrons(volume_in_cm3, 
-                                               injection_luminosity_in_erg_per_s,
-                                               emin_in_eV, 
-                                               ebreak_in_eV,
-                                               emax_in_eV,
-                                               index_below_break, 
-                                               index_above_break,
-                                               cutoff_steepness)
+am3.set_powerlaw_injection_parameters_electrons(
+  volume_in_cm3, 
+  injection_luminosity_in_erg_per_s,
+  emin_in_eV, 
+  ebreak_in_eV,
+  emax_in_eV,
+  index_below_break, 
+  index_above_break,
+  cutoff_steepness)
 ```
 
 and similarly for protons. For example, to inject a simple $E^{-2}$ power-law proton spectrum ranging from cold protons up to 1 PeV with a simple exponential cutoff, we would use
@@ -276,15 +277,16 @@ and similarly for protons. For example, to inject a simple $E^{-2}$ power-law pr
 ```
 light_speed = 3e10 # cm/s
 volume = 4/3. * np.pi * (am3.get_escape_timescale * light_speed) ** 3 # cm
-am3.set_powerlaw_injection_parameters_electrons(volume, # cm
-                                               1e45,   # erg/s
-                                               1e9,    # eV
-                                               1e9,    # eV
-                                               1e15,   # eV
-                                               2.0,  
-                                               2.0,
-                                               1.0     # cutoff steepness
-                                               )
+am3.set_powerlaw_injection_parameters_electrons(
+  volume, # cm
+  1e45,   # erg/s
+  1e9,    # eV
+  1e9,    # eV
+  1e15,   # eV
+  2.0,  
+  2.0,
+  1.0     # cutoff steepness
+)
 
 ```
 
@@ -296,7 +298,7 @@ This method can be called at any time during the simulation. If you want to use 
 
 If you want to measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`. 
 
-This method can be called at any time during the simulation. It overwrites any injection of the same particle species set previously either using this method or `io.set_injection_rate_<particle>()`.
+This method can be called at any time during the simulation. It stores only the run times of the last time step.
 
 ## Word of caution
 

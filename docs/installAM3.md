@@ -34,20 +34,20 @@ The latter can be realised by creating a fixed conda environment in which you fi
     ````
     
 2. Run `make lib` to compile and link AM$^3$. This will create the library
-    in the relative folder  `libpython/lib/pybind_am3.so`
+    in the relative folder  `libpython/am3lib.so`
 
 
 ## Importing the library in python
 
-In order to use the library add its path `$YOUR_PATH_TO_AM3/libpython/lib` (where `$YOUR_PATH_TO_AM3` should be replaced with the directory where you store AM$^3$) to your `PYTHONPATH`. This can be done by running in a terminal
+In order to use the library add its path `$YOUR_PATH_TO_AM3/libpython` (where `$YOUR_PATH_TO_AM3` should be replaced with the directory where you store AM$^3$) to your `PYTHONPATH`. This can be done by running in a terminal
 
 ```bash
-export PYTHONPATH="$YOUR_PATH_TO_AM3/libpython/lib"
+export PYTHONPATH="$YOUR_PATH_TO_AM3/libpython"
 ```
 To add it *permanently* to you python path, adding the above line to the end of your `~/.bashrc` file (if you are on linux and using bash), or to the end of your `~/.bash_profile` (if you ar on OS). \
 Alternatively, you can simply link to it during your python run, by adding
 
 ```python
 import sys
-sys.path.append($YOUR_PATH_TO_AM3/libpython/lib)
+sys.path.append($YOUR_PATH_TO_AM3/libpython)
 ```
