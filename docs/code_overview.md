@@ -53,10 +53,10 @@ The following physics processes are taken into account:
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |$\gamma \gamma$ annihilation   | `annnihilation`  | $\alpha_\gamma$, $Q_{e^{\pm}}$                                        |
-|Photo-pair production          | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
+|Bethe-Heitler pair production  | `bethe_heitler`  | $\dot{E}_p$, $Q_{e^{\pm}}$                                            |
 |Photo-pion production          | `photopion`      | $\alpha_{\gamma}$, $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$              |
 |Proton-proton interactions     | `proton_proton`  | $\alpha_p$, $Q_{\pi^\pm}$, $Q_\gamma$                                 |
-|Expansion of the regino.       | `expansion`      | $\alpha$ for all particles                                            |
+|Expansion of the region.       | `expansion`      | $\alpha$ for all particles                                            |
 |Adiabatic cooling              | `adiabatic`      | $\dot{E}$ for all charged particles                                   |
 |Escape                         | `escape`         | $\alpha$ for all particles                                            |
 |Pion decay                     | `pion_decay`     | $\alpha_{\pi^\pm}$, $Q_{\mu^\pm}$, $Q_{\nu_\mu}$                      |
