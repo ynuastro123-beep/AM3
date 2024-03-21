@@ -1,0 +1,23 @@
+target_sources(am3 PRIVATE
+    Acceleration.cc
+    AM3Arrays.cc
+    AM3.cc
+    BetheHeitler.cc
+    Escape.cc
+    Expansion.cc
+    HadronicInverseCompton.cc
+    HadronicSynchrotron.cc
+    Injection.cc
+    InverseCompton.cc
+    math.cc
+    MuonDecay.cc
+    PairProduction.cc
+    PhotoPion.cc
+    PhysicsHandler.cc
+    PionDecay.cc
+    ProtonProton.cc
+    RunParams.cc
+    SimulationManager.cc
+    Solver.cc
+    Synchrotron.cc
+)

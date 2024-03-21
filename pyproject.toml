@@ -1,0 +1,54 @@
+[build-system]
+requires = ["scikit-build-core", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "am3"
+version = "1.0.1"
+description = "AM³ is a software package for simulating lepto-hadronic interactions in astrophysical environments."
+license = {text = "BSD-3-Clause"}
+readme = "README.md"
+authors = [
+    {name = "Annika Rudolph", email = "annika.rudolph@desy.de"},
+    {name = "Xavier de Sousa Ferreira Rodrigues", email = "xavier.rodrigues@desy.de"},
+    {name = "Gaëtan Fichet de Clairfontaine", email = "gaetan.fichet-de-clairfontaine@physik.uni-wuerzburg.de"},
+    {name = "Chengchao Yuan", email = "chengchao.yuan@desy.de"},
+    {name = "Marc Klinger", email = "marc.klinger@desy.de"},
+]
+requires-python = ">=3.7"
+
+classifiers = [
+    'Development Status :: 4 - Beta',
+    'Intended Audience :: Science/Research',
+    'License :: OSI Approved :: BSD License',
+    'Operating System :: MacOS',
+    'Operating System :: POSIX :: Linux',
+    'Programming Language :: Python :: 3 :: Only',
+]
+
+[project.optional-dependencies]
+docs = [
+    "myst_parser",
+    "ipython",
+    "rtds_action",
+    "pybind11",
+    "numpy",
+    "sphinx_rtd_dark_mode",
+    "better_apidoc",
+    "sphinx-gallery<0.11",
+    "docutils",
+    "nbsphinx",
+]
+
+[project.urls]
+repository = "https://gitlab.desy.de/am3/am3"
+documentation = "https://am3.readthedocs.io/en/latest/"
+
+
+[tool.scikit-build]
+install.components = ["Python", "Runtime"]
+cmake.targets = ["pyam3"]
+cmake.args = [
+    "-DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON",
+    "-DCMAKE_INSTALL_RPATH_USE_LINK_PATH:BOOL=ON",
+]

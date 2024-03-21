@@ -91,10 +91,8 @@ namespace py = pybind11;
 		a.function(std::vector<type>(array.data(), array.data() + array.size()));}
 
 
-using std::cout;
-using std::endl;
 
-PYBIND11_MODULE(am3lib, am3lib)
+PYBIND11_MODULE(am3, am3lib)
 {
 	py::class_<AM3> am3(am3lib, "AM3");
 	// am3.def(py::init<SimulationManager &, RunParams &, AM3Arrays &>());

@@ -12,42 +12,71 @@ The latter can be realised by creating a fixed conda environment in which you fi
 
 ## Prerequisites
 
-1. python3
-    - pybind11: install e.g. through conda `sudo conda install pybind11`
-    - numpy
+External dependencies for both Python and C++ builds:
 
-2. g++
-    - gsl library: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install libgsl-dev libgsl`
-    - C++ compiler: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install gcc-c++`
+- Eigen3 library: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install libeigen3-dev`
+- gsl library: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install libgsl-dev libgsl`
+- C++ compiler: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install g++`
 
-3. make: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install make`
+For the Python build: python 3.7+
 
-## Making AM$^3$
-
-1. Adjust the paths in the makefile
-
-    ````
-    PYTHON_BASE = $(shell python -c "import sys; print(sys.base_prefix)")
-    PATH_TO_PYTHONLIB = $(PYTHON_BASE)/lib
-    PYTHONROOT = $(PYTHON_BASE)/include/python3.7m
-
-    ````
-    
-2. Run `make lib` to compile and link AM$^3$. This will create the library
-    in the relative folder  `libpython/am3lib.so`
+For the C++ build:
+- cmake: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install cmake`
 
 
-## Importing the library in python
 
-In order to use the library add its path `$YOUR_PATH_TO_AM3/libpython` (where `$YOUR_PATH_TO_AM3` should be replaced with the directory where you store AM$^3$) to your `PYTHONPATH`. This can be done by running in a terminal
+## Installing the python bindings
 
-```bash
-export PYTHONPATH="$YOUR_PATH_TO_AM3/libpython"
+Just run `pip install .`.
+
+You may want to create a new virtual environment for am3 first, e.g.:
+
 ```
-To add it *permanently* to you python path, adding the above line to the end of your `~/.bashrc` file (if you are on linux and using bash), or to the end of your `~/.bash_profile` (if you ar on OS). \
-Alternatively, you can simply link to it during your python run, by adding
+$ python -m venv venv
+$ source venv/bin/activate
+$ pip intall venv
+```
 
-```python
-import sys
-sys.path.append($YOUR_PATH_TO_AM3/libpython)
+You can also install am3 in "development mode", this will rebuild the C++ code on import automatically,
+so you can even change the C++ code and immediately see the effect of changes:
+
+```
+$ python3 -m venv venv
+$ source venv/bin/activate
+$ pip install 'scikit-build-core[pyproject]' pybind11 ninja cmake'
+$ pip install -e '.[all]' --no-build-isolation --config-settings=editable.rebuild=true --config-settings=build-dir=build
+```
+
+
+## Installing AM3 as a C++ library
+
+The C++ library is using cmake as a build system, to configure, build and install AM³:
+
+```
+$ cmake -S . -B build
+$ cmake --build build
+$ cmake --install build
+```
+
+### Common cmake configuration options
+
+All these options need to be passed to the first `cmake` call above (`cmake -S . -B build`).
+
+* To install `am3` into a custom location, as you might not have access to `/usr/bin`, add
+    ```
+    -DCMAKE_INSTALL_PREFIX=~/.local/am3
+    ```
+
+* If you just want to build the C++ library, and not the python bindings:
+    ```
+    -DPYTHON=OFF
+    ```
+
+### Using AM3 C++ library
+
+See `examples/examples_in_cpp/cmake` for a minimum example,
+it boils down to:
+```
+find_package(AM3 CONFIG REQUIRED)
+target_link_libraries(your_program PRIVATE AM3::am3)
 ```

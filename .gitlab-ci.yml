@@ -1,0 +1,48 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+test-python-build:
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.10", "3.11", "3.12"]
+
+  image: python:${PYTHON_VERSION}
+
+  variables:
+    # needed to avoid interactive prompts during installation
+    DEBIAN_FRONTEND: "noninteractive"
+
+  before_script:
+    # install build dependencies
+    - apt update && apt install -y g++ cmake libeigen3-dev libgsl-dev
+    - python --version
+
+  script:
+    - python -m pip install .
+    - python -c 'import am3; am3.AM3().init_kernels()'
+
+
+test-cpp-build:
+  image: ubuntu:22.04
+  variables:
+    # needed to avoid interactive prompts during installation
+    DEBIAN_FRONTEND: "noninteractive"
+
+  before_script:
+    # install build dependencies
+    - apt update && apt install -y g++ cmake libeigen3-dev libgsl-dev
+
+  script:
+    # build am3 itself
+    - cmake -S . -B build -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=~/.local/am3
+    - cmake --build build -- -j 2
+    - cmake --install build
+
+    # build the example
+    - cd ./examples/example_in_cpp
+    - CMAKE_PREFIX_PATH=~/.local/am3 cmake -S . -B build
+    - cmake --build build
+    - ./build/TestAM3withCpp
