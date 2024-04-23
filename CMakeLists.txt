@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.15...3.25)
 
 
 project(AM3 VERSION 1.0.1 LANGUAGES CXX)
+set(AM3_VERSION ${PROJECT_VERSION})
+
 include(GNUInstallDirs)
 
 # RPATH setting so that the build libraries can load each other

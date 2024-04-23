@@ -6,3 +6,4 @@ set_target_properties(pyam3 PROPERTIES OUTPUT_NAME am3)
 target_link_libraries(pyam3 PUBLIC am3)
 
 install(TARGETS pyam3 DESTINATION . COMPONENT Python)
+target_compile_definitions(pyam3 PRIVATE AM3_VERSION="${AM3_VERSION}")
