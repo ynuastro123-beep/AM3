@@ -10,7 +10,37 @@ Due to library dependencies we stronlgy recommend compiling and using in the sam
 This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same python environment. 
 The latter can be realised by creating a fixed conda environment in which you first compile and later also run the code. 
 
-## Prerequisites
+## Installation using conda (macOS and Linux)
+
+We recommend using the [miniforge3](https://github.com/conda-forge/miniforge?tab=readme-ov-file#miniforge3) conda distribution.
+It is open source and comes with the fast `mamba` tool.
+
+Download and install the version for your operating system and architecture.
+If you have a mac with apple silicon chip (M1 / M2 / M3 etc.) make sure to choose
+``OS X / arm64 (Apple Silicon)``.
+
+Create a new environment for ``am3``, installing the needed dependencies:
+```
+$ mamba create -n am3 python=3.12 compilers gsl eigen
+```
+
+Activate the environment (you will need to do this everytime you want to use am3):
+```
+$ mamba activate am3
+```
+
+You can install am3 now, either by directly pointing it to the git repository
+```
+(am3) $ pip install git+https://gitlab.desy.de/am3/am3
+```
+or if you cloned the repository, in the base directory of the repository
+```
+(am3) $ pip install .
+```
+
+## Installation using system packages
+
+### Dependencies on Linux
 
 External dependencies for both Python and C++ builds:
 
@@ -23,9 +53,21 @@ For the Python build: python 3.7+
 For the C++ build:
 - cmake: install through your standard package manager (apt/dnf/...) e.g. using apt: `sudo apt install cmake`
 
+### Dependencies on macOS
 
+Tip: when not using conda (see above), you might want to use [pyenv](https://github.com/pyenv/pyenv) to manage python versions.
 
-## Installing the python bindings
+On macOS, use [homebrew](https://brew.sh/) to install the dependencies:
+```
+$ brew install libomp gsl eigen cmake
+```
+
+You need to export this environment variable so that `cmake` can find OpenMP:
+```
+export CMAKE_PREFIX_PATH="/opt/homebrew/opt/libomp"
+```
+
+### Installing the python bindings
 
 Just run `pip install .`.
 
@@ -72,7 +114,7 @@ All these options need to be passed to the first `cmake` call above (`cmake -S .
     -DPYTHON=OFF
     ```
 
-### Using AM3 C++ library
+## Using the AM3 C++ library
 
 See `examples/examples_in_cpp/cmake` for a minimum example,
 it boils down to:

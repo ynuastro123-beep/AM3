@@ -6,6 +6,7 @@ include(CMakeFindDependencyMacro)
 # here as `find_dependency`
 find_dependency(GSL REQUIRED)
 find_dependency(Eigen3 REQUIRED)
+find_dependency(OpenMP REQUIRED)
 find_library(MATH_LIBRARY m)
 
 
