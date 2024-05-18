@@ -343,7 +343,7 @@ double BetheHeitler::bh_kernal_proton_loss(double gp, double Eph)
 
 double BetheHeitler::bh_eloss_kernal_semiana_phi(double x)
 {
-// ref: Dermer and Mermin Book Radiation from blackholes, eqn 9.36
+// ref: Dermer and Menon Book 2009, Radiation from blackholes, eqn 9.36
     double y=0.0;
 
     if(x<2.0+1.0e-6);
