@@ -50,6 +50,7 @@ Once your account is requested, send an email to `gitlab.service@desy.de <mailto
    processes_details.md
    simulation_walkthrough.md
    examples/detailed_example
+   TDE_example.md
    running_with_docker.md
    running_from_cpp.md
 
