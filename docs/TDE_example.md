@@ -1,7 +1,7 @@
 (sec_TDE_example)=
 # A time-dependent example for TDE modeling
 
-Here, we provide one simplified example in Python using for modeling tidal disruption event (TDE) isotropic electromagnetic cascade and neutrino emissions with AM3. The calculation is based on Yuan, Winter and Lunardini 2024 (https://arxiv.org/pdf/2401.09320)
+Here, we provide one simplified example in Python for modeling tidal disruption event (TDE) isotropic electromagnetic cascade and neutrino emissions with AM3. The calculation is based on Yuan, Winter and Lunardini 2024 (https://arxiv.org/pdf/2401.09320)
 
 The dust echo modeling of the infrared (IR) emissions and bolometric corrections to optical/UV (OUV), X-ray and IR luminosities
 are not included. Instead, the relevant arrays are explicitly defined and interpolations are implemented to get the values at 
@@ -289,4 +289,5 @@ plt.tight_layout()
 plt.show()
 ```
 
-By running the code above, one could obtain a figure similar to the left panel of the Fig 3 in Yuan, Winter and Lunardini 2024 (https://arxiv.org/pdf/2401.09320).
+By running the code above, one could obtain a figure similar to the left panel of the Fig 3 in Yuan, Winter and Lunardini 2024 (https://arxiv.org/pdf/2401.09320). For example,
+<img src="./media/TDE_example.png" style="width:400px;height:300px;">
