@@ -2,10 +2,9 @@
 # AM3 DOCKERFILE
 #########################################
 #
-# This file contains Docker instructions to create an image with all the dependencies 
-# necessary to run AM3 using Python3. It installs the necessary software, compiles the AM3
-# shared library, and sets up the Python environment. Once you run a Docker container based 
-# on that image (see instructions below), AM3 can be imported into Python with `import am3`.
+# This file contains Docker instructions to create an image with AM3 installed and compiled. 
+# You can then run a Docker container based on that image following the instructions below.
+# In that ccontainer, AM3 can be imported into Python with `import am3`.
 #
 #########################################
 ####### USAGE
@@ -57,7 +56,7 @@ RUN apt-get update && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get update && \
     apt-get install -y python3.10 python3.10-dev python3.10-distutils && \
-    apt-get install -y git make g++ gcc libgsl27 libgsl-dev curl python3-tk procps && \
+    apt-get install -y git make g++ gcc libgsl27 libgsl-dev curl python3-tk procps libeigen3-dev && \
     rm -rf /var/lib/apt/lists/* && \
     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && \
     python3.10 get-pip.py && \
@@ -74,7 +73,6 @@ RUN apt-get update && \
     pip install jupyterlab && \
     pip install seaborn && \
     pip install dill && \
-    git clone https://github.com/me-manu/ebltable.git && \
     echo 'alias python="python3.10"' >> ~/.bashrc
 
 
@@ -86,26 +84,9 @@ COPY . /AM3
 COPY ./docker_jupytercert.pem /
 COPY ./docker_jupyterkey.key  /
 
-RUN mv ebltable/ebltable AM3/ && \
-    rm -r ebltable
-    
-### Change path for pybond11 (temporal)
-RUN sed -i "s@^PYTHONROOT.*@PYTHONROOT = /usr/include/python3.10@g" AM3/Makefile && \
-    sed -i "s@^PATH_TO_PYTHONLIB.*@PATH_TO_PYTHONLIB = /usr/lib@g" AM3/Makefile && \
-    sed -i 's/shell python/shell python3.10/g' AM3/Makefile && \
-    sed -i 's/shell python-config/shell python3.10-config/g' AM3/Makefile && \
-    sed -i "s@^PYBINDROOT.*@PYBINDROOT = /usr/local/lib/python3.10/dist-packages/pybind11/@g" AM3/Makefile
-
 ### Compile AM3 shared library
 WORKDIR /AM3
-RUN make clean; make lib
-# Add the location of the AM3 library so it can be imported using `import am3`
-ENV PYTHONPATH /AM3/libpython
-
-
-### Settings for AM3 GUI usage
-RUN export MPLCONFIGDIR=$(mktemp -d)
-RUN mkdir ./output/
+RUN pip install .
 
 ### Create work directory /analysis at root level like /AM3
 WORKDIR /
