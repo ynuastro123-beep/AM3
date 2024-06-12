@@ -193,7 +193,7 @@ Interaction timescales can be accessed with the following syntax:
 am3.get_t_<particle>_<process>() # array with timescales in seconds
 ```
 
-The possible `<particle>` and `<process>` terms are listed below.
+The possible `<particle>` and `<process>` terms are listed below (note the name `pair` for electrons or positrons).
 
 | `<particle>` options | `<process>` options | Definition |
 |----------------------|---------------------|------------|
@@ -206,7 +206,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 |                      | `emission_from_pi0` | Total emission timescale from neutral pion decay |
 |                      | `photopion`         | Total emission timescale from photopion secondaries |
 ||||
-| `electron` | `syn` | Synchrotron interaction timescale |
+| `pair` | `syn` | Synchrotron interaction timescale |
 |            | `compton` | Inverse Compton interaction timescale |
 |            | `escape` | Sink timescale due to phsyical escape |
 |            | `emission_from_annihilation` | Pair emission from photon\-photon annihilation |
@@ -227,7 +227,7 @@ The possible `<particle>` and `<process>` terms are listed below.
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `decay` | Sink timescale due to decay |
 
-As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as 
+As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as (note the definition of $\eta$ as an inverse efficiency here)
 
 $$t^{-1}_{\text{acc}} (E) = \frac{\eta e c B}{E}$$
 
