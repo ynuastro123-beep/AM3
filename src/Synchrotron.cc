@@ -211,9 +211,9 @@ void Syn::Calc_SY_Phot_Sink()
         std::cout<<"computing pair syn self-abs"<<std::endl;
     std::fill(afsyG.begin(), afsyG.end(), 0.);
 
-    vector<double> EPX(dat.nbins_lep, 0.0);
+    vector<double> EPX(dat.nbins_lep, 0.0); // gamma^2 d/dgamma [gamma^{-2} dn/dgamma ]
     for(int j=1; j<dat.nbins_lep-1; j++){
-        EPX[j] = (6.0*dat.pairs[j]-(dat.pairs[j+1]-dat.pairs[j-1]) / dat.dlnE) / dat.egrid_lep[j];
+        EPX[j] = (6.0*dat.pairs[j]-(dat.pairs[j+1]-dat.pairs[j-1]) / dat.dlnE) / dat.egrid_lep[j] / 2.;
     } 
     EPX[0] = EPX[dat.nbins_lep-1] = 0.0;
 
@@ -224,7 +224,7 @@ void Syn::Calc_SY_Phot_Sink()
 
         for (int j = 1; j < dat.nbins_lep - 1; j++) x += KER_PsyU(i,j) * EPX[j];
 
-        afsyG[i] = coeff_abs * dat.dlnE * 0.5 * x / dat.egrid_pho[i] / dat.egrid_pho[i];
+        afsyG[i] = coeff_abs * dat.dlnE * x / dat.egrid_pho[i] / dat.egrid_pho[i];
         afsyG[i] = (afsyG[i] > 0 ? afsyG[i] : 0.0);
     }
 }
