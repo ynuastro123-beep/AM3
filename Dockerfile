@@ -28,7 +28,7 @@
 #
 # Alternatively, you can also run a Jupyter session in a new Docker container:
 #  
-# $ docker build -t am3img:1.0 . &&  docker run -it -p 8888:8888 --name am3 am3img:1.0 jupyter lab --ip 0.0.0.0 --port 8888 --no-browser --allow-root --certfile=docker_jupytercert.pem --keyfile=docker_jupyterkey.key
+# $ docker run -it -p 8888:8888 --name am3 am3img:1.0 jupyter lab --ip 0.0.0.0 --port 8888 --no-browser --allow-root --certfile=docker_jupytercert.pem --keyfile=docker_jupyterkey.key
 #
 # To access the Jupyter session, copy the address displayed in the terminal, including the respective token, 
 # and then # paste it into your web browser. 
