@@ -7,14 +7,14 @@ Here we provide a brief(!) overview of the different steps neccessary to set up 
 ```python
 import sys
 sys.path.append("../../libpython/") # adjust this to point to your compiled library. 
-import am3lib as am3lib
+import am3
 import numpy as np
 ```
 
 ### Initialize am3
 
 ```python
-am3 = am3lib.AM3()
+am3 = am3.AM3()
 ```
 
 
