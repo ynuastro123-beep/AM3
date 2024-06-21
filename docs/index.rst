@@ -34,7 +34,7 @@ Once your account is requested, send an email to `gitlab.service@desy.de <mailto
 
 .. _papers:
 
-(Inextensive) list of papers based on :math:`{\rm AM^3}`
+Articles based on :math:`{\rm AM^3}` by the time of the first release:
 ********************************************************
 
 .. include:: list_of_papers.md

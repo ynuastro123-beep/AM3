@@ -98,7 +98,7 @@ target_link_libraries(your_program PRIVATE AM3::am3)
 - C++ : An example for a workflow in C++ can be found in `example/examples_in_cpp`.
 - Using Docker/a GUI: See `GUI/README.md` for a detailed instruction. 
 
-# (Inextensive) list of papers based on AM³
+# Articles based on AM³ by the time of the first release:
  - [Gao et al., ApJ 843 (2017)](https://doi.org/10.3847/1538-4357/aa7754)
  - [Gao et al., Nature Astron. 3 (2019)](https://doi.org/10.1038/s41550-018-0610-1)
  - [Rodrigues et al., ApJ Lett. 874 (2019)](https://doi.org/10.3847/2041-8213/ab1267)
@@ -106,8 +106,8 @@ target_link_libraries(your_program PRIVATE AM3::am3)
  - [Rudolph et al., ApJL 944 (2023)](https://doi.org/10.3847/2041-8213/acb6d7)
  - [Rudolph et al., ApJ 950 (2023)](https://doi.org/10.3847/1538-4357/acc861)
  - [Yuan et al., ApJ 956 (2023)](https://doi.org/10.3847/1538-4357/acf615)
- - [Rudolph et al., arXiv 2309.08667 (2023)](https://arxiv.org/abs/2309.08667)
+ - [Rodrigues  et al., A&A 681 (2024) A119](https://arxiv.org/abs/2307.13024)
+ - [Rudolph et al., ApJ.Lett. 961 (2024)](https://arxiv.org/abs/2309.08667)
  - [Yuan et al., arXiv: 2401.09320 (2024)](https://arxiv.org/abs/2401.09320)
  - [Klinger et al., arXiv 2403.13902 (2024)](https://arxiv.org/abs/2403.13902)
  - [Yuan et al., arXiv: 2406.11513 (2024)](https://arxiv.org/abs/2406.11513)
-
