@@ -19,6 +19,7 @@ endif()
 find_package(GSL REQUIRED)
 find_package(Eigen3 CONFIG REQUIRED)
 find_library(MATH_LIBRARY m)
+find_package(OpenMP REQUIRED)
 
 option(PYTHON "Build python bindings" ON)
 option(BUILD_SHARED_LIBS "Turn off to build and link AM3 as static library" ON)
@@ -28,7 +29,7 @@ add_library(AM3::am3 ALIAS am3) # namespaced alias
 target_compile_features(am3 PUBLIC cxx_std_11)
 set_target_properties(am3 PROPERTIES CXX_EXTENSIONS OFF CXX_STANDARD_REQUIRED ON)
 
-target_link_libraries(am3 PUBLIC Eigen3::Eigen GSL::gsl GSL::gslcblas)
+target_link_libraries(am3 PUBLIC Eigen3::Eigen GSL::gsl GSL::gslcblas OpenMP::OpenMP_CXX)
 if(MATH_LIBRARY)
     target_link_libraries(am3 PUBLIC ${MATH_LIBRARY})
 endif()
