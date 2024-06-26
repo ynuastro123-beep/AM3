@@ -92,11 +92,11 @@ namespace py = pybind11;
 
 
 
-PYBIND11_MODULE(am3, am3lib)
+PYBIND11_MODULE(am3, am3)
 {
-    am3lib.doc() = "AM3 python bindings";
-    am3lib.attr("__version__") = AM3_VERSION;
-	py::class_<AM3> am3(am3lib, "AM3");
+    am3.doc() = "AM3 python bindings";
+    am3.attr("__version__") = AM3_VERSION;
+	py::class_<AM3> am3(am3, "AM3");
 	// am3.def(py::init<SimulationManager &, RunParams &, AM3Arrays &>());
 	am3.def(py::init<>());
 	
