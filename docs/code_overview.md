@@ -73,11 +73,11 @@ For details on the implementation of the different processes we point to Klinger
 
 Because the Python interface allows the user to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
 
-In the following, we assume that AM$^3$ has been compiled using `make clean; make lib` and imported as a Python module using `import am3lib`. 
+In the following, we assume that AM$^3$ has been compiled using `make clean; make lib` and imported as a Python module using `import am3`. 
 
 Running AM$^3$ is possible through an user-interface class called `AM3` which communicates with the underlying C++ structure. This class is also mirrored in the python interface. At the beginning of each run it is thus neccesarry to initialize an `AM3` object:
 
-`am3 = am3lib.AM3()`
+`am3 = am3.AM3()`
 
 Internally, each physics process is implemented in a separate C++ module, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including lepton, muon and pion inverse Compton and synchrotron radiation. In addition, `SimulationManager.cc` is the core class managing the simulation, `PhysicsHandler` is a helper class to collect all physics processes, `RunParams` holds the simulation parameters and `AM3Arrays` holds the arrays containing the particle number densities, interaction rates and injection rates during the simulation.  
 

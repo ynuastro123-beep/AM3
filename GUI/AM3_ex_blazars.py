@@ -11,7 +11,7 @@ import seaborn as sns
 import ast
 
 sys.path.append("/libpython")
-import am3lib
+import am3
 
 def PlanckDistribution(earr, temperature, lum):
     '''
@@ -186,7 +186,7 @@ def convert_lum_to_density_in_jet(R_diss, lorentz, R_BLR):
         return factor
 
 def main(script, sparams):
-    am3 = am3lib.AM3()
+    am3 = am3.AM3()
 
     params = ast.literal_eval(sparams)
 

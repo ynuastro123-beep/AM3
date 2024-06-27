@@ -50,7 +50,7 @@ Articles based on :math:`{\rm AM^3}` by the time of the first release:
    processes_details.md
    simulation_walkthrough.md
    examples/detailed_example
-   TDE_example.md
+   examples/tde_example.md
    running_with_docker.md
    running_from_cpp.md
 
