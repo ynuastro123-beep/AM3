@@ -13,7 +13,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import sys
 sys.path.append('/path to AM3 library/')
-import am3lib
+import am3
 
 c0 = 3e10 # speed of light
 Msun = 2e33 #solar mass in grams
@@ -83,7 +83,7 @@ def linear_interpolation(x, index_array, interp_array):
 Refer to https://am3.readthedocs.io/en/latest/examples/detailed_example.html# for a detailed description of the switches.
 
 ```python
-am3 = am3lib.AM3()
+am3 = am3.AM3()
 
 Eg_eV = am3.get_egrid_photons() #energy grid for photons
 En_eV = am3.get_egrid_neutrinos() #energy grid for neutrinos
