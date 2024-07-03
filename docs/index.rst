@@ -45,11 +45,11 @@ Articles based on :math:`{\rm AM^3}` by the time of the first release:
    :hidden:
 
    installAM3.md
-   examples/simple_example
+   examples/grb.ipynb
    code_overview.md
    processes_details.md
    simulation_walkthrough.md
-   examples/detailed_example
+   examples/blazar.ipynb
    examples/tde_example.md
    running_with_docker.md
    running_from_cpp.md

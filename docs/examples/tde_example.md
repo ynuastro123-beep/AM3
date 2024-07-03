@@ -289,6 +289,6 @@ plt.tight_layout()
 plt.show()
 ```
 
-By running the code above, one could obtain a figure similar to the left panel of the Fig 3 in Yuan, Winter and Lunardini 2024 (<https://arxiv.org/pdf/2401.09320>). For example,
+By running the code above, you obtain a figure similar to the left panel of the Fig 3 in Yuan, Winter and Lunardini 2024 (<https://arxiv.org/pdf/2401.09320>). For example,
 
 ![TDE SEDs](../media/TDE_example.png)

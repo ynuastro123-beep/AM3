@@ -1,6 +1,6 @@
 # Running AM3
 
-Here we provide a brief(!) overview of the different steps neccessary to set up and run a simulation in AM3, using a simple leptonic case. We recommend looking at the quickstart and the detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work and providing examples of how to use the switches.
+Here we provide a brief overview of the different steps neccessary to set up and run a simulation in AM3, using a simple leptonic case. We recommend looking at the quickstart and the detailed example to gain more intuition on how to use AM3, explaining also how read-out and plotting work and providing examples of how to use the switches.
 
 ### Import the library
 
