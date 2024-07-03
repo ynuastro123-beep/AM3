@@ -18,21 +18,26 @@ Among the state-of-the-art multi-messenger simulation tools [see Cerruti et al (
 
 In this open-source release, we are making AM³ available with all its current features. The solver consists of a C++ library that can be compiled and deployed directly. Alternatively, we provide Python users with an interface that allows you to compile a shared library exposing all of AM³'s high-level functions to Python 3. This means you can run simulations with AM³ in pure Python without any significant loss of efficiency.
 
-# Documentation, Referencing and Collaborating
+
+# Documentation
 
 A detailed user guide can be found under [this readthedocs](https://am3.readthedocs.io/en/latest/). 
 Below we give (brief) instructions on installation and executions while referring to the readthedocs for a more detailed explanation and documentation of all available features.
 
-If you use AM³ for you project, please cite 
-Klinger et al. (2023) [arXiv e-print 2312.13371](https://arxiv.org/abs/2312.13371)
+# Citing AM³
 
-You want to contribute to AM³? Great! You will need to register for a DESY gitlab account. For this, go to [gitlab.desy.de](https://gitlab.desy.de/) and select 'sign in with Helmholtz AAI'. Most (international) universities/science centers should be in the list, alternatively you can also register with your google account (by selecting 'google' from the list).
-Once your account is requested, send an email to [gitlab.service@desy.de](mailto:gitlab.service@desy.de), asking to enable your account (potentially specifying that you wish to contribute to AM³). If you have issues with this or have any other question, contact us through [contact-am3@desy.de](mailto:contact-am3@desy.de).
+If you use AM³ in you project, please cite Klinger et al. (2023) [arXiv e-print 2312.13371](https://arxiv.org/abs/2312.13371)
+
+
+# Collaborating
+
+Do you want to contribute to AM³? Great! You just need to create a DESY GitLab account. Go to [gitlab.desy.de](https://gitlab.desy.de/) and select 'sign in with Helmholtz AAI'. Most international science institutes should be on the list. Alternatively, you can register with your Google account (by selecting 'google' from the list).
+Once your account is requested, send an email to [gitlab.service@desy.de](mailto:gitlab.service@desy.de) and ask to enable your account, specifying that you wish to contribute to AM³. If you have issues with this or have any other question, contact us at [contact-am3@desy.de](mailto:contact-am3@desy.de).
 
 
 # Installation \& Execution: Manual Installation \& Execution through Python interface
 
-This is a very short explanation how to compile and run AM³, a more detailed description can be found in [this readthedocs](https://am3.readthedocs.io/en/latest/).
+This is a very short explanation how to compile and run AM³. A more detailed description can be found in [this readthedocs](https://am3.readthedocs.io/en/latest/).
 
 ## Prerequisites
 
@@ -99,15 +104,21 @@ target_link_libraries(your_program PRIVATE AM3::am3)
 - Using Docker/a GUI: See `GUI/README.md` for a detailed instruction. 
 
 # Articles based on AM³ by the time of the first release:
+
+## Blazars
  - [Gao et al., ApJ 843 (2017)](https://doi.org/10.3847/1538-4357/aa7754)
  - [Gao et al., Nature Astron. 3 (2019)](https://doi.org/10.1038/s41550-018-0610-1)
  - [Rodrigues et al., ApJ Lett. 874 (2019)](https://doi.org/10.3847/2041-8213/ab1267)
  - [Rodrigues et al., ApJ 912 (2021)](https://doi.org/10.3847/1538-4357/abe87b)
+ - [Rodrigues et al., A&A 681 (2024) A119](https://arxiv.org/abs/2307.13024)
+
+## Gamma-ray bursts
  - [Rudolph et al., ApJL 944 (2023)](https://doi.org/10.3847/2041-8213/acb6d7)
  - [Rudolph et al., ApJ 950 (2023)](https://doi.org/10.3847/1538-4357/acc861)
- - [Yuan et al., ApJ 956 (2023)](https://doi.org/10.3847/1538-4357/acf615)
- - [Rodrigues  et al., A&A 681 (2024) A119](https://arxiv.org/abs/2307.13024)
  - [Rudolph et al., ApJ.Lett. 961 (2024)](https://arxiv.org/abs/2309.08667)
- - [Yuan et al., arXiv: 2401.09320 (2024)](https://arxiv.org/abs/2401.09320)
  - [Klinger et al., arXiv 2403.13902 (2024)](https://arxiv.org/abs/2403.13902)
+
+## Tidal disruption events
+ - [Yuan et al., ApJ 956 (2023)](https://doi.org/10.3847/1538-4357/acf615)
+ - [Yuan et al., arXiv: 2401.09320 (2024)](https://arxiv.org/abs/2401.09320)
  - [Yuan et al., arXiv: 2406.11513 (2024)](https://arxiv.org/abs/2406.11513)

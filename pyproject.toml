@@ -10,7 +10,7 @@ license = {text = "BSD-3-Clause"}
 readme = "README.md"
 authors = [
     {name = "Annika Rudolph", email = "annika.rudolph@desy.de"},
-    {name = "Xavier de Sousa Ferreira Rodrigues", email = "xavier.rodrigues@desy.de"},
+    {name = "Xavier de Sousa Ferreira Rodrigues", email = "xavier.rodrigues@eso.org"},
     {name = "Gaëtan Fichet de Clairfontaine", email = "gaetan.fichet-de-clairfontaine@physik.uni-wuerzburg.de"},
     {name = "Chengchao Yuan", email = "chengchao.yuan@desy.de"},
     {name = "Marc Klinger", email = "marc.klinger@desy.de"},
