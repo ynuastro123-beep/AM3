@@ -41,8 +41,8 @@ test-cpp-build:
     - cmake --build build -- -j 2
     - cmake --install build
 
-    # build the example
-    - cd ./examples/example_in_cpp
+    # build the C++ example
+    - cd ./docs/examples/cplusplus
     - CMAKE_PREFIX_PATH=~/.local/am3 cmake -S . -B build
     - cmake --build build
     - ./build/TestAM3withCpp
