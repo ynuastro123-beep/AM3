@@ -41,7 +41,7 @@ A detailed description of the installation procedure can be found in [the readth
 
 The directory `docs/examples` contains Jupyter notebooks with complete AM³ workflows, from setting up the simulation to plotting the results.
 
-# Articles based on AM³ by the time of the first release:
+# Articles based on AM³ by the time of its first release:
 
 ## Blazars
  - [Gao et al., ApJ 843 (2017)](https://doi.org/10.3847/1538-4357/aa7754)
