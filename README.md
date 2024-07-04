@@ -24,7 +24,7 @@ A detailed user guide can be found at the [AM³ readthedocs webpage](https://am3
 
 # Citing AM³
 
-If you use AM³ in you project, please cite Klinger et al. (2023) [arXiv e-print 2312.13371](https://arxiv.org/abs/2312.13371)
+If you use AM³ in you project, please cite [Klinger et al. 2023 (arXiv:2312.13371](https://arxiv.org/abs/2312.13371)
 
 
 # Collaborating
