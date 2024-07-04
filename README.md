@@ -20,7 +20,7 @@ With this open-source release, we are making AM³ available with all its current
 
 # Documentation
 
-A detailed user guide can be found at the [AM³ readthedocs webpage](https://am3.readthedocs.io/en/latest/). 
+For a detailed user guide, visit the [AM³ Read the Docs webpage](https://am3.readthedocs.io/en/latest/). 
 
 # Citing AM³
 
@@ -35,11 +35,11 @@ Once your account is requested, send an email to [gitlab.service@desy.de](mailto
 
 # Installation
 
-A detailed description of the installation procedure can be found in [the readthedocs page](https://am3.readthedocs.io/en/latest/installAM3.html).
+A detailed description of the installation procedure can be found in [the AM³ Read the Docs page](https://am3.readthedocs.io/en/latest/installAM3.html).
 
 # Usage
 
-The directory `docs/examples` contains Jupyter notebooks with complete AM³ workflows, from setting up the simulation to plotting the results.
+The directory `docs/examples <docs/examples>`_ contains Jupyter notebooks with complete source simulation workflows, from setting up the simulation to plotting the results.
 
 # Articles based on AM³ by the time of its first release:
 
