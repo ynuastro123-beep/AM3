@@ -161,7 +161,7 @@ clean:
 
 ```
 
-## Run the code
+## Running the code
 
 With ```TestAM3withCpp``` and ```TestAM3withCpp.cc``` in the AM$^3$ root directory, one can compile and run the C++ code with the shell command
 ```
