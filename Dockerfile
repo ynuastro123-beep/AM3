@@ -34,7 +34,7 @@
 # and then # paste it into your web browser. 
 #
 # Inside a Docker container, you can directly import AM3 as a python module with`import am3`. 
-# See exaples/examples_in_python.
+# See docs/examples.
 #
 # Don't forget to copy your results from the container back into your local machine:
 #

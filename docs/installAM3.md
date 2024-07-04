@@ -120,8 +120,8 @@ All these options need to be passed to the first `cmake` call above (`cmake -S .
 
 ## Using the AM3 C++ library
 
-See `examples/examples_in_cpp/cmake` for a minimum example,
-it boils down to:
+See `docs/examples/cplusplus/CMakeLists.txt` for a minimal example. 
+It boils down to:
 ```
 find_package(AM3 CONFIG REQUIRED)
 target_link_libraries(your_program PRIVATE AM3::am3)
