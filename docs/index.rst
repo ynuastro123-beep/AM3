@@ -3,17 +3,7 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-*************************************************************************************
-Welcome to the AM³ documentation.
-*************************************************************************************
-
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-For an easy browse of this documentation, please visit the `AM³ Read the Docs webpage <https://am3.readthedocs.io/en/latest/>`_. 
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-To get started with source modeling, explore the Jupyter notebooks in the `examples <examples>`_ directory. 
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.. include:: ../README.md
 
 
 .. image:: ./media/logo.png
