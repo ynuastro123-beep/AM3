@@ -294,11 +294,13 @@ This method can be called at any time during the simulation. If you want to use 
 
 **Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM$^3$ only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
 
-## Profile timing
+## Performance profiline
 
-If you want to measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`. 
+If you want to measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`.
 
 This method can be called at any time during the simulation. It stores only the run times of the last time step.
+
+An example of this procedure can be found in `this example <https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html>` (see bottom plot).
 
 ## Word of caution
 
