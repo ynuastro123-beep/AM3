@@ -2,9 +2,11 @@
 
 Download the [latest release](https://gitlab.desy.de/am3/am3), or clone the repository with `git clone https://gitlab.desy.de/am3/am3.git`
 
-AM$^3$ can be installed either through docker or by compiling the code yourself. 
-Here we describe how to run compile the code yourself and import it into python,
-see [this page](sec_run_with_docker) for running using docker or [this page](sec_run_with_c++)  for running directly in C++.
+AM$^3$ can be installed either through Docker (see documentation in the Dockerfile) or by compiling the code yourself. 
+
+Here we describe how to compile the code yourself and import it into Python.
+
+If you want to run AM$^3$ directly in C++, see [this page](sec_run_with_docker) (Docker) or [this page](sec_run_with_c++).
 
 Due to library dependencies we stronlgy recommend compiling and using in the same environment! 
 This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same python environment. 
@@ -19,10 +21,12 @@ Download and install the version for your operating system and architecture.
 If you have a mac with apple silicon chip (M1 / M2 / M3 etc.) make sure to choose
 ``OS X / arm64 (Apple Silicon)``.
 
-Create a new environment for ``am3``, installing the needed dependencies:
+Create a new environment for ``am3``, installing the necessary dependencies:
 ```
-$ mamba create -n am3 python=3.12 compilers gsl eigen
+$ mamba create -n am3 python=3.12 compilers gsl eigen numpy astropy gammapy matplotlib seaborn requests
 ```
+
+The `compilers`, `gsl` and `eigen` libraries are necessary for installing AM$^3$. The other libraries are only used in our example notebooks.
 
 Activate the environment (you will need to do this everytime you want to use am3):
 ```
