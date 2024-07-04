@@ -39,7 +39,7 @@ A detailed description of the installation procedure can be found in [the AM³ R
 
 # Usage
 
-The directory `docs/examples <docs/examples>`_ contains Jupyter notebooks with complete source simulation workflows, from setting up the simulation to plotting the results.
+The directory `docs/examples` contains Jupyter notebooks with complete source simulation workflows, from setting up the simulation to plotting the results.
 
 # Articles based on AM³ by the time of its first release:
 
