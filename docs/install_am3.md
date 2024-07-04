@@ -2,14 +2,14 @@
 
 Download the [latest release](https://gitlab.desy.de/am3/am3), or clone the repository with `git clone https://gitlab.desy.de/am3/am3.git`
 
-AM$^3$ can be installed either through Docker (see documentation in the Dockerfile) or by compiling the code yourself. 
+Here we describe how to compile AM$^3$ yourself into a Python3 module. Alternatively, you can
 
-Here we describe how to compile the code yourself and import it into Python.
+- Install and run AM$^3$ with Docker: see [this page](sec_run_with_docker) and the documentation in the [Dockerfile]([pyenv](https://gitlab.desy.de/am3/am3/-/blob/master/Dockerfile). 
 
-If you want to run AM$^3$ directly in C++, see [this page](sec_run_with_docker) (Docker) or [this page](sec_run_with_c++).
+- Run AM$^3$ directly in C++: see [this page](sec_run_with_c++).
 
-Due to library dependencies we stronlgy recommend compiling and using in the same environment! 
-This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same python environment. 
+Due to library dependencies we stronlgy recommend compiling and using AM$^3$ in the same environment! 
+This implies *(a)* compiling on the machine (or laptop) that you want to use it on, ideally *(b)* also in the same Python environment. 
 The latter can be realised by creating a fixed conda environment in which you first compile and later also run the code. 
 
 ## Installation using conda (macOS and Linux)
@@ -59,7 +59,7 @@ For the C++ build:
 
 ### Dependencies on macOS
 
-Tip: when not using conda (see above), you might want to use [pyenv](https://github.com/pyenv/pyenv) to manage python versions.
+Tip: when not using conda (see above), you might want to use [pyenv](https://github.com/pyenv/pyenv) to manage Python versions.
 
 On macOS, use [homebrew](https://brew.sh/) to install the dependencies:
 ```
