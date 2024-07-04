@@ -46,7 +46,7 @@ Articles based on :math:`{\rm AM^3}` by the time of its first release:
    processes_details.md
    simulation_walkthrough.md
    examples/blazar_detailed_example.ipynb
-   examples/tde_example.md
+   examples/tde_example.ipynb
    running_with_docker.md
    running_from_cpp.md
 
