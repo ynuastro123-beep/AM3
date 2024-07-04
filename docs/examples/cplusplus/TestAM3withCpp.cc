@@ -28,7 +28,7 @@ using namespace std;
 
 int main()
 {
-    // refer to https://am3.readthedocs.io/en/latest/examples/detailed_example.html# for a detailed description of the functions
+    // refer to https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html# for a detailed description of the functions
 
     AM3 am3;
     am3.set_estimate_max_energies(0);

@@ -134,7 +134,7 @@ It should be set before the beginning of the simulation with `am3.set_escape_tim
   Access current value in seconds with `am3.get_solver_time_step()`.\
   The default value is a rather conservative $10^{-3}t_\mathrm{esc}$.\
   It may be adjusted before the beginning of the simulation  via `am3.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.\
-  For a typical AGN simulation (see external `docs/examples/blazar_detailed_example.ipynb`), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
+  For a typical AGN simulation (see [blazar example](https://am3.readthedocs.io/en/latest/code_overview.html)), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
 
 For all `set` functions introduced above the current settings may be retrieved replacing `set` with `get` in the function name.
 
