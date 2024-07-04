@@ -22,7 +22,7 @@ With this open-source release, we are making AM³ available with all its current
 Documentation
 ------------------------------------------------------------------------------------------
 
-For a detailed user guide, visit `AM³ Read the Docs webpage <https://am3.readthedocs.io/en/latest/>`_. 
+For a detailed user guide, visit the `AM³ Read the Docs webpage <https://am3.readthedocs.io/en/latest/>`_. 
 
 ------------------------------------------------------------------------------------------
 Citing AM³
