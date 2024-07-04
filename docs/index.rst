@@ -24,7 +24,7 @@ To get started with source modeling, explore the Jupyter notebooks in the `examp
    :maxdepth: 2
    :hidden:
 
-   installAM3.md
+   install_am3.md
    examples/blazar_simple_example.ipynb
    code_overview.md
    processes_details.md
