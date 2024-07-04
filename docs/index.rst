@@ -43,7 +43,7 @@ Once your account is requested, send an email to `gitlab.service@desy.de <mailto
 Installation
 ------------------------------------------------------------------------------------------
 
-A detailed description of the installation procedure can be found in `the AM³ Read the Docs page <https://am3.readthedocs.io/en/latest/install_am3.html>`_.
+A detailed description of the installation procedure can be found under `Installation <https://am3.readthedocs.io/en/latest/install_am3.html>`_.
 
 ------------------------------------------------------------------------------------------
 Usage
