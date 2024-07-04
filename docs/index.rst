@@ -49,7 +49,7 @@ A detailed description of the installation procedure can be found under `Install
 Usage
 ------------------------------------------------------------------------------------------
 
-The directory `docs/examples <https://gitlab.desy.de/am3/am3/-/tree/master/docs/examples>`_ contains Jupyter notebooks with complete simulation workflows, from setting up the simulation to plotting the results.
+This documentation contains examples with complete simulation workflows, from setting up the simulation to plotting the results. The source Jupyter notebooks can be found in the AM³ repository, under `docs/examples <https://gitlab.desy.de/am3/am3/-/tree/master/docs/examples>`_.
 
 ------------------------------------------------------------------------------------------
 Articles based on AM³ by the time of its first release:
