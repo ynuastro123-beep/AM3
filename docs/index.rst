@@ -8,7 +8,7 @@ Welcome to the AM³ documentation.
 *************************************************************************************
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-For an easy browse of this documentation, please visit the [AM³ Read the Docs webpage](https://am3.readthedocs.io/en/latest/). 
+For an easy browse of this documentation, please visit the `AM³ Read the Docs webpage <https://am3.readthedocs.io/en/latest/>`_. 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
