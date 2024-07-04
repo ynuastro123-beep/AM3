@@ -4,8 +4,17 @@
    contain the root `toctree` directive.
 
 *************************************************************************************
-Welcome to the AM³ (Astrophysical Multi-Messenger Modeling) Software!
+Welcome to the AM³ documentation.
 *************************************************************************************
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+For an easy browse of this documentation, please visit the [AM³ Read the Docs webpage](https://am3.readthedocs.io/en/latest/). 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+To get started with source modeling, explore the Jupyter notebooks in the `examples <examples>`_ directory. 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 
 .. image:: ./media/logo.png
    :align: center
