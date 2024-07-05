@@ -1,7 +1,6 @@
-(sec_run_with_docker)=
-# Running with Docker
+# Running AM³ with Docker
 
-Alternatively, the code may be run through a Graphical User Interface (GUI) which makes use of docker to provide a platform-independent access.
+Instead of installing it in your local environment, you can install and run AM³ with Docker, which provides platform-independent access.
 
 ## Prerequisites
 
@@ -9,6 +8,9 @@ Before beginning, ensure you have the following installed:
 - **Docker**: [Get Docker](https://www.docker.com/get-started)
 - **Python 3.x**: Check if Python 3.x is installed.
 - **Python Libraries**: Install `matplotlib`, `numpy`, `astropy`, `seaborn` via pip.
+
+For the GUI, make sure to have also installed
+
 - **PyGObject**: [PyGObject Guide](https://pygobject.readthedocs.io/en/latest/getting_started.html)
 - **LaTeX**: Ensure basic LaTeX packages are installed.
 
