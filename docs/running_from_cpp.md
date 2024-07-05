@@ -1,20 +1,14 @@
 (sec_run_with_c++)=
-# Running from C++
+# Running AM³ with the native C++
 
-Naturally written in C++, the code can also be run directly through C++ with a Makefile.
-As the python binding is a direct mapping of functions, the functions/parameters in the main function are similar to the one in python (see python scripts). 
+AM³ is natively written in C++, and can be compiled and run without using the Python interface. The Python interface does not compromise on performance or flexibility, because it simply maps into Python the underlying C++ functions. To users who do not intend to customize AM³, we therefore recommend utilizing the Python interface, which is more flexible, easier to use, and does not require compilation on a project-by-project basis. 
 
-In contrast to simply importing AM$^3$ in Python with the command ```import am3```, when working with C++, it is necessary to include all AM$^3$ header files in the C++ manuscript and utilize a Makefile to specify the location of the AM$^3$ library. Typically, we employ a C++ script for executing AM$^3$ in order to test new features or modifications in the AM$^3$ source code. For users who do not intend to customize AM$^3$, we recommend utilizing the Python interface.
-
-Nonetheless we here give a simple example.
-
-One can run AM$^3$ with C++ by creating a C++ script, for example ```TestAM3withCpp.cc```, and a Makefile, e.g., ```Makefile_CPP```, in the AM$^3$ root directry. 
+When working with C++ it is necessary to first compile the AM³ C++ library, and then your project, by using a Makefile or CMake script. You then write a C++ script with your source simulation, accompanied by a Makefile or CMake script with instructions to link the AM³ library and compile your code. We provide an example in [docs/examples/cplusplus](https://gitlab.desy.de/am3/am3/-/tree/master/docs/examples/cplusplus).
 
 ## C++ script example
 
-In the C++ script, all AM$^3$ header file should be included. The class subjects should be declared according to C++ syntax. 
+In your [C++ script](https://gitlab.desy.de/am3/am3/-/tree/master/docs/examples/cplusplus/TestAM3withCpp.cc), make sure to first include all AM³ header files. The class subjects should be declared according to C++ syntax. You can then set up the solver, define the physical parameters, run the simulation, and print the results to an output file:
 
-Here is one simple example
 ```cpp
 #include "AM3/AM3Arrays.h"
 #include "AM3/HadronicSynchrotron.h"
@@ -116,58 +110,38 @@ int main()
     return 0;
 }
 ```
-## Makefile example
 
-One Makefile, e.g., ```Makefile_CPP```, is needed to compile the C++ script with the AM$^3$ and link them to obtain the executable file ```TestAM3withCpp```. 
+## Compiling the AM³ C++ library
 
-Here is an example
+To compile your AM³ C++ library, you can use a CMake script like the one we provide in the [AM³ root directory](https://gitlab.desy.de/am3/am3/-/tree/master/CMakeLists.txt).
 
-```make
-PATH_TO_MAIN = .
-PATH_TO_AM3 = .
-
-CPP = c++
-
-CPPFLAGS2 = -fPIC -O4 -std=c++11 -lgsl -lgslcblas
-# The following for debugging mode:
-#CPPFLAGS = -fopenmp -O0 -g -std=c++11 
-
-# Linking flag for Eigen
-PATH_TO_EIGEN = $(PATH_TO_AM3)/include/libEigen
-
-# Linking flags for compiling shared library
-INCLU = -I$(PATH_TO_AM3)/include -I$(PATH_TO_EIGEN) 
-
-# AM3 modules
-AM3_SRCS = $(wildcard $(PATH_TO_AM3)/src/*.cc)
-AM3_OBJS = $(AM3_SRCS:.cc=.o)
-AM3_HEADERS = $(wildcard $(PATH_TO_AM3)/include/AM3/*.h)
-
-$(PATH_TO_AM3)/src/%.o : $(PATH_TO_AM3)/src/%.cc
-	@echo "Compiling AM3 library..."
-	$(CPP) $(CPPFLAGS2)  $(INCLU) -c -o $@ $<
-
-all : $(PATH_TO_MAIN)/TestAM3withCpp
-
-$(PATH_TO_MAIN)/TestAM3withCpp :  $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) 
-	$(CPP) $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) -o $(PATH_TO_MAIN)/TestAM3withCpp $(CPPFLAGS2)
-
-$(PATH_TO_MAIN)/TestAM3withCpp.o : $(PATH_TO_MAIN)/TestAM3withCpp.cc
-	$(CPP) $(CPPFLAGS2)  $(INCLU) -c $(PATH_TO_MAIN)/TestAM3withCpp.cc -o $(PATH_TO_MAIN)/TestAM3withCpp.o
-
-.PHONY: clean
-clean:
-	rm -f $(PATH_TO_MAIN)/TestAM3withCpp.o $(AM3_OBJS) 
+Make sure to install `cmake`, as well as the required `Eigen` and `GSL` libraries:
 
 ```
+$ apt update && apt install -y g++ cmake libeigen3-dev libgsl-dev
+```
 
-## Running the code
+Then navigate to your AM³ root directory and run
 
-With ```TestAM3withCpp``` and ```TestAM3withCpp.cc``` in the AM$^3$ root directory, one can compile and run the C++ code with the shell command
 ```
-$ make -f Makefile_CPP && ./TestAM3withCpp
+$ cmake -S . -B build -DPYTHON=OFF -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=~/.local/am3
+$ cmake --build build -- -j 2
+$ cmake --install build
 ```
-The object files can be removed by running
+
+The AM³ C++ library should now be installed.
+
+## Compiling your C++ project
+
+Finally, to compile and run your C++ simulation, you need a script like the one above, and a Cmake script to link it to the pre-compiled AM³ library. Place both in the same directory (we provide an example of a CMake script in [docs/examples/cplusplus](https://gitlab.desy.de/am3/am3/-/tree/master/docs/examples/cplusplus)), navigate to that directory, and run
+
 ```
-$ make clean -f Makefile_CPP
+$ CMAKE_PREFIX_PATH=~/.local/am3 cmake -S . -B build
+$ cmake --build build
+```
+
+The first command writes a `build/Makefile`, and the second command runs the makefile and compiles your executable, in this case `build/TestAM3withCpp`. You can then run your project with
+
+```
+$ ./build/TestAM3withCpp
 ```
