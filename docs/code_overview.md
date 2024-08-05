@@ -168,10 +168,10 @@ For pions, muons and neutrinos, `<process>` can be `photopion`, or `proton_proto
 For electron-positron pairs, `<process>` can be `injected`, `annihilation`, `bethe_heitler`, `photopion`, or `proton_proton`.
 For photons, we implemented the following options:
 
-| Command                            | `<particle>` options     | `<process>` options | Comment |
-|------------------------------------|--------------------------|---------------------|---------|
-| `am3.get_photons()`                |                          |                     | Total photon density, including external photon fields. | 
-| `am3.get_photons_except_injected()`|                          |                     | Total density of non-thermal photons, but not those injected by the user. |
+| Command                            | `<particle>` options     | `<process>` options      | Comment |
+|------------------------------------|--------------------------|--------------------------|---------|
+| `am3.get_photons()`                |                          |                          | Total photon density, including external photon fields. | 
+| `am3.get_photons_except_injected()`|                          |                          | Total density of non-thermal photons, but not those injected by the user. |
 | `am3.get_photons_<particle>_<process>()` | `injected_electrons`, <br />`annihilation_pairs`, <br />`bethe_heitler_pairs`, <br />`photo_meson_pairs`, <br />`pions`, <br />`muons` | `syn` (synchrotron), <br />`compton` (inverse Compton), <br />`syn_compton` (sum of both) ||
 |`am3.get_photons_pi0_decay_<process>()` |      -   | `photopion`   <br /> `proton_proton`   ||
 |`am3.get_<neutrino_species>_<process>()` |     `neutrinos`, <br />`muon_neutrinos`, <br />`muon_anti_neutrinos`, <br />`electron_neutrinos`, <br />`electron_anti_neutrinos`,  | `photopion`   <br /> `proton_proton`   ||
