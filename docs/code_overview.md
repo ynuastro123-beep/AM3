@@ -170,6 +170,8 @@ For photons, we implemented the following options:
 
 | Command | `<particle>` options   | `<process>` options | 
 |---------|---------------------|---------------------|
+| `am3.get_photons` <td colspan=2> Total photon density 
+| `am3.get_photons_except injected` <td colspan=2> Total density of photons self-consistently radiated, but not those injected by the user.  
 | `am3.get_photons_<particle>_<process>()` | `injected_electrons`, <br />`annihilation_pairs`, <br />`bethe_heitler_pairs`, <br />`photo_meson_pairs`, <br />`pions`, <br />`muons` | `syn` (synchrotron), <br />`compton` (inverse Compton), <br />`syn_compton` (sum of both) |
 |`am3.get_photons_pi0_decay_<process>()` |      -   | `photopion`   <br /> `proton_proton`   | 
 |`am3.get_<neutrino_species>_<process>()` |     `neutrinos`, <br />`muon_neutrinos`, <br />`muon_anti_neutrinos`, <br />`electron_neutrinos`, <br />`electron_anti_neutrinos`,  | `photopion`   <br /> `proton_proton`   | 
