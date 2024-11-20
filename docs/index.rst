@@ -78,8 +78,8 @@ Tidal disruption events
  - `Yuan et al., ApJ 956 (2023) <https://doi.org/10.3847/1538-4357/acf615>`_
  - `Yuan et al., ApJ 969 (2024) <https://doi.org/10.3847/1538-4357/ad50a9>`_
  - `Yuan et al., ApJ 972 (2024) <https://doi.org/10.3847/1538-4357/ad6c50>`_
- - `Yuan et al., arXiv: 2411.07925 <https://arxiv.org/abs/2411.07925>`_
- - `Li et al., arXiv: 2411.06440 <https://arxiv.org/abs/2411.06440>`_
+ - `Yuan et al., arXiv: 2411.07925 (2024) <https://arxiv.org/abs/2411.07925>`_
+ - `Li et al., arXiv: 2411.06440 (2024) <https://arxiv.org/abs/2411.06440>`_
 
 
 .. image:: ./media/logo.png
