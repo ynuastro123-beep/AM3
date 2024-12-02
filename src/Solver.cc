@@ -322,10 +322,10 @@ std::vector<double> SolverAlgorithm::solve_next_step(
 	double threshold_inj_n0 = 1e-100 * pow(L_UNIT_CM, 3);
 	// regime of solver:
 	// 0: do nothing
-	// 1: a_esc + q_inj relevant -> steady state for next dt
+	// 1: a_esc + q_inj relevant -> time-dep. analytical result assuming constant coefficients for next dt
 	// 2: a_esc, A_cool, qinj relevant, 1/(A*dx) << dt : matrix solver
-	// 3: a_esc, A_cool, qinj relevant, 1/(A*dx) >> dt : steady state for next dt
-	// 4: A_cool, qinj relevant, 1/(A*dx) >> dt : steady state for next dt
+	// 3: a_esc, A_cool, qinj relevant, 1/(A*dx) >> dt : time-dep. analytical result assuming constant coefficients for next dt
+	// 4: A_cool, qinj relevant, 1/(A*dx) >> dt : time-dep. analytical result assuming constant coefficients for next dt
 	int regime = 0;
 	int new_regime = 0;
 	std::vector<double> n1(N_BINS, 0);
