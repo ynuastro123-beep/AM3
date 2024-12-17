@@ -1148,11 +1148,12 @@ void SimulationManager::Calc_Coeff_proton_NTR()
 		ph.oProtonProton.Calc_PP_ProtonLoss();
 
 	// Escape
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Proton(); 
-		ph.oEscape.Calc_Escape_Neutron();
-	}
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Proton(); 
+	// 	ph.oEscape.Calc_Escape_Neutron();
+	// }
 }
 
 void SimulationManager::Pass_Coeff_PRO()
@@ -1240,10 +1241,11 @@ void SimulationManager::Calc_Coeff_PI()
 
 
 	// escape
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Pipm();
-	}
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Pipm();
+	// }
 }
 
 void SimulationManager::Pass_Coeff_PI()
@@ -1378,10 +1380,11 @@ void SimulationManager::Calc_Coeff_MU()
 
 
 	// escape
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Mu();
-	}
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Mu();
+	// }
 }
 
 void SimulationManager::Pass_Coeff_MU()
@@ -1554,10 +1557,11 @@ void SimulationManager::Calc_Coeff_NU()
 	}
 
 	// escape
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Nu();
-	}
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Nu();
+	// }
 }
 
 void SimulationManager::Pass_Coeff_NU()
@@ -1654,11 +1658,12 @@ void SimulationManager::Calc_Coeff_Lep()
 			ph.oPair.Calc_Pair_Lep(annihilation_pair_emission_max_com_energy);
 	}
 
-	// escape
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Lep();
-	}
+	// escape 
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Lep();
+	// }
 	if(process_hadronic)
 	{
 		// hadronic electron injection components
@@ -2027,11 +2032,12 @@ void SimulationManager::Calc_Coeff_Phot()
 	}
 
 	if (profile_timing) tstart = steady_clock::now();
-	// escape (after hadronic component calculation)
-	if (process_escape)
-	{
-		ph.oEscape.Calc_Escape_Phot();
-	}
+	// escape (after hadronic component calculation - not relevant?)
+	// not needed - only updated when user changes timescale or fraction
+	// if (process_escape)
+	// {
+	// 	ph.oEscape.Calc_Escape_Phot();
+	// }
 	if (profile_timing)
 	{
 		timing[35] = duration_cast<nanoseconds>(steady_clock::now()-tstart).count();

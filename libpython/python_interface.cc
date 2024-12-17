@@ -577,6 +577,16 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_injection_rate_positrons", SET_ARGS_VEC(AM3, set_injection_rate_positrons, double), "Set external injection rates of positrons [1/(cm³s)]");
 
 
+	// Escape array terms 
+	am3.def("set_escape_rate_protons", SET_ARGS_VEC(AM3, set_escape_rate_protons, double), "Set escape rates of protons as an array. [1/s]");
+	am3.def("set_escape_rate_neutrons", SET_ARGS_VEC(AM3, set_escape_rate_neutrons, double), "Set escape rates of neutrons as an array. [1/s]");
+	am3.def("set_escape_rate_pions", SET_ARGS_VEC(AM3, set_escape_rate_pions, double), "Set escape rates of pions as an array. [1/s]");
+	am3.def("set_escape_rate_muons", SET_ARGS_VEC(AM3, set_escape_rate_muons, double), "Set escape rates of muons as an array. [1/s]");
+	am3.def("set_escape_rate_neutrinos", SET_ARGS_VEC(AM3, set_escape_rate_neutrinos, double), "Set escape rates of neutrinos as an array. [1/s]");
+	am3.def("set_escape_rate_pairs", SET_ARGS_VEC(AM3, set_escape_rate_pairs, double), "Set escape rates of electrons/positrons as an array. [1/s]");
+	am3.def("set_escape_rate_photons", SET_ARGS_VEC(AM3, set_escape_rate_photons, double), "Set escape rates of photons as an array. [1/s]");
+
+
 	// #########################################################################
 	// functions to read out the time scales
 

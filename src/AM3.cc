@@ -644,17 +644,48 @@ void AM3::set_mag_field(double b)
 	sim.Update_Mag_Field(b);
 }
 
-void AM3::set_escape_timescale(double t){rp.escape_timescale=t;}
 void AM3::set_expansion_timescale(double t){rp.expansion_timescale=t;}
 void AM3::set_pp_target_proton_density(double rho){rp.pp_target_proton_density=rho;}
 
-void AM3::set_escape_fraction_pairs(double frac){rp.escape_fraction_pairs=frac;}
-void AM3::set_escape_fraction_photons(double frac){rp.escape_fraction_photons=frac;}
-void AM3::set_escape_fraction_protons(double frac){rp.escape_fraction_protons=frac;}
-void AM3::set_escape_fraction_neutrons(double frac){rp.escape_fraction_neutrons=frac;}
-void AM3::set_escape_fraction_pions(double frac){rp.escape_fraction_pions=frac;}
-void AM3::set_escape_fraction_muons(double frac){rp.escape_fraction_muons=frac;}
-void AM3::set_escape_fraction_neutrinos(double frac){rp.escape_fraction_neutrinos=frac;}
+
+void AM3::set_escape_timescale(double t){
+	rp.escape_timescale=t;
+	sim.ph.oEscape.Calc_Escape_Proton();
+	sim.ph.oEscape.Calc_Escape_Neutron();
+	sim.ph.oEscape.Calc_Escape_Pipm();
+	sim.ph.oEscape.Calc_Escape_Mu();
+	sim.ph.oEscape.Calc_Escape_Nu();
+	sim.ph.oEscape.Calc_Escape_Lep();
+	sim.ph.oEscape.Calc_Escape_Phot();
+}
+void AM3::set_escape_fraction_pairs(double frac){
+	rp.escape_fraction_pairs=frac;
+	sim.ph.oEscape.Calc_Escape_Lep();
+}
+void AM3::set_escape_fraction_photons(double frac){
+	rp.escape_fraction_photons=frac;
+	sim.ph.oEscape.Calc_Escape_Phot();
+}
+void AM3::set_escape_fraction_protons(double frac){
+	rp.escape_fraction_protons=frac;
+	sim.ph.oEscape.Calc_Escape_Proton();
+}
+void AM3::set_escape_fraction_neutrons(double frac){
+	rp.escape_fraction_neutrons=frac;
+	sim.ph.oEscape.Calc_Escape_Neutron();
+}
+void AM3::set_escape_fraction_pions(double frac){
+	rp.escape_fraction_pions=frac;
+	sim.ph.oEscape.Calc_Escape_Pipm();
+}
+void AM3::set_escape_fraction_muons(double frac){
+	rp.escape_fraction_muons=frac;
+	sim.ph.oEscape.Calc_Escape_Mu();
+}
+void AM3::set_escape_fraction_neutrinos(double frac){
+	rp.escape_fraction_neutrinos=frac;
+	sim.ph.oEscape.Calc_Escape_Nu();
+}
 void AM3::set_solver_time_step(double t){rp.dt=t;}
 
 void AM3::set_powerlaw_injection_parameters_electrons(double volume,
@@ -1649,6 +1680,51 @@ void AM3::set_injection_rate_photons(vector<double> InputArray)
 		sim.ph.oInj.inj_photon[i] = InputArray[i] / Rate_SSC_CGS;
 }
 
+
+// ###################### AM3-external injection - setters #####################
+// #############################################################################
+// #############################################################################
+// #############################################################################
+void AM3::set_escape_rate_protons(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oEscape.afescPRO[i] = InputArray[i];
+}
+
+void AM3::set_escape_rate_neutrons(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oEscape.afescNTR[i] = InputArray[i];
+}
+// pions
+void AM3::set_escape_rate_pions(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oEscape.afescPipm[i] = InputArray[i];
+}
+// muons
+void AM3::set_escape_rate_muons(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oEscape.afescMu[i] = InputArray[i];
+}
+// neutrinos
+void AM3::set_escape_rate_neutrinos(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_nu; i++)
+		sim.ph.oEscape.afescNU[i] = InputArray[i];
+}
+// electrons positrons photons
+void AM3::set_escape_rate_pairs(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_lep; i++)
+		sim.ph.oEscape.afescE[i] = T_SSC_CGS * InputArray[i];
+}
+void AM3::set_escape_rate_photons(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_pho; i++)
+		sim.ph.oEscape.afescG[i] = T_SSC_CGS * InputArray[i];
+}
 
 
 

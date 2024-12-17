@@ -559,7 +559,21 @@ class AM3
     void set_injection_rate_positrons(vector<double>);
     void set_injection_rate_photons(vector<double>);
 
+    // #########################################################################
+    // functions to set the current escape rates
+    // #########################################################################
 
+
+    //! escape terms from arrays - setters: escape rates for each species 
+    //! (argument: alpha=1/tau, in [s^-1], the escape array should be consistent 
+    //! with the corresponding energy grid
+    void set_escape_rate_protons(vector<double>);
+    void set_escape_rate_neutrons(vector<double>);
+    void set_escape_rate_pions(vector<double>);
+    void set_escape_rate_muons(vector<double>);
+    void set_escape_rate_neutrinos(vector<double>);
+    void set_escape_rate_pairs(vector<double>);
+    void set_escape_rate_photons(vector<double>);
 
     // #########################################################################
     // functions to read out the time scales
