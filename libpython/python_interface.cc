@@ -578,13 +578,13 @@ PYBIND11_MODULE(am3, am3lib)
 
 
 	// Escape array terms 
-	am3.def("set_escape_rate_protons", SET_ARGS_VEC(AM3, set_escape_rate_protons, double), "Set escape rates of protons as an array. [1/s]");
-	am3.def("set_escape_rate_neutrons", SET_ARGS_VEC(AM3, set_escape_rate_neutrons, double), "Set escape rates of neutrons as an array. [1/s]");
-	am3.def("set_escape_rate_pions", SET_ARGS_VEC(AM3, set_escape_rate_pions, double), "Set escape rates of pions as an array. [1/s]");
-	am3.def("set_escape_rate_muons", SET_ARGS_VEC(AM3, set_escape_rate_muons, double), "Set escape rates of muons as an array. [1/s]");
-	am3.def("set_escape_rate_neutrinos", SET_ARGS_VEC(AM3, set_escape_rate_neutrinos, double), "Set escape rates of neutrinos as an array. [1/s]");
-	am3.def("set_escape_rate_pairs", SET_ARGS_VEC(AM3, set_escape_rate_pairs, double), "Set escape rates of electrons/positrons as an array. [1/s]");
-	am3.def("set_escape_rate_photons", SET_ARGS_VEC(AM3, set_escape_rate_photons, double), "Set escape rates of photons as an array. [1/s]");
+	am3.def("set_t_escape_protons", SET_ARGS_VEC(AM3, set_t_escape_protons, double), "Set escape time scale of protons as an array. [1/s]");
+	am3.def("set_t_escape_neutrons", SET_ARGS_VEC(AM3, set_t_escape_neutrons, double), "Set escape time scale of neutrons as an array. [1/s]");
+	am3.def("set_t_escape_pions", SET_ARGS_VEC(AM3, set_t_escape_pions, double), "Set escape time scale of pions as an array. [1/s]");
+	am3.def("set_t_escape_muons", SET_ARGS_VEC(AM3, set_t_escape_muons, double), "Set escape time scale of muons as an array. [1/s]");
+	am3.def("set_t_escape_neutrinos", SET_ARGS_VEC(AM3, set_t_escape_neutrinos, double), "Set escape time scale of neutrinos as an array. [1/s]");
+	am3.def("set_t_escape_pairs", SET_ARGS_VEC(AM3, set_t_escape_pairs, double), "Set escape time scale of electrons/positrons as an array. [1/s]");
+	am3.def("set_t_escape_photons", SET_ARGS_VEC(AM3, set_t_escape_photons, double), "Set escape time scale of photons as an array. [1/s]");
 
 
 	// #########################################################################
@@ -602,7 +602,9 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_proton_bethe_heitler", GET_ARGS_VEC(AM3, get_t_proton_bethe_heitler, double), "Get timescale array of proton Bethe-Heitler cooling [s]");
 	am3.def("get_t_proton_photopion", GET_ARGS_VEC(AM3, get_t_proton_photopion, double), "Get timescale array of proton photopion cooling [s]");
 	am3.def("get_t_proton_proton_proton", GET_ARGS_VEC(AM3, get_t_proton_proton_proton, double), "Get timescale array of proton-proton cooling [s]");
-
+	
+	am3.def("get_t_neutron_escape", GET_ARGS_VEC(AM3, get_t_neutron_escape, double), "Get timescale array of neutron escape [s]");
+	
 	am3.def("get_t_pion_syn", GET_ARGS_VEC(AM3, get_t_pion_syn, double), "Get timescale array of Charged pion synchrotron cooling [s]");
 	am3.def("get_t_pion_compton", GET_ARGS_VEC(AM3, get_t_pion_compton, double), "Get timescale array of Charged pion inverse Compton [s]");
 	am3.def("get_t_pion_escape", GET_ARGS_VEC(AM3, get_t_pion_escape, double), "Get timescale array of Charged pion escape [s]");
@@ -613,6 +615,8 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_muon_escape", GET_ARGS_VEC(AM3, get_t_muon_escape, double), "Get timescale array of Muon escape [s]");
 	am3.def("get_t_muon_decay", GET_ARGS_VEC(AM3, get_t_muon_decay, double), "Get timescale array of Muon decay [s]");
 
+	am3.def("get_t_neutrino_escape", GET_ARGS_VEC(AM3, get_t_neutrino_escape, double), "Get timescale array of neutrino escape [s]");
+	
 	am3.def("get_t_pair_syn", GET_ARGS_VEC(AM3, get_t_pair_syn, double), "Get timescale array of pair synchrotron cooling [s]");
 	am3.def("get_t_pair_compton", GET_ARGS_VEC(AM3, get_t_pair_compton, double), "Get timescale array of pair inverse Compton cooling [s]");
 	am3.def("get_t_pair_acceleration", GET_ARGS_VEC(AM3, get_t_pair_acceleration, double), "Get timescale array of pair acceleration [s]");

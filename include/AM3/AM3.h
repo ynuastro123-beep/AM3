@@ -567,13 +567,13 @@ class AM3
     //! escape terms from arrays - setters: escape rates for each species 
     //! (argument: alpha=1/tau, in [s^-1], the escape array should be consistent 
     //! with the corresponding energy grid
-    void set_escape_rate_protons(vector<double>);
-    void set_escape_rate_neutrons(vector<double>);
-    void set_escape_rate_pions(vector<double>);
-    void set_escape_rate_muons(vector<double>);
-    void set_escape_rate_neutrinos(vector<double>);
-    void set_escape_rate_pairs(vector<double>);
-    void set_escape_rate_photons(vector<double>);
+    void set_t_escape_protons(vector<double>);
+    void set_t_escape_neutrons(vector<double>);
+    void set_t_escape_pions(vector<double>);
+    void set_t_escape_muons(vector<double>);
+    void set_t_escape_neutrinos(vector<double>);
+    void set_t_escape_pairs(vector<double>);
+    void set_t_escape_photons(vector<double>);
 
     // #########################################################################
     // functions to read out the time scales
@@ -588,6 +588,8 @@ class AM3
     vector<double> get_t_proton_photopion();
     vector<double> get_t_proton_proton_proton();
 
+    vector<double> get_t_neutron_escape();
+
     vector<double> get_t_pion_syn();
     vector<double> get_t_pion_compton();
     vector<double> get_t_pion_escape();
@@ -597,6 +599,8 @@ class AM3
     vector<double> get_t_muon_compton();
     vector<double> get_t_muon_escape();
     vector<double> get_t_muon_decay();
+
+    vector<double> get_t_neutrino_escape();
 
     vector<double> get_t_pair_syn();
     vector<double> get_t_pair_compton();
