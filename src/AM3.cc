@@ -1594,7 +1594,7 @@ vector<double> AM3::get_injection_rate_positrons()
 vector<double> AM3::get_injection_rate_photons()
 {
 	vector<double> res = sim.ph.oInj.inj_photon;
-	for (int i = 0; i < dat.nbins_lep; i++)
+	for (int i = 0; i < dat.nbins_pho; i++)
 		res[i] *= Rate_SSC_CGS;
 	return res;
 }
