@@ -737,11 +737,20 @@ void AM3::set_escape_fraction_charged_particles(double frac) {
 	rp.escape_fraction_protons = frac;
 	rp.escape_fraction_pions = frac;
 	rp.escape_fraction_muons = frac;
+	sim.ph.oEscape.Calc_Escape_Proton();
+	sim.ph.oEscape.Calc_Escape_Pipm();
+	sim.ph.oEscape.Calc_Escape_Mu();
+	sim.ph.oEscape.Calc_Escape_Lep();
+
 }
 void AM3::set_escape_fraction_neutral_particles(double frac) {
 	rp.escape_fraction_photons = frac;
 	rp.escape_fraction_neutrons = frac;
 	rp.escape_fraction_neutrinos = frac;
+	sim.ph.oEscape.Calc_Escape_Neutron();
+	sim.ph.oEscape.Calc_Escape_Nu();
+	sim.ph.oEscape.Calc_Escape_Phot();
+
 }
 
 void AM3::set_electron_accel_factor(double eta)
