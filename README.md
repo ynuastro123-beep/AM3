@@ -54,7 +54,7 @@ The directory `docs/examples` contains Jupyter notebooks with complete source si
  - [Rudolph et al., ApJL 944 (2023)](https://doi.org/10.3847/2041-8213/acb6d7)
  - [Rudolph et al., ApJ 950 (2023)](https://doi.org/10.3847/1538-4357/acc861)
  - [Rudolph et al., ApJ.Lett. 961 (2024)](https://arxiv.org/abs/2309.08667)
- - [Klinger et al., arXiv 2403.13902 (2024)](https://arxiv.org/abs/2403.13902)
+ - [Klinger et al., ApJ 977 (2024)](https://doi.org/10.3847/1538-4357/ad9392)
 
 ## Tidal disruption events
  - [Yuan et al., ApJ 956 (2023)](https://doi.org/10.3847/1538-4357/acf615)
