@@ -48,7 +48,7 @@ Note that code-internally the signs of the cooling and skin terms are reversed.
 The following physics processes are taken into account: 
 
 
-|Process                        |Designation in Python methods   | Terms in the PDE              |
+|Process                        |Name in the Python methods   | Corresponding terms in the equation system |
 |--------                       | ------------     | ------------------------------                                        |   
 |Synchrotron                    | `syn`            | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
 |Inverse Compton                | `compton`        | $Q_\gamma$, $\alpha_\gamma$, $\dot{E}$ for all charged particles      |
@@ -106,36 +106,37 @@ For all grids, the grid length may be accessed with  `am3.get_grid_size_<grid_ty
 
 ## Simulation Parameters
 
--  **Escape timescale $t_\mathrm{esc}$.** This will typically represent the light-crossing time of the region, and it affects the physical escape of the particles *(see escape fractions below)*.\
-Access current value in seconds with `am3.get_escape_timescale()`.\
-It should be set before the beginning of the simulation with `am3.set_escape_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
-**Note:** physical escape is only included in the solver when the corresponding switch is turned on *(see section on process switches below)*. If that switch is off, the escape timescale and escape fractions will not play a role in the simulation.
-
--  **Escape fraction $\eta_{X, \mathrm{esc}}$.** where $X$ can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.\
-  The absolute rate of physical escape of each particle species is given in $s^{-1}$ by $\eta_{X, esc}/ t_\mathrm{esc}$.\
-  Access current value with `am3.get_escape_fraction_<particle>()`. The default value is 1.0 for all species, which represents a purely advective escape scenario, for example through relativistc winds.\
-  This may be adjusted before the beginning of the simulation with `am3.set_escape_fraction_<particle>(fraction)`. It may also be changed at any point during runtime.\
-  Alternatively, the functions `am3.set_escape_fraction_charged_particles(fraction)`and `am3.set_escape_fraction_neutral_particles(fraction)` can be used to set the same escape fraction for all charged and neutral particles, respectively. Setting an escape fraction smaller than unity for charged particles can help emulate magnetic field confinement. Note, however, that the current distribution only includes energy-independent escape fractions.   
+-  **Energy-independent escape timescale $t_\mathrm{esc}$.** The escape timescale will typically represent the light-crossing time of the region. This parameter should be set before the beginning of the simulation using `am3.set_escape_timescale(t_in_seconds)`. This defines an energy-independent escape rate $t_\mathrm{esc}^{-1}$ for all particle species. After this, custom escape rates can be set for each individual particle species, inclusing energy-dependent escape rates, using the `am3.set_escape_rate_<particle>` functions described below.\
+  At any point during runtime, the `am3.set_escape_timescale` function can be called any number of times to change the escape timescale at that point in the simulation. This resets all particle escape rates to the new energy-independent value `1./am3.get_escape_timescale()`. Therefore, this operation overrides previous calls to the `am3.set_escape_rate_<particle>` functions described below.\  
+  **Switch dependence:** If the escape switch is off *(see section on switches below)*, physical escape is not included in the solver, and calling `am3.set_escape_timescale` will not affect the simulation.
+  Access current value in seconds with `am3.get_escape_timescale()`.\
+  
+-  **Energy-dependent escape rates $t_\mathrm{esc}^{-1}(s)$. After calling `am3.set_escape_timescale`, all particle species are given an energy-independent escape rate given by `1./am3.get_escape_timescale()`. After this, the escape rate of each individual species can be changed using `am3.set_escape_rate_<particle>(rate_array)`, where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`. The array `rate_array` must be given in units of $s^{-1}$ and be of size corresponding to the energy array of the specific particle species.\
+  The `am3.set_escape_rate_<particle>` functions can be called at any point after the first call to `am3.set_escape_timescale`, or any number of times during the simulation.\
+  To set an energy-independent escape rate, use a constant array, e.g. `am3.set_escape_rate_electrons(np.full(am3.get_egrid_lep().size, 1e-6))`.\
+  **Switch dependence:** If the escape switch is off *(see section on switches below)*, physical escape is not included in the solver, and calling `am3.set_escape_rate_<particle>` will not affect the simulation.
+  Access array of current escape rates in $s^{-1}$ with `am3.get_escape_rate_<particle>()`.\
+     
 
 -  **Expansion timescale $t_\mathrm{exp}$.** This affects *(1)* the expansion of the volume of the simulated region with time, which leads to a gradual dilution of the particle densities of all species; *(2)* energy losses by charged particles due to adiabatic cooling, due to their electromagnetic coupling to the expanding plasma.\
-  Access current value in seconds with `am3.get_expansion_timescale()`.\
   It should be set before the beginning of the simulation with `am3.set_expansion_timescale(t_in_seconds)`. It may also be changed at any point during runtime.\
-  **Note:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are turned on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
+  **Switch dependence:** volume expansion and adiabatic cooling of charged particles are only included in the solver when the respective switches are on *(see section on process switches below)*. If both switches are off, the expansion timescale will not play a role in the simulation. 
+  Access current value in seconds with `am3.get_expansion_timescale()`.\
 
 - **Magnetic field strength $B$.** This turbulent magnetic field is considered homogeneous and isotropic.\
-  Access current value in Gauss using `am3.get_mag_field()`\
   It should be set before the beginning of the simulation with `am3.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
+  Access current value in Gauss using `am3.get_mag_field()`\
 
 - **Density of target protons for pp interactions $n_\mathrm{pp}$.** This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`am3.set_process_pp(1)`, see [List of switches](sec_list_of_switches)).\
-  Access current value in protons per cubic centimeter using `am3.get_pp_target_proton_density()` (default: 0.0).\
   If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `am3.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
-
+  Access current value in protons per cubic centimeter using `am3.get_pp_target_proton_density()` (default: 0.0).\
+  
 - **Time step of the numerical solver $\Delta t$.** This controls the precision of the solver in the time domain.\
-  Access current value in seconds with `am3.get_solver_time_step()`.\
   The default value is a rather conservative $10^{-3}t_\mathrm{esc}$.\
   It may be adjusted before the beginning of the simulation  via `am3.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.\
   For a [typical AGN simulation](https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
-
+  Access current value in seconds with `am3.get_solver_time_step()`.\
+  
 For all `set` functions introduced above the current settings may be retrieved replacing `set` with `get` in the function name.
 
 ## Accessing the current particle density spectra
@@ -292,13 +293,13 @@ am3.set_powerlaw_injection_parameters_electrons(
 
 ```
 
-This method can be called at any time during the simulation. If you want to use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM$^3$ will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
+This method can be called at any time during the simulation. To use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM$^3$ will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
 
 **Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM$^3$ only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
 
 ## Performance profiline
 
-If you want to measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`.
+To measure the run times for specific processes, set `am3.set_profile_timing(1)` (to retrieve the current setting, replace `set` by `get`). If profile timing is on, the run times for 36 sub steps of a single calculation timestep can be obtained through `am3.get_profiled_times()` and their labels through `am3.get_profiled_time_labels()`.
 
 This method can be called at any time during the simulation. It stores only the run times of the last time step.
 
@@ -308,9 +309,17 @@ An example of this procedure can be found in `this example <https://am3.readthed
 
 - **Radiation energy density.**: In principle, it is possible to reach a regime of catastrophically high radiation densities where the solver actually crashes due to numerical instability. The typical signature of this unstable regime is an exponential photon buildup followed by the replacement of densities and interaction rates with `nan`s. This may be triggered by high injection luminosities of cosmic-ray electrons, cosmic-ray protons, or external photons, coupled with a strong magnetic field, or a low escape rate that leads to unphysical particle pileup over time. **AM$^3$ has no inbuilt sanity check for the selected simulation parameters, the injected particle rates, or the current radiation density levels. It is up to the user to verify at the end of the simulation that the densities and interaction rates are finite so as to confirm the validity of the predicted emission.**
 
-
 - **Solver time step.**: As discussed under *Simulation Parameters*, the timestep of the numerical solver can be adjusted by the user for efficiency purposes. For example, in our [AGN simulaton example](https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html), the system is optically thin and a timestep of 10% of the dynamical timescale was sufficient to capture even the fastest high-energy interactions. The numerical solver may not capture the process correctly if the time step selected is several orders of magnitude larger than the interaction timescales. Therefore, when simulating very optically thick environments, an adequately small time step has to be adopted by the user. **AM$^3$ does not internally check the relationship between the selected solver time step and the interaction timescales, nor the potential innaccuracies that can arise from setting time steps that are too large. It is up to the user to test the accuracy of the results, for example by checking that the predicted emission spectrum remains the same when a smaller solver time step is selected.**
 
-- **Flexibility of the model.** One of the useful features of this release of AM$^3$ is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM$^3$ to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM$^3$ team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is solely responsible for comprehensively testing and validating the code when applying it to their specific purpose.**
+- **Flexibility of the model.** One of the useful features of this release of AM$^3$ is its generality regarding the geometry and nature of the environment being simulated. This empowers the user to build their own astrophysical model in a modular fashion; and with this great power comes also great responsibility. Users are free to apply AM$^3$ to sources and environments that go beyond those tested so far, but they should be mindful of the underlying physics and critically evaluate the results produced. The AM$^3$ team disclaims any responsibility for unintended or unphysical outcomes, including those resulting from oversights, errors, or misinterpretation in the application of the code. **The user is responsible for comprehensively testing and validating the code when applying it to their specific purpose.**
 
 
+## Deprecated functions
+
+- `am3.set_escape_fraction_<particle>()` and `am3.get_escape_fraction_<particle>()`, where `<particle>` can be `photons`, `electrons`, `protons`, `neutrons`, `pions`, `muons`, or `neutrinos`.\
+  In conjunction with `am3.set_escape_timescale`, `am3.set_escape_fraction_<particle>()` allows the user to set an energy-independent escape rate for a given particle species. The absolute rate of physical escape is then given in $s^{-1}$ by $\eta_{X, esc}/ t_\mathrm{esc}$, which can be retrieved with `am3.get_escape_fraction_<particle>() / am3.get_escape_timescale()` .\
+  The default value is 1.0 for all species. The set function can be called at any point during runtime.\
+  Since version 1.2, it is recommended to use `am3.set_escape_rate_<particle>` to directly set the escape rate in $s^{-1}$. To set an energy-independent escape rate, a constant array can be used.\
+
+- `am3.set_escape_fraction_charged_particles(fraction)`and `am3.set_escape_fraction_neutral_particles(fraction)` can be used to set the same energy-independent escape fraction (see above) for all charged and neutral particles, respectively.\
+  Since version 1.2, it is recommended to use `am3..set_escape_rate_<particle>` for each particle species to set their escape rate in $s^{-1}$. To set an energy-independent escape rate, a constant array can be used.\
