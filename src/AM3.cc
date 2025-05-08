@@ -1694,42 +1694,42 @@ void AM3::set_injection_rate_photons(vector<double> InputArray)
 // #############################################################################
 // #############################################################################
 // #############################################################################
-void AM3::set_t_escape_protons(vector<double> InputArray)
+void AM3::set_t_proton_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_had; i++)
 		sim.ph.oEscape.afescPRO[i] = 1/InputArray[i];
 }
 
-void AM3::set_t_escape_neutrons(vector<double> InputArray)
+void AM3::set_t_neutron_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_had; i++)
 		sim.ph.oEscape.afescNTR[i] = 1/InputArray[i];
 }
 // pions
-void AM3::set_t_escape_pions(vector<double> InputArray)
+void AM3::set_t_pion_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_had; i++)
 		sim.ph.oEscape.afescPipm[i] = 1/InputArray[i];
 }
 // muons
-void AM3::set_t_escape_muons(vector<double> InputArray)
+void AM3::set_t_muon_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_had; i++)
 		sim.ph.oEscape.afescMu[i] = 1/InputArray[i];
 }
 // neutrinos
-void AM3::set_t_escape_neutrinos(vector<double> InputArray)
+void AM3::set_t_neutrino_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_nu; i++)
 		sim.ph.oEscape.afescNU[i] = 1/InputArray[i];
 }
 // electrons positrons photons
-void AM3::set_t_escape_pairs(vector<double> InputArray)
+void AM3::set_t_pair_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_lep; i++)
 		sim.ph.oEscape.afescE[i] = T_SSC_CGS /InputArray[i];
 }
-void AM3::set_t_escape_photons(vector<double> InputArray)
+void AM3::set_t_photon_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_pho; i++)
 		sim.ph.oEscape.afescG[i] = T_SSC_CGS / InputArray[i];

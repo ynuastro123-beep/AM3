@@ -240,7 +240,7 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_process_merge_positrons_into_electrons", &AM3::set_process_merge_positrons_into_electrons, "Add up positron and electron densities in the same array, or keep track of them in separate arrays.\nTurning this on leads to a small improvement in performance.\nIf on, the added densities of eletrons and positrons can be checked with get_pairs().\nSet to 0 (calculate electrons and positrons separately) / 1 (combine both into electron array)");
 
 	
-	am3.def("set_process_escape", &AM3::set_process_escape, "Include or exclude physical escape from the region.\nIf on, the rate of escape is determined by both the escape rate value (see `set_escape_rate`.) and the individual escape fraction set for each species.\nSet to 0 (off) / 1 (on)");
+	am3.def("set_process_escape", &AM3::set_process_escape, "Include or exclude physical escape from the region.\nIf on, the escape timescale is determined either by the energy-independent escape timescale (see `set_escape_timescale`) or the energy-dependent escape timescale defined individually for each particle species (see `set_t_<particle>_escape`).\nSet to 0 (off) / 1 (on)");
 	// Expansion-related
 	am3.def("set_process_expansion", &AM3::set_process_expansion, "Include or exclude time-dependent dilution of the particle densities due to volume expansion.\nThe expansion rate is given by 1/am3.get_expansion_timescale().\nSet to 0 (off) / 1 (on)");
 	am3.def("set_process_adiabatic_cooling", &AM3::set_process_adiabatic_cooling, "Include adiabatic cooling of charged particles due to expansion.\nThe cooling rate depends on the value of am3.get_expansion_timescale().\nSet to 0 (off) / 1 (on)");
@@ -562,17 +562,17 @@ PYBIND11_MODULE(am3, am3lib)
 
 
 	// Escape array terms 
-	am3.def("set_t_escape_protons", SET_ARGS_VEC(AM3, set_t_escape_protons, double), "Set escape time scale of protons as an array. [1/s]");
-	am3.def("set_t_escape_neutrons", SET_ARGS_VEC(AM3, set_t_escape_neutrons, double), "Set escape time scale of neutrons as an array. [1/s]");
-	am3.def("set_t_escape_pions", SET_ARGS_VEC(AM3, set_t_escape_pions, double), "Set escape time scale of pions as an array. [1/s]");
-	am3.def("set_t_escape_muons", SET_ARGS_VEC(AM3, set_t_escape_muons, double), "Set escape time scale of muons as an array. [1/s]");
-	am3.def("set_t_escape_neutrinos", SET_ARGS_VEC(AM3, set_t_escape_neutrinos, double), "Set escape time scale of neutrinos as an array. [1/s]");
-	am3.def("set_t_escape_pairs", SET_ARGS_VEC(AM3, set_t_escape_pairs, double), "Set escape time scale of electrons/positrons as an array. [1/s]");
-	am3.def("set_t_escape_photons", SET_ARGS_VEC(AM3, set_t_escape_photons, double), "Set escape time scale of photons as an array. [1/s]");
+	am3.def("set_t_proton_escape", SET_ARGS_VEC(AM3, set_t_proton_escape, double), "Set escape timescale of protons as an array. [s]");
+	am3.def("set_t_neutron_escape", SET_ARGS_VEC(AM3, set_t_neutron_escape, double), "Set escape timescale of neutrons as an array. [s]");
+	am3.def("set_t_pion_escape", SET_ARGS_VEC(AM3, set_t_pion_escape, double), "Set escape timescale of pions as an array. [s]");
+	am3.def("set_t_muon_escape", SET_ARGS_VEC(AM3, set_t_muon_escape, double), "Set escape timescale of muons as an array. [s]");
+	am3.def("set_t_neutrino_escape", SET_ARGS_VEC(AM3, set_t_neutrino_escape, double), "Set escape timescale of neutrinos as an array. [s]");
+	am3.def("set_t_pair_escape", SET_ARGS_VEC(AM3, set_t_pair_escape, double), "Set escape timescale of electrons/positrons as an array. [s]");
+	am3.def("set_t_photon_escape", SET_ARGS_VEC(AM3, set_t_photon_escape, double), "Set escape timescale of photons as an array. [s]");
 
 
 	// #########################################################################
-	// functions to read out the time scales
+	// functions to read out the timescales
 
 
 	// Interaction timescales

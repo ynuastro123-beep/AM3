@@ -567,13 +567,13 @@ class AM3
     //! escape terms from arrays - setters: escape rates for each species 
     //! (argument: alpha=1/tau, in [s^-1], the escape array should be consistent 
     //! with the corresponding energy grid
-    void set_t_escape_protons(vector<double>);
-    void set_t_escape_neutrons(vector<double>);
-    void set_t_escape_pions(vector<double>);
-    void set_t_escape_muons(vector<double>);
-    void set_t_escape_neutrinos(vector<double>);
-    void set_t_escape_pairs(vector<double>);
-    void set_t_escape_photons(vector<double>);
+    void set_t_proton_escape(vector<double>);
+    void set_t_neutron_escape(vector<double>);
+    void set_t_pion_escape(vector<double>);
+    void set_t_muon_escape(vector<double>);
+    void set_t_neutrino_escape(vector<double>);
+    void set_t_pair_escape(vector<double>);
+    void set_t_photon_escape(vector<double>);
 
     // #########################################################################
     // functions to read out the time scales
