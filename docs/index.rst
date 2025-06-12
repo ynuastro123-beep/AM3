@@ -70,7 +70,7 @@ Gamma-ray bursts
  - `Rudolph et al., ApJL 944 (2023) <https://doi.org/10.3847/2041-8213/acb6d7>`_
  - `Rudolph et al., ApJ 950 (2023) <https://doi.org/10.3847/1538-4357/acc861>`_
  - `Rudolph et al., ApJ.Lett. 961 (2024) <https://arxiv.org/abs/2309.08667>`_
- - `Klinger et al., arXiv 2403.13902 (2024) <https://arxiv.org/abs/2403.13902>`_
+ - `Klinger et al., ApJ 977 (2024) <https://doi.org/10.3847/1538-4357/ad9392>`_
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Tidal disruption events
@@ -96,6 +96,7 @@ Tidal disruption events
    examples/blazar_simple_example.ipynb
    examples/blazar_detailed_example.ipynb
    examples/tde_example.ipynb
+   examples/external_terms.ipynb
    running_with_docker.md
    running_from_cpp.md
 
