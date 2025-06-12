@@ -16,7 +16,7 @@ The readout is symmetric to the `set` functions. E.g., to retrieve the setting f
 am3.get_process_electron_compton_cooling()
 ```
 
-#### Main switches for energy loss and secondary emission
+## Main switches for energy loss and secondary emission
 
 |Process | Switch                              | Value | Default |
 |----------------------------------|------------|---------------|----|
@@ -40,7 +40,7 @@ am3.set_process_muon_syn_cooling_emission(0)
 we tell the solver to account for muon energy losses due to synchrotron, but to ignore the resulting photon emission. All  `_cooling` and  `_emission`  switches have a default value of `1`.\
 Note: The photo-pion induced loss term for photons deviates from the above pattern and can be switched to `0` (off)/`1` (on) using `am3.set_process_photopion_photon_loss`
 
-#### Switches for other physics processes
+## Switches for other physics processes
 
 A range of additional processes may be included using the following:
 
@@ -64,7 +64,7 @@ For proton-proton interactions, additional switches to select the interaction de
 
 
 
-#### Switches for performance optimization
+## Switches for performance optimization
 
 | Switch                      | Value | Default | Description  |
 |----------------------------|-------------------|-------|----------|
@@ -85,7 +85,7 @@ For proton-proton interactions, additional switches to select the interaction de
 
 If optimizers are switched on it is advised to test the results for accuracy.
 
-#### Other switches
+## Other switches
 
 | Process | Switch                            | Value | Default |
 | ------- | -------------------------------------------|---------------| ------------- |

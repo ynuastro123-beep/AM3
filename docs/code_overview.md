@@ -156,7 +156,7 @@ am3.set_current_densities_<particle>(array_particles_per_cm3)
 
 Note, however, that this does not simulate particle injection, since it does not implement any source term in the equations. Instead, it sipmply re-defines the density spectrum of a given particle species at the current time and it overwrites any spectrum self-consistently emitted until that point. For particle injection methods, see below. 
 
-#### Accessing particle emission from a specific process
+### Accessing particle emission from a specific process
 
 When switching on `am3.set_process_parse_sed(True)`, it is possible to access the current density spectrum of secondaries produced by specific processes, following the structure:
 
