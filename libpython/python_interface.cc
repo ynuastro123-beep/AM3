@@ -16,6 +16,7 @@ namespace py = pybind11;
 #include "AM3/Acceleration.h"
 #include "AM3/BetheHeitler.h"
 #include "AM3/Escape.h"
+#include "AM3/ExtraCooling.h"
 #include "AM3/Expansion.h"
 #include "AM3/HadronicSynchrotron.h"
 #include "AM3/HadronicInverseCompton.h"
@@ -240,7 +241,7 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_process_merge_positrons_into_electrons", &AM3::set_process_merge_positrons_into_electrons, "Add up positron and electron densities in the same array, or keep track of them in separate arrays.\nTurning this on leads to a small improvement in performance.\nIf on, the added densities of eletrons and positrons can be checked with get_pairs().\nSet to 0 (calculate electrons and positrons separately) / 1 (combine both into electron array)");
 
 	
-	am3.def("set_process_escape", &AM3::set_process_escape, "Include or exclude physical escape from the region.\nIf on, the rate of escape is determined by both the escape rate value (see `set_escape_rate`.) and the individual escape fraction set for each species.\nSet to 0 (off) / 1 (on)");
+	am3.def("set_process_escape", &AM3::set_process_escape, "Include or exclude physical escape from the region.\nIf on, the escape timescale is determined either by the energy-independent escape timescale (see `set_escape_timescale`) or the energy-dependent escape timescale defined individually for each particle species (see `set_t_<particle>_escape`).\nSet to 0 (off) / 1 (on)");
 	// Expansion-related
 	am3.def("set_process_expansion", &AM3::set_process_expansion, "Include or exclude time-dependent dilution of the particle densities due to volume expansion.\nThe expansion rate is given by 1/am3.get_expansion_timescale().\nSet to 0 (off) / 1 (on)");
 	am3.def("set_process_adiabatic_cooling", &AM3::set_process_adiabatic_cooling, "Include adiabatic cooling of charged particles due to expansion.\nThe cooling rate depends on the value of am3.get_expansion_timescale().\nSet to 0 (off) / 1 (on)");
@@ -349,13 +350,6 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_escape_timescale", &AM3::get_escape_timescale, "Get current timescale for escape [s]. The actual escape timescape of each particle species will be set to this timescale divided by an individual escape factor.");
 	am3.def("get_pp_target_proton_density", &AM3::get_pp_target_proton_density, "Get current density of target protons for pp interactions [cm-3].");
 	am3.def("get_expansion_timescale", &AM3::get_expansion_timescale, "Get current expansion timescale of the region, V/(dV/dt) [s]. This leads to an energy-independent energy loss term for all charged particles with the same timescale.");
-	am3.def("get_escape_fraction_pairs", &AM3::get_escape_fraction_pairs, "Get current escape fraction of electrons and positrons. The positron escape timescale will then be escape_timescale / escape_fraction_pairs.");
-	am3.def("get_escape_fraction_photons", &AM3::get_escape_fraction_photons, "Get current escape fraction of photons. The photon escape timescale will then be escape_timescale / escape_fraction_photons.");
-	am3.def("get_escape_fraction_protons", &AM3::get_escape_fraction_protons, "Get current escape fraction of protons. The proton escape timescale will then be escape_timescale / escape_fraction_protons.");
-	am3.def("get_escape_fraction_neutrons", &AM3::get_escape_fraction_neutrons, "Get current escape fraction of neutrons. The neutron escape timescale will then be escape_timescale / escape_fraction_neutrons.");
-	am3.def("get_escape_fraction_pions", &AM3::get_escape_fraction_pions, "Get current escape fraction of charged pions. The pion escape timescale will then be escape_timescale / escape_fraction_pions.");
-	am3.def("get_escape_fraction_muons", &AM3::get_escape_fraction_muons, "Get current escape fraction of muons. The muon escape timescale will then be escape_timescale / escape_fraction_muons.");
-	am3.def("get_escape_fraction_neutrinos", &AM3::get_escape_fraction_neutrinos, "Get current escape fraction of neutrinos. The neutrino escape timescale will then be escape_timescale / escape_fraction_neutrinos.");
 	am3.def("get_powerlaw_injection_parameters_electrons", &AM3::get_powerlaw_injection_parameters_electrons, "Get tuple with current parameters of the template power-law injection of electrons: luminosity, minimum energy, break energy, maximum energy, spectral index below the break, and spectral index above the break.");
 	am3.def("get_powerlaw_injection_parameters_protons", &AM3::get_powerlaw_injection_parameters_protons, "Get tuple with current parameters of the template power-law injection of protons: luminosity, minimum energy, break energy, maximum energy, spectral index below the break, and spectral index above the break.");
 	
@@ -369,15 +363,6 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_escape_timescale", &AM3::set_escape_timescale, "Set timescale for escape, generally the light-crossing time of the region [s].\nThe actual escape timescape of each particle species will be set to this timescale divided by an individual escape factor.\nDefault: 1e6.");
 	am3.def("set_pp_target_proton_density", &AM3::set_pp_target_proton_density, "Set density of target protons for pp interactions [cm-3].\\nDefault: 0.0");
 	am3.def("set_expansion_timescale", &AM3::set_expansion_timescale, "Set expansion timescale of the region, V/(dV/dt) [s]. This leads to an energy-independent energy loss term for all charged particles with the same timescale.\nDefault: same value as `escape_timescale`.\nDefault:  1e6");
-	am3.def("set_escape_fraction_charged_particles", &AM3::set_escape_fraction_charged_particles, "Set escape fractions of all charged particles to the same input value.\nThis action overwrites the escape fractions set before for individual species.");
-	am3.def("set_escape_fraction_neutral_particles", &AM3::set_escape_fraction_neutral_particles, "Set escape fractions of all neutral particles to the same input value.\nThis action overwrites the escape fractions set before for individual species.");
-	am3.def("set_escape_fraction_pairs", &AM3::set_escape_fraction_pairs, "Set escape fraction of electrons and positrons. The final positron escape tiemscale will be escape_timescale / escape_fraction_pairs.\nDefault: 1.0 (free streaming).\nSet to a value <1 for partial electron confinement.");
-	am3.def("set_escape_fraction_photons", &AM3::set_escape_fraction_photons, "Set escape fraction of photons. The final photon escape tiemscale will be escape_timescale / escape_fraction_photons.\nSet to 1.0 for free streaming of photons or <1 for partial photon confinement.\nDefault: 1.0");
-	am3.def("set_escape_fraction_protons", &AM3::set_escape_fraction_protons, "Set escape fraction of protons. The final proton escape tiemscale will be escape_timescale / escape_fraction_protons.\nSet to 1.0 for free streaming of protons or <1 for partial proton confinement.\nDefault: 1.0");
-	am3.def("set_escape_fraction_neutrons", &AM3::set_escape_fraction_neutrons, "Set escape fraction of neutrons. The final neutron escape tiemscale will be escape_timescale / escape_fraction_neutrons.\nSet to 1.0 for free streaming of neutrons or <1 for partial neutron confinement.\nDefault: 1.0");
-	am3.def("set_escape_fraction_pions", &AM3::set_escape_fraction_pions, "Set escape fraction of charged pions. The final pion escape tiemscale will be escape_timescale / escape_fraction_pions.\nSet to 1.0 for free streaming of pions or <1 for partial pion confinement.\nDefault: 1.0");
-	am3.def("set_escape_fraction_muons", &AM3::set_escape_fraction_muons, "Set escape fraction of muons. The final muon escape tiemscale will be escape_timescale / escape_fraction_muons.\nSet to 1.0 for free streaming of muons or <1 for partial muon confinement.\nDefault: 1.0");
-	am3.def("set_escape_fraction_neutrinos", &AM3::set_escape_fraction_neutrinos, "Set escape fraction of neutrinos. The final neutrino escape tiemscale will be escape_timescale / escape_fraction_neutrinos.\nSet to 1.0 for free streaming of neutrinos or <1 for partial neutrino confinement.\nDefault: 1.0");
 	am3.def("set_powerlaw_injection_parameters_electrons", &AM3::set_powerlaw_injection_parameters_electrons, "Set parameters of the power-law injection of electrons.\nParams: region volume [cm-3], injection luminosity [erg/s], minimum energy [eV], break energy [eV], maximum energy [eV], spectral index below the break, spectral index above the break, and exponential cutoff steepness.\nDefault: 1.13e50, 0.0, 1e7, 1e7, 1e13, 2.0, 2.0, 1.0");
 	am3.def("set_powerlaw_injection_parameters_protons", &AM3::set_powerlaw_injection_parameters_protons, "Set parameters of the power-law injection of protons.\nParams: region volume [cm-3], injection luminosity [erg/s], minimum energy [eV], break energy [eV], maximum energy [eV], spectral index below the break, spectral index above the break, and exponential cutoff steepness.\nDefault: 1.13e50, 0.0, 1e10, 1e10, 1e15, 2.0, 2.0, 1.0");
 	
@@ -577,8 +562,28 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_injection_rate_positrons", SET_ARGS_VEC(AM3, set_injection_rate_positrons, double), "Set external injection rates of positrons [1/(cm³s)]");
 
 
+	// Escape array terms 
+	am3.def("set_t_proton_escape", SET_ARGS_VEC(AM3, set_t_proton_escape, double), "Set escape timescale of protons as an array. [s]");
+	am3.def("set_t_neutron_escape", SET_ARGS_VEC(AM3, set_t_neutron_escape, double), "Set escape timescale of neutrons as an array. [s]");
+	am3.def("set_t_pion_escape", SET_ARGS_VEC(AM3, set_t_pion_escape, double), "Set escape timescale of pions as an array. [s]");
+	am3.def("set_t_muon_escape", SET_ARGS_VEC(AM3, set_t_muon_escape, double), "Set escape timescale of muons as an array. [s]");
+	am3.def("set_t_neutrino_escape", SET_ARGS_VEC(AM3, set_t_neutrino_escape, double), "Set escape timescale of neutrinos as an array. [s]");
+	am3.def("set_t_pair_escape", SET_ARGS_VEC(AM3, set_t_pair_escape, double), "Set escape timescale of electrons/positrons as an array. [s]");
+	am3.def("set_t_photon_escape", SET_ARGS_VEC(AM3, set_t_photon_escape, double), "Set escape timescale of photons as an array. [s]");
+
+
+	// Extra cooling array terms 
+	am3.def("set_t_proton_extra_cooling", SET_ARGS_VEC(AM3, set_t_proton_extra_cooling, double), "Set extra cooling timescale of protons as an array. [s]");
+	am3.def("set_t_neutron_extra_cooling", SET_ARGS_VEC(AM3, set_t_neutron_extra_cooling, double), "Set extra cooling timescale of neutrons as an array. [s]");
+	am3.def("set_t_pion_extra_cooling", SET_ARGS_VEC(AM3, set_t_pion_extra_cooling, double), "Set extra cooling timescale of pions as an array. [s]");
+	am3.def("set_t_muon_extra_cooling", SET_ARGS_VEC(AM3, set_t_muon_extra_cooling, double), "Set extra cooling timescale of muons as an array. [s]");
+	am3.def("set_t_neutrino_extra_cooling", SET_ARGS_VEC(AM3, set_t_neutrino_extra_cooling, double), "Set extra cooling timescale of neutrinos as an array. [s]");
+	am3.def("set_t_pair_extra_cooling", SET_ARGS_VEC(AM3, set_t_pair_extra_cooling, double), "Set extra cooling timescale of electrons/positrons as an array. [s]");
+	am3.def("set_t_photon_extra_cooling", SET_ARGS_VEC(AM3, set_t_photon_extra_cooling, double), "Set extra cooling timescale of photons as an array. [s]");
+
+
 	// #########################################################################
-	// functions to read out the time scales
+	// functions to read out the timescales
 
 
 	// Interaction timescales
@@ -592,22 +597,32 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_proton_bethe_heitler", GET_ARGS_VEC(AM3, get_t_proton_bethe_heitler, double), "Get timescale array of proton Bethe-Heitler cooling [s]");
 	am3.def("get_t_proton_photopion", GET_ARGS_VEC(AM3, get_t_proton_photopion, double), "Get timescale array of proton photopion cooling [s]");
 	am3.def("get_t_proton_proton_proton", GET_ARGS_VEC(AM3, get_t_proton_proton_proton, double), "Get timescale array of proton-proton cooling [s]");
-
+	am3.def("get_t_proton_extra_cooling", GET_ARGS_VEC(AM3, get_t_proton_extra_cooling, double), "Get timescale array of proton extra cooling term [s]");
+	
+	am3.def("get_t_neutron_escape", GET_ARGS_VEC(AM3, get_t_neutron_escape, double), "Get timescale array of neutron escape [s]");
+	am3.def("get_t_neutron_extra_cooling", GET_ARGS_VEC(AM3, get_t_neutron_extra_cooling, double), "Get timescale array of neutron extra cooling term [s]");
+	
 	am3.def("get_t_pion_syn", GET_ARGS_VEC(AM3, get_t_pion_syn, double), "Get timescale array of Charged pion synchrotron cooling [s]");
 	am3.def("get_t_pion_compton", GET_ARGS_VEC(AM3, get_t_pion_compton, double), "Get timescale array of Charged pion inverse Compton [s]");
 	am3.def("get_t_pion_escape", GET_ARGS_VEC(AM3, get_t_pion_escape, double), "Get timescale array of Charged pion escape [s]");
 	am3.def("get_t_pion_decay", GET_ARGS_VEC(AM3, get_t_pion_decay, double), "Get timescale array of Charged pion decay [s]");
+	am3.def("get_t_pion_extra_cooling", GET_ARGS_VEC(AM3, get_t_pion_extra_cooling, double), "Get timescale array of Charged pion extra cooling term [s]");
 
-	am3.def("get_t_muon_syn", GET_ARGS_VEC(AM3, get_t_muon_syn, double), "Get timescale array of Muon synchrotron cooling [s]");
-	am3.def("get_t_muon_compton", GET_ARGS_VEC(AM3, get_t_muon_compton, double), "Get timescale array of Muon inverse Compton [s]");
-	am3.def("get_t_muon_escape", GET_ARGS_VEC(AM3, get_t_muon_escape, double), "Get timescale array of Muon escape [s]");
-	am3.def("get_t_muon_decay", GET_ARGS_VEC(AM3, get_t_muon_decay, double), "Get timescale array of Muon decay [s]");
+	am3.def("get_t_muon_syn", GET_ARGS_VEC(AM3, get_t_muon_syn, double), "Get timescale array of muon synchrotron cooling [s]");
+	am3.def("get_t_muon_compton", GET_ARGS_VEC(AM3, get_t_muon_compton, double), "Get timescale array of muon inverse Compton [s]");
+	am3.def("get_t_muon_escape", GET_ARGS_VEC(AM3, get_t_muon_escape, double), "Get timescale array of muon escape [s]");
+	am3.def("get_t_muon_decay", GET_ARGS_VEC(AM3, get_t_muon_decay, double), "Get timescale array of muon decay [s]");
+	am3.def("get_t_muon_extra_cooling", GET_ARGS_VEC(AM3, get_t_muon_extra_cooling, double), "Get timescale array of muon extra cooling term [s]");
 
+	am3.def("get_t_neutrino_escape", GET_ARGS_VEC(AM3, get_t_neutrino_escape, double), "Get timescale array of neutrino escape [s]");
+	am3.def("get_t_neutrino_extra_cooling", GET_ARGS_VEC(AM3, get_t_neutrino_extra_cooling, double), "Get timescale array of neutrino extra cooling term [s]");
+	
 	am3.def("get_t_pair_syn", GET_ARGS_VEC(AM3, get_t_pair_syn, double), "Get timescale array of pair synchrotron cooling [s]");
 	am3.def("get_t_pair_compton", GET_ARGS_VEC(AM3, get_t_pair_compton, double), "Get timescale array of pair inverse Compton cooling [s]");
 	am3.def("get_t_pair_acceleration", GET_ARGS_VEC(AM3, get_t_pair_acceleration, double), "Get timescale array of pair acceleration [s]");
 	am3.def("get_t_pair_adiabatic", GET_ARGS_VEC(AM3, get_t_pair_adiabatic, double), "Get timescale array of pair adiabatic cooling [s]");
 	am3.def("get_t_pair_escape", GET_ARGS_VEC(AM3, get_t_pair_escape, double), "Get timescale array of pair escape [s]");
+	am3.def("get_t_pair_extra_cooling", GET_ARGS_VEC(AM3, get_t_pair_extra_cooling, double), "Get timescale array of pair extra cooling term [s]");
 	am3.def("get_t_pair_emission_from_annihilation", GET_ARGS_VEC(AM3, get_t_pair_emission_from_annihilation, double), "Get timescale array of pair injection from photon annihilation [s]");
 	am3.def("get_t_pair_emission_from_injection", GET_ARGS_VEC(AM3, get_t_pair_emission_from_injection, double), "Get timescale array of pair injection from primary injection [s]");
 	am3.def("get_t_pair_emission_from_bethe_heitler", GET_ARGS_VEC(AM3, get_t_pair_emission_from_bethe_heitler, double), "Get timescale array of pair injection from Bethe-Heitler [s]");
@@ -617,6 +632,7 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_photon_ssa", GET_ARGS_VEC(AM3, get_t_photon_ssa, double), "Get timescale array of photon attenuation from synchrotron self-absorption by electrons and positrons [s]");
 	am3.def("get_t_photon_compton", GET_ARGS_VEC(AM3, get_t_photon_compton, double), "Get timescale array of photon inverse-Compton upscattering [s]");
 	am3.def("get_t_photon_escape", GET_ARGS_VEC(AM3, get_t_photon_escape, double), "Get timescale array of photon escape [s]");
+	am3.def("get_t_photon_extra_cooling", GET_ARGS_VEC(AM3, get_t_photon_extra_cooling, double), "Get timescale array of photon extra cooling term [s]");
 	am3.def("get_t_photon_annihilation", GET_ARGS_VEC(AM3, get_t_photon_annihilation, double), "Get timescale array of photon annihilation [s]");
 	am3.def("get_t_photon_photopion", GET_ARGS_VEC(AM3, get_t_photon_photopion, double), "Get timescale array of photon losses from photopion production [s].");
 	am3.def("get_t_photon_emission_from_syn", GET_ARGS_VEC(AM3, get_t_photon_emission_from_syn, double), "Get timescale array of photon injection from all synchrotron emission [s]");
@@ -641,6 +657,27 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_profile_timing", &AM3::set_profile_timing, "Sets value of switch if run-times are measured (1=yes, 0=no)");
 	am3.def("get_profiled_times", &AM3::get_profiled_times, "Returns an array with the run-times of 36 sub-steps profiled in the evolution of one step");
 	am3.def("get_profiled_time_labels", &AM3::get_profiled_time_labels, "Returns an array with the labels of 36 sub-steps profiled in the evolution of one step");
+
+	// #########################################################################
+	// Deprecated functions
+
+	am3.def("get_escape_fraction_pairs", &AM3::get_escape_fraction_pairs, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of electrons and positrons. The positron escape timescale will then be escape_timescale / escape_fraction_pairs.");
+	am3.def("get_escape_fraction_photons", &AM3::get_escape_fraction_photons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of photons. The photon escape timescale will then be escape_timescale / escape_fraction_photons.");
+	am3.def("get_escape_fraction_protons", &AM3::get_escape_fraction_protons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of protons. The proton escape timescale will then be escape_timescale / escape_fraction_protons.");
+	am3.def("get_escape_fraction_neutrons", &AM3::get_escape_fraction_neutrons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of neutrons. The neutron escape timescale will then be escape_timescale / escape_fraction_neutrons.");
+	am3.def("get_escape_fraction_pions", &AM3::get_escape_fraction_pions, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of charged pions. The pion escape timescale will then be escape_timescale / escape_fraction_pions.");
+	am3.def("get_escape_fraction_muons", &AM3::get_escape_fraction_muons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of muons. The muon escape timescale will then be escape_timescale / escape_fraction_muons.");
+	am3.def("get_escape_fraction_neutrinos", &AM3::get_escape_fraction_neutrinos, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nGet current escape fraction of neutrinos. The neutrino escape timescale will then be escape_timescale / escape_fraction_neutrinos.");
+
+	am3.def("set_escape_fraction_charged_particles", &AM3::set_escape_fraction_charged_particles, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fractions of all charged particles to the same input value.\nThis action overwrites the escape fractions set before for individual species.");
+	am3.def("set_escape_fraction_neutral_particles", &AM3::set_escape_fraction_neutral_particles, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fractions of all neutral particles to the same input value.\nThis action overwrites the escape fractions set before for individual species.");
+	am3.def("set_escape_fraction_pairs", &AM3::set_escape_fraction_pairs, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of electrons and positrons. The final positron escape tiemscale will be escape_timescale / escape_fraction_pairs.\nDefault: 1.0 (free streaming).\nSet to a value <1 for partial electron confinement.");
+	am3.def("set_escape_fraction_photons", &AM3::set_escape_fraction_photons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of photons. The final photon escape tiemscale will be escape_timescale / escape_fraction_photons.\nSet to 1.0 for free streaming of photons or <1 for partial photon confinement.\nDefault: 1.0");
+	am3.def("set_escape_fraction_protons", &AM3::set_escape_fraction_protons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of protons. The final proton escape tiemscale will be escape_timescale / escape_fraction_protons.\nSet to 1.0 for free streaming of protons or <1 for partial proton confinement.\nDefault: 1.0");
+	am3.def("set_escape_fraction_neutrons", &AM3::set_escape_fraction_neutrons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of neutrons. The final neutron escape tiemscale will be escape_timescale / escape_fraction_neutrons.\nSet to 1.0 for free streaming of neutrons or <1 for partial neutron confinement.\nDefault: 1.0");
+	am3.def("set_escape_fraction_pions", &AM3::set_escape_fraction_pions, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of charged pions. The final pion escape tiemscale will be escape_timescale / escape_fraction_pions.\nSet to 1.0 for free streaming of pions or <1 for partial pion confinement.\nDefault: 1.0");
+	am3.def("set_escape_fraction_muons", &AM3::set_escape_fraction_muons, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of muons. The final muon escape tiemscale will be escape_timescale / escape_fraction_muons.\nSet to 1.0 for free streaming of muons or <1 for partial muon confinement.\nDefault: 1.0");
+	am3.def("set_escape_fraction_neutrinos", &AM3::set_escape_fraction_neutrinos, "[Deprecation warning: Since version 1.2, it is recommended to work directly with escape rates rather than escape fractions.]\nSet escape fraction of neutrinos. The final neutrino escape tiemscale will be escape_timescale / escape_fraction_neutrinos.\nSet to 1.0 for free streaming of neutrinos or <1 for partial neutrino confinement.\nDefault: 1.0");
 
 	// // am3.def("evolve_step", (void(SimulationManager::*)()) & SimulationManager::evolve_step, "Evolve System one timestep"); // evolve one timestep
 
