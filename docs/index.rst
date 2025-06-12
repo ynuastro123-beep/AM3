@@ -96,7 +96,7 @@ Tidal disruption events
    examples/blazar_simple_example.ipynb
    examples/blazar_detailed_example.ipynb
    examples/tde_example.ipynb
-   examples/external_terms.ipynb
    running_with_docker.md
    running_from_cpp.md
+   examples/external_terms.ipynb
 
