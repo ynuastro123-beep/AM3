@@ -267,7 +267,7 @@ am3.get_injection_rate_<particle>()
 
 which returns an array containing the number of particles injected per cubic centimeter per second. This does not include injection due to particle interactions, but refers only to the injection rates set by the user.
 
-In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an external photon field, such as from a broad line region surrounding an AGN jet (see [blazar example](https://am3.readthedocs.io/en/latest/blazar_detailed_example.html)). 
+In gerenal, this represents external injection of particles. In the case of electrons and protons, it emulates pre-acceleration, while in the case of photons, it emulates an external photon field, such as from a broad line region surrounding an AGN jet (see [blazar example](https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html)). 
 
 Injection rate arrays are initialized to zeros, and can be set prior to the beginning of the time-dependent simulation or at any point during the simulation. Once an injection spectrum is defined using the above method, an injection term is aded to the equations. Particles of that species will be injected into the system at the given rates at every time stap until the end of the simulation, or until the same method is called again with a different input. 
 
@@ -310,7 +310,7 @@ This method can be called at any time during the simulation. To use the internal
 **Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM$^3$ only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
 
 ## Custom terms
-As described above, AM$^3$ solves a coupled set of transport equations with three energy-dependent terms per species/equation: (1) the injection term $Q$, which can be set to arbitrary distributions as described above, (2) the escape term $\alpha = 1/t_\mathrm{escape}$, which can be set to arbitrary distributions as described above, and (3) the continuous cooling term $A=\dot{E}/E$ corresponding to advection in energy. In order to allow for full flexibility, we added the option to add an energy-dependent user specified $A$ term as well, via an extra cooling timescale $t_\mathrm{extra cooling} = 1/A$. It defaults internally to $A=0$, corresponding to an infinitely large timescale, and has no switch to be turned on. It can be set via `set_t_<species>_extra_cooling` for species `proton, neutron, pion, muon, neutrino, pair, photon`, where `pion, muon, neutrino, pair` set the same timescale for all flavours/helicities/anti-particles. For an example see [this notebook](https://am3.readthedocs.io/en/latest/external_terms.html). We note that too spiky timescale might lead to numerical inaccuracies, and that strongly increasing timescales in $A$ may challenge the solver, as it starts picking different solver regimes from the highest to lowest energies.
+As described above, AM$^3$ solves a coupled set of transport equations with three energy-dependent terms per species/equation: (1) the injection term $Q$, which can be set to arbitrary distributions as described above, (2) the escape term $\alpha = 1/t_\mathrm{escape}$, which can be set to arbitrary distributions as described above, and (3) the continuous cooling term $A=\dot{E}/E$ corresponding to advection in energy. In order to allow for full flexibility, we added the option to add an energy-dependent user specified $A$ term as well, via an extra cooling timescale $t_\mathrm{extra cooling} = 1/A$. It defaults internally to $A=0$, corresponding to an infinitely large timescale, and has no switch to be turned on. It can be set via `set_t_<species>_extra_cooling` for species `proton, neutron, pion, muon, neutrino, pair, photon`, where `pion, muon, neutrino, pair` set the same timescale for all flavours/helicities/anti-particles. For an example see [this notebook](https://am3.readthedocs.io/en/latest/examples/external_terms.html). We note that too spiky timescale might lead to numerical inaccuracies, and that strongly increasing timescales in $A$ may challenge the solver, as it starts picking different solver regimes from the highest to lowest energies.
 
 
 ## Performance profiline
@@ -319,7 +319,7 @@ To measure the run times for specific processes, set `am3.set_profile_timing(1)`
 
 This method can be called at any time during the simulation. It stores only the run times of the last time step.
 
-An example of this procedure can be found in `this example <https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html>` (see bottom plot).
+An example of this procedure can be found in [this example](https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html) (see bottom plot).
 
 ## Word of caution
 
