@@ -1,5 +1,5 @@
 (code_overview)=
-# Overview of AM$^3$
+# Overview of AM³
 
 AM$^3$ calculates the time-dependent evolution of the following particle species, assumed to be immersed in a homogeneous and isotropic region and magnetic field:
 
