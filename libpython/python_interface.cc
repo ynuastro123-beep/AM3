@@ -16,6 +16,7 @@ namespace py = pybind11;
 #include "AM3/Acceleration.h"
 #include "AM3/BetheHeitler.h"
 #include "AM3/Escape.h"
+#include "AM3/ExtraCooling.h"
 #include "AM3/Expansion.h"
 #include "AM3/HadronicSynchrotron.h"
 #include "AM3/HadronicInverseCompton.h"
@@ -571,6 +572,16 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_t_photon_escape", SET_ARGS_VEC(AM3, set_t_photon_escape, double), "Set escape timescale of photons as an array. [s]");
 
 
+	// Extra cooling array terms 
+	am3.def("set_t_proton_extra_cooling", SET_ARGS_VEC(AM3, set_t_proton_extra_cooling, double), "Set extra cooling timescale of protons as an array. [s]");
+	am3.def("set_t_neutron_extra_cooling", SET_ARGS_VEC(AM3, set_t_neutron_extra_cooling, double), "Set extra cooling timescale of neutrons as an array. [s]");
+	am3.def("set_t_pion_extra_cooling", SET_ARGS_VEC(AM3, set_t_pion_extra_cooling, double), "Set extra cooling timescale of pions as an array. [s]");
+	am3.def("set_t_muon_extra_cooling", SET_ARGS_VEC(AM3, set_t_muon_extra_cooling, double), "Set extra cooling timescale of muons as an array. [s]");
+	am3.def("set_t_neutrino_extra_cooling", SET_ARGS_VEC(AM3, set_t_neutrino_extra_cooling, double), "Set extra cooling timescale of neutrinos as an array. [s]");
+	am3.def("set_t_pair_extra_cooling", SET_ARGS_VEC(AM3, set_t_pair_extra_cooling, double), "Set extra cooling timescale of electrons/positrons as an array. [s]");
+	am3.def("set_t_photon_extra_cooling", SET_ARGS_VEC(AM3, set_t_photon_extra_cooling, double), "Set extra cooling timescale of photons as an array. [s]");
+
+
 	// #########################################################################
 	// functions to read out the timescales
 
@@ -586,26 +597,32 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_proton_bethe_heitler", GET_ARGS_VEC(AM3, get_t_proton_bethe_heitler, double), "Get timescale array of proton Bethe-Heitler cooling [s]");
 	am3.def("get_t_proton_photopion", GET_ARGS_VEC(AM3, get_t_proton_photopion, double), "Get timescale array of proton photopion cooling [s]");
 	am3.def("get_t_proton_proton_proton", GET_ARGS_VEC(AM3, get_t_proton_proton_proton, double), "Get timescale array of proton-proton cooling [s]");
+	am3.def("get_t_proton_extra_cooling", GET_ARGS_VEC(AM3, get_t_proton_extra_cooling, double), "Get timescale array of proton extra cooling term [s]");
 	
 	am3.def("get_t_neutron_escape", GET_ARGS_VEC(AM3, get_t_neutron_escape, double), "Get timescale array of neutron escape [s]");
+	am3.def("get_t_neutron_extra_cooling", GET_ARGS_VEC(AM3, get_t_neutron_extra_cooling, double), "Get timescale array of neutron extra cooling term [s]");
 	
 	am3.def("get_t_pion_syn", GET_ARGS_VEC(AM3, get_t_pion_syn, double), "Get timescale array of Charged pion synchrotron cooling [s]");
 	am3.def("get_t_pion_compton", GET_ARGS_VEC(AM3, get_t_pion_compton, double), "Get timescale array of Charged pion inverse Compton [s]");
 	am3.def("get_t_pion_escape", GET_ARGS_VEC(AM3, get_t_pion_escape, double), "Get timescale array of Charged pion escape [s]");
 	am3.def("get_t_pion_decay", GET_ARGS_VEC(AM3, get_t_pion_decay, double), "Get timescale array of Charged pion decay [s]");
+	am3.def("get_t_pion_extra_cooling", GET_ARGS_VEC(AM3, get_t_pion_extra_cooling, double), "Get timescale array of Charged pion extra cooling term [s]");
 
-	am3.def("get_t_muon_syn", GET_ARGS_VEC(AM3, get_t_muon_syn, double), "Get timescale array of Muon synchrotron cooling [s]");
-	am3.def("get_t_muon_compton", GET_ARGS_VEC(AM3, get_t_muon_compton, double), "Get timescale array of Muon inverse Compton [s]");
-	am3.def("get_t_muon_escape", GET_ARGS_VEC(AM3, get_t_muon_escape, double), "Get timescale array of Muon escape [s]");
-	am3.def("get_t_muon_decay", GET_ARGS_VEC(AM3, get_t_muon_decay, double), "Get timescale array of Muon decay [s]");
+	am3.def("get_t_muon_syn", GET_ARGS_VEC(AM3, get_t_muon_syn, double), "Get timescale array of muon synchrotron cooling [s]");
+	am3.def("get_t_muon_compton", GET_ARGS_VEC(AM3, get_t_muon_compton, double), "Get timescale array of muon inverse Compton [s]");
+	am3.def("get_t_muon_escape", GET_ARGS_VEC(AM3, get_t_muon_escape, double), "Get timescale array of muon escape [s]");
+	am3.def("get_t_muon_decay", GET_ARGS_VEC(AM3, get_t_muon_decay, double), "Get timescale array of muon decay [s]");
+	am3.def("get_t_muon_extra_cooling", GET_ARGS_VEC(AM3, get_t_muon_extra_cooling, double), "Get timescale array of muon extra cooling term [s]");
 
 	am3.def("get_t_neutrino_escape", GET_ARGS_VEC(AM3, get_t_neutrino_escape, double), "Get timescale array of neutrino escape [s]");
+	am3.def("get_t_neutrino_extra_cooling", GET_ARGS_VEC(AM3, get_t_neutrino_extra_cooling, double), "Get timescale array of neutrino extra cooling term [s]");
 	
 	am3.def("get_t_pair_syn", GET_ARGS_VEC(AM3, get_t_pair_syn, double), "Get timescale array of pair synchrotron cooling [s]");
 	am3.def("get_t_pair_compton", GET_ARGS_VEC(AM3, get_t_pair_compton, double), "Get timescale array of pair inverse Compton cooling [s]");
 	am3.def("get_t_pair_acceleration", GET_ARGS_VEC(AM3, get_t_pair_acceleration, double), "Get timescale array of pair acceleration [s]");
 	am3.def("get_t_pair_adiabatic", GET_ARGS_VEC(AM3, get_t_pair_adiabatic, double), "Get timescale array of pair adiabatic cooling [s]");
 	am3.def("get_t_pair_escape", GET_ARGS_VEC(AM3, get_t_pair_escape, double), "Get timescale array of pair escape [s]");
+	am3.def("get_t_pair_extra_cooling", GET_ARGS_VEC(AM3, get_t_pair_extra_cooling, double), "Get timescale array of pair extra cooling term [s]");
 	am3.def("get_t_pair_emission_from_annihilation", GET_ARGS_VEC(AM3, get_t_pair_emission_from_annihilation, double), "Get timescale array of pair injection from photon annihilation [s]");
 	am3.def("get_t_pair_emission_from_injection", GET_ARGS_VEC(AM3, get_t_pair_emission_from_injection, double), "Get timescale array of pair injection from primary injection [s]");
 	am3.def("get_t_pair_emission_from_bethe_heitler", GET_ARGS_VEC(AM3, get_t_pair_emission_from_bethe_heitler, double), "Get timescale array of pair injection from Bethe-Heitler [s]");
@@ -615,6 +632,7 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_t_photon_ssa", GET_ARGS_VEC(AM3, get_t_photon_ssa, double), "Get timescale array of photon attenuation from synchrotron self-absorption by electrons and positrons [s]");
 	am3.def("get_t_photon_compton", GET_ARGS_VEC(AM3, get_t_photon_compton, double), "Get timescale array of photon inverse-Compton upscattering [s]");
 	am3.def("get_t_photon_escape", GET_ARGS_VEC(AM3, get_t_photon_escape, double), "Get timescale array of photon escape [s]");
+	am3.def("get_t_photon_extra_cooling", GET_ARGS_VEC(AM3, get_t_photon_extra_cooling, double), "Get timescale array of photon extra cooling term [s]");
 	am3.def("get_t_photon_annihilation", GET_ARGS_VEC(AM3, get_t_photon_annihilation, double), "Get timescale array of photon annihilation [s]");
 	am3.def("get_t_photon_photopion", GET_ARGS_VEC(AM3, get_t_photon_photopion, double), "Get timescale array of photon losses from photopion production [s].");
 	am3.def("get_t_photon_emission_from_syn", GET_ARGS_VEC(AM3, get_t_photon_emission_from_syn, double), "Get timescale array of photon injection from all synchrotron emission [s]");

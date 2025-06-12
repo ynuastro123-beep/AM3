@@ -31,6 +31,7 @@
 #include "Acceleration.h"
 #include "BetheHeitler.h"
 #include "Escape.h"
+#include "ExtraCooling.h"
 #include "Expansion.h"
 #include "HadronicSynchrotron.h"
 #include "HadronicInverseCompton.h"
@@ -69,6 +70,7 @@ class PhysicsHandler
     Expansion oExpansion; //!< Object of class `Expansion`.
     Escape oEscape; //!< Object of class `Escape`.
     Injection oInj; //!< Object of class `Injection`.
+    ExtraCooling oExtraCool; //!< Object of class `ExtraCooling`.
 };
 
 

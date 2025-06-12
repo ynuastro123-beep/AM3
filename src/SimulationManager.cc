@@ -183,7 +183,7 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
 		dat.pairs, dat.pairs_in, dat.pairs_bh, dat.pairs_pair, dat.pairs_pg, 
 		dat.pairs_pp};
 
-	Vec_all_proton_neutron = {apro, qpro, Apro, antr, qntr};
+	Vec_all_proton_neutron = {apro, qpro, Apro, antr, qntr, Antr};
 	Vec_all_pion = {
 		apip, qpip, Apip, apim, qpim, Apim, qpi0, 
 		qpip_pg, qpip_pp, qpip_ext,
@@ -196,7 +196,7 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
         qmupl_tot_dec, qmuml_tot_dec, qmupr_tot_dec, qmumr_tot_dec,
         qmupl_ext, qmuml_ext, qmupr_ext, qmumr_ext};
 	Vec_all_neutrino = {
-		anu, qnue, qnuea, qnum, qnuma,
+		anu, Anu, qnue, qnuea, qnum, qnuma,
 		qnue_pg, qnuea_pg, qnum_pg, qnuma_pg,
         qnue_pp, qnuea_pp, qnum_pp, qnuma_pp,
         qnue_tot_dec, qnuea_tot_dec, qnum_tot_dec, qnuma_tot_dec,
@@ -209,7 +209,7 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
         qep, qepin, qepbh, qeppair, qeppg, qeppp
 	};
 	Vec_all_photon = {
-		agma, qgma, qgma1, qgma_save, qgma_inj, agma_pg,
+		agma, Agma, qgma, qgma1, qgma_save, qgma_inj, agma_pg,
 		qgma_sy, qgma_ic,
 		qgma_insy, qgma_inic, qgma_bhsy, qgma_bhic,
 		qgma_pairsy, qgma_pairic, qgma_pgsy, qgma_pgic,
@@ -371,6 +371,7 @@ void SimulationManager::ReInit_Physics_Modules()
 	ph.oMuonDec.clear_internal_arrays();
 	ph.oEscape.clear_internal_arrays();
 	ph.oInj.clear_internal_arrays();
+	ph.oExtraCool.clear_internal_arrays();
 
 	for (int i = 0; i < dat.nbins_pho; i++) dat.photons_on_had_grid[i] = 0.0;
 }
@@ -1168,7 +1169,7 @@ void SimulationManager::Pass_Coeff_PRO()
 		Apro[i] = (
 			process_adiabatic_cooling * ph.oExpansion.AAdiHad() + 
 			(process_bethe_heitler && process_bethe_heitler_cooling) * ph.oBH.ABHHadP[i] +
-			(process_pp && process_pp_cooling) * ph.oProtonProton.APP_PRO[i]);
+			(process_pp && process_pp_cooling) * ph.oProtonProton.APP_PRO[i]) + ph.oExtraCool.AExtraCoolPRO[i];
 		apro[i] = (
 			(process_photopion && process_photopion_cooling) * ph.oPhotoPion.afPG_PRO[i] + 
 			process_escape * ph.oEscape.afescPRO[i] +
@@ -1196,6 +1197,7 @@ void SimulationManager::Pass_Coeff_NTR()
 	// read out terms from physics modules
 	for (int i = 0; i < dat.nbins_had; i++)
 	{
+		Antr[i] = ph.oExtraCool.AExtraCoolNTR[i];
 		antr[i] = (
 			(process_photopion && process_photopion_cooling) * ph.oPhotoPion.afPG_NTR[i] + 
 			process_escape * ph.oEscape.afescNTR[i] +
@@ -1210,7 +1212,6 @@ void SimulationManager::Calc_NTR()
 	if(verbose)
 		cout << " Calculate neutrons" << endl;
 
-	vector<double> Antr(dat.nbins_had, 0.0);
 	SA_neutron->updateDeltaT(rp.dt);
 	dat.neutrons = SA_neutron->evolve(
 		rp.mag_field, dat.photons_on_had_grid, antr, Antr, qntr, dat.neutrons);
@@ -1256,8 +1257,8 @@ void SimulationManager::Pass_Coeff_PI()
 	for (int i = 0; i < dat.nbins_had; i++)
 	{
 		// syn + IC added in solver
-		Apip[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad();
-		Apim[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad();
+		Apip[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad() + ph.oExtraCool.AExtraCoolPipm[i];
+		Apim[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad() + ph.oExtraCool.AExtraCoolPipm[i];
 
 		apip[i] = (process_escape * ph.oEscape.afescPipm[i] +
 				   process_expansion * ph.oExpansion.afExpHad());
@@ -1395,7 +1396,7 @@ void SimulationManager::Pass_Coeff_MU()
 	for (int i = 0; i < dat.nbins_had; i++)
 	{
 		// syn + IC added in solver
-		Amu[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad();
+		Amu[i] = process_adiabatic_cooling * ph.oExpansion.AAdiHad() + ph.oExtraCool.AExtraCoolMu[i];
 
 		amu[i] = (process_escape * ph.oEscape.afescMu[i] +
 				  process_expansion * ph.oExpansion.afExpHad());
@@ -1572,6 +1573,7 @@ void SimulationManager::Pass_Coeff_NU()
 	// read out terms from physics modules
 	for (int i = 0; i < dat.nbins_nu; i++)
 	{
+		Anu[i] = ph.oExtraCool.AExtraCoolNU[i];
 		anu[i] = (process_escape * ph.oEscape.afescNU[i] +
 				  process_expansion * ph.oExpansion.afExpHad());
 				  
@@ -1586,8 +1588,6 @@ void SimulationManager::Calc_NU()
 {
 	if(verbose)
 		cout << " Calculate neutrinos" << endl;
-
-	vector<double> Anu(dat.nbins_nu, 0.0);
 
 	SA_nue->updateDeltaT(rp.dt);
 	dat.neutrino_el = SA_nue->evolve(
@@ -1774,7 +1774,7 @@ void SimulationManager::Pass_Coeff_Lep()
 	for (int i = 0; i < dat.nbins_lep; i++)
 	{
 		// syn + IC added in solver
-		Ae[i] = process_adiabatic_cooling * ph.oExpansion.AAdiLep();
+		Ae[i] = process_adiabatic_cooling * ph.oExpansion.AAdiLep() + ph.oExtraCool.AExtraCoolE[i];
 
 		ae[i] = (process_escape * ph.oEscape.afescE[i] + process_expansion * ph.oExpansion.afExpLep());
 
@@ -2088,6 +2088,7 @@ void SimulationManager::Pass_Coeff_Phot()
 
 	for(int i=0; i < dat.nbins_pho; i++) 
 	{
+		Agma[i] = ph.oExtraCool.AExtraCoolG[i];
 		agma[i] = (
 			(process_annihilation && process_annihilation_cooling) * ph.oPair.afpairG[i] 
 			+ (process_electron_syn && process_ssa) * ph.oSyn.afsyG[i] 
@@ -2112,7 +2113,6 @@ void SimulationManager::Calc_Phot()
 		N_calc = 1;
 
 	// A and a the same for all photon species
-	vector<double> Agma(dat.nbins_pho, 0.0);
 	for (int j = 0; j < N_calc; j++) // for all components
 	{
 		V_photonSolvers[j]->updateDeltaT(rp.dt);

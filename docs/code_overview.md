@@ -65,7 +65,7 @@ The following physics processes are taken into account:
 
 **Notes**: *(1)* Due to their short lifetime, neutral pions are assumed to decay instantaneously. For photo-pion production we hence don't list a source term for neutral pions but instead a photon source term. *(2)* Injection here refers to the build-in template injection. Arbitrary injection is possible by passing arrays. 
 
-For details on the implementation of the different processes we point to Klinger at el (2023) `[arXiv e-print 2312.13371] <https://arxiv.org/abs/2312.13371>`_. The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
+For details on the implementation of the different processes we point to Klinger et al. (2023) `[arXiv e-print 2312.13371] <https://arxiv.org/abs/2312.13371>`_. The flexibility of AM$^3$ is implemented by *switches* which allow to turn on/off processes and sub-processes. We provide a comprehensive list [here](sec_list_of_switches).
 
 
 ## Basic code structure
@@ -73,18 +73,18 @@ For details on the implementation of the different processes we point to Klinger
 
 Because the Python interface allows the user to fully interact with the code features needed for performing siulations, the internal C++ structure is mostly relevant at the developer level. The C++ structure underlying each Python method can be traced back by consulting the Python interface file, under `libpython/python_interface.cc`. 
 
-In the following, we assume that AM$^3$ has been compiled using `make clean; make lib` and imported as a Python module using `import am3`. 
+In the following, we assume that AM$^3$ has been compiled and imported as a Python module using `import am3`. 
 
 Running AM$^3$ is possible through an user-interface class called `AM3` which communicates with the underlying C++ structure. This class is also mirrored in the python interface. At the beginning of each run it is thus neccesarry to initialize an `AM3` object:
 
 `am3 = am3.AM3()`
 
-Internally, each physics process is implemented in a separate C++ module, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including lepton, muon and pion inverse Compton and synchrotron radiation. In addition, `SimulationManager.cc` is the core class managing the simulation, `PhysicsHandler` is a helper class to collect all physics processes, `RunParams` holds the simulation parameters and `AM3Arrays` holds the arrays containing the particle number densities, interaction rates and injection rates during the simulation.  
+Internally, each physics process is implemented in a separate C++ module, contained in .cc files such as `BetheHeitler.cc`. The solver methods are stored in `Solver.cc`, including the inverse Compton and synchrotron radiation losses of charged particles. In addition, `SimulationManager.cc` is the core class managing the simulation, `PhysicsHandler` is a helper class to collect all physics processes, `RunParams` holds the simulation parameters and `AM3Arrays` holds the arrays containing the particle number densities and other grid related information during the simulation.  
 
 ## Energy Grids
 
 AM$^3$ works with four different energy grids, all equally spaced in logarithmic space (natural base $e$). 
-While the grid spacing is pre-defined to 0.1 in log-space (accessible through `am3.get_log_energy_spacing()`), the grids can initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
+While the grid spacing is pre-defined to $\Delta \ln (E/E_0) = 0.1$ in log-space (accessible through `am3.get_log_energy_spacing()`), the grids can be initialized at the beginning of the run specifying the minimum photon and neutrino energies, as well as the maximal energy of all particles:
 
 `am3.update_energy_grid(minimum photon energy [eV], minimum neutrino energy [eV], maximum energy of all particles [eV])`
 
@@ -126,13 +126,13 @@ For all grids, the grid length may be accessed with  `am3.get_grid_size_<grid_ty
   It should be set before the beginning of the simulation with `am3.set_mag_field(b_in_gauss)`. It may also be changed at any point during runtime with the same set function. Every time this function is called, the kernels that depend on the magnetic field are automatically re-calculated with the updated magnetic field value. 
   Access current value in Gauss using `am3.get_mag_field()`\
 
-- **Density of target protons for pp interactions $n_\mathrm{pp}$.** This is considered as a homogeneous and isotropic distribution of thermal protons, and is only relevant when pp interactions are turned on (`am3.set_process_pp(1)`, see [List of switches](sec_list_of_switches)).\
+- **Density of target protons for pp interactions $n_\mathrm{pp}$.** This is considered as a homogeneous and isotropic distribution of non-relativistic thermal protons, and is only relevant when pp interactions are turned on (`am3.set_process_pp(1)`, see [List of switches](sec_list_of_switches)).\
   If accounting for proton-proton interactions, this parameter should be set before the beginning of the simulation with `am3.set_pp_target_proton_density(protons_per_cm3)`. It may also be changed at any point during runtime with the same set function.
   Access current value in protons per cubic centimeter using `am3.get_pp_target_proton_density()` (default: 0.0).\
   
 - **Time step of the numerical solver $\Delta t$.** This controls the precision of the solver in the time domain.\
   The default value is a rather conservative $10^{-3}t_\mathrm{esc}$.\
-  It may be adjusted before the beginning of the simulation  via `am3.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime.\
+  It may be adjusted before the beginning of the simulation  via `am3.set_solver_time_step(step_in_seconds)`. It may also be changed at any point during runtime, which allows to implement also non-linear time-stepping such as a logarithmically growing time step.\
   For a [typical AGN simulation](https://am3.readthedocs.io/en/latest/examples/blazar_detailed_example.html), this may typically be increased for the sake of performance. On the contrary, for very extreme environments with high optical thickness, the time step may have to be reduced to avoid imprecisions derived from hardness problems.
   Access current value in seconds with `am3.get_solver_time_step()`.\
   
@@ -185,7 +185,7 @@ we retrieve an array with the density spectrum of inverse Compton radiation emit
 ```
 am3.get_neutrinos_proton_proton() # array in neutirnos per cubic centimeter 
 ```
-to get neutrinos of all falvours from proton-proton interactions.
+to get neutrinos of all flavours from proton-proton interactions.
 
 ## Accessing interaction timescales
 
@@ -203,33 +203,46 @@ The possible `<particle>` and `<process>` terms are listed below (note the name 
 |                      | `compton`           | Upscattering due to inverse Compton |
 |                      | `escape`            | Physical escape |
 |                      | `annihilation`      | Annihilation into pairs |
-|                      | `emission_from_syn` | Total synchrotron emission timescale |
-|                      | `emission_from_ic`  | Total inverse Compton emission timescale |
-|                      | `emission_from_pi0` | Total emission timescale from neutral pion decay |
-|                      | `photopion`         | Total emission timescale from photopion secondaries |
+|                      | `photopion` | Loss timescale due to photopion interaction |
+|                      | `emission_from_syn` | Total synchrotron emission timescale $n/Q$|
+|                      | `emission_from_ic`  | Total inverse Compton emission timescale $n/Q$|
+|                      | `emission_from_pi0` | Total emission timescale from neutral pion decay $n/Q$|
 ||||
 | `pair` | `syn` | Synchrotron interaction timescale |
 |            | `compton` | Inverse Compton interaction timescale |
-|            | `escape` | Sink timescale due to phsyical escape |
-|            | `emission_from_annihilation` | Pair emission from photon\-photon annihilation |
-|            | `emission_from_bethe_heitler` | Pair emission from Bethe\-Heitler |
-|            | `emission_from_muon_decay` | Electron and positron emission from muon decay | 
 |            | `acceleration` | Acceleration timescale (see below) |
+|            | `adiabatic` | Adiabatic cooling timescale | 
+|            | `escape` | Sink timescale due to phsyical escape |
+|            | `emission_from_annihilation` | Time scale of pair emission from photon\-photon annihilation $n/Q$|
+|            | `emission_from_injection` | Time scale of pair emission from direct injection $n/Q$|
+|            | `emission_from_bethe_heitler` | Time scale of pair emission from Bethe\-Heitler $n/Q$|
+|            | `emission_from_photopion` | Time scale of pair emission from photopion interactions $n/Q$|
+|            | `emission_from_proton_proton` | Time scale of pair emission from proton-proton interactions $n/Q$|
 ||||
 | `proton`  | `syn` | Synchrotron interaction timescale |
 |           | `compton` | Inverse Compton interaction timescale |
+|           | `acceleration` | Acceleration timescale (see below) | 
+|           | `adiabatic` | Adiabatic cooling timescale | 
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `bethe_heitler` | Proton Bethe\-Heitler interaction |
 |           | `photopion` | Proton photopion interaction | 
 |           | `pp` | Proton\-proton interactions |
-|           | `acceleration` | Acceleration timescale (see below) | 
 ||||
-| `pion`    | `syn` | Synchrotron interaction timescale
-| `muon`    | `compton` | Inverse Compton interaction timescale
+| `pion`    | `syn` | Synchrotron interaction timescale |
+|           | `compton` | Inverse Compton interaction timescale |
 |           | `escape` | Sink timescale due to phsyical escape |
 |           | `decay` | Sink timescale due to decay |
+||||
+| `muon`    | `syn` | Synchrotron interaction timescale |
+|           | `compton` | Inverse Compton interaction timescale| 
+|           | `escape` | Sink timescale due to phsyical escape |
+|           | `decay` | Sink timescale due to decay |
+||||
+|  `neutron`| `escape` | Sink timescale due to phsyical escape |
+||||
+|`neutrino` | `escape` | Sink timescale due to phsyical escape |
 
-As we can see, in addition to the processes that can be explicitly simulated, is is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as (note the definition of $\eta$ as an inverse efficiency here)
+As we can see, in addition to the processes that can be explicitly simulated, it is possible to retrieve the acceleration timescale for electrons and protons for purposes of plotting and comparing. It is defined as (note the definition of $\eta$ as an inverse efficiency here)
 
 $$t^{-1}_{\text{acc}} (E) = \frac{\eta e c B}{E}$$
 
@@ -295,6 +308,10 @@ am3.set_powerlaw_injection_parameters_electrons(
 This method can be called at any time during the simulation. To use the internal estimation of the maximum energies for the template power-law spectra (which will overwrite your specified `emax_in_eV`), set `am3.set_estimate_max_energies(1)`. Note that during the first timestep, AM$^3$ will use the user-specified maximal energy, as the cooling rates are not yet computed internally.
 
 **Important:** *(1)* Using the template for injection overwrites any injection of the same particle species set previously either using this method or `am3.set_injection_rate_<particle>()`. *(2)* Internally, AM$^3$ only uses densities, not volumes. If the volume for the injection is expanding over time (and you specified the corresponding expansion timescale $t_\mathrm{esc}$), make sure to update the volume for the injection at each computation step! 
+
+## Custom terms
+As described above, AM$^3$ solves a coupled set of transport equations with three energy-dependent terms per species/equation: (1) the injection term $Q$, which can be set to arbitrary distributions as described above, (2) the escape term $\alpha = 1/t_\mathrm{escape}$, which can be set to arbitrary distributions as described above, and (3) the continuous cooling term $A=\dot{E}/E$ corresponding to advection in energy. In order to allow for full flexibility, we added the option to add an energy-dependent user specified $A$ term as well, via an extra cooling timescale $t_\mathrm{extra cooling} = 1/A$. It defaults internally to $A=0$, corresponding to an infinitely large timescale, and has no switch to be turned on. It can be set via `set_t_<species>_extra_cooling` for species `proton, neutron, pion, muon, neutrino, pair, photon`, where `pion, muon, neutrino, pair` set the same timescale for all flavours/helicities/anti-particles. For an example see [this notebook](https://am3.readthedocs.io/en/latest/external_terms.html). We note that too spiky timescale might lead to numerical inaccuracies, and that strongly increasing timescales in $A$ may challenge the solver, as it starts picking different solver regimes from the highest to lowest energies.
+
 
 ## Performance profiline
 

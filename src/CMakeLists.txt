@@ -5,6 +5,7 @@ target_sources(am3 PRIVATE
     BetheHeitler.cc
     Escape.cc
     Expansion.cc
+    ExtraCooling.cc
     HadronicInverseCompton.cc
     HadronicSynchrotron.cc
     Injection.cc

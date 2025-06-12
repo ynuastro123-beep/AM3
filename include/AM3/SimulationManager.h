@@ -342,10 +342,9 @@ public:
     vector<double>
 
         // -- proton
-        apro,
-        qpro, Apro,
+        apro, qpro, Apro,
         // -- neutron
-        antr, qntr,
+        antr, qntr, Antr,
         // -- pions
         // total
         apip, qpip, Apip,
@@ -369,7 +368,7 @@ public:
 
         // -- neutrinos
         // total
-        anu, qnue, qnuea, qnum, qnuma,
+        anu, Anu, qnue, qnuea, qnum, qnuma,
         // components
         qnue_pg, qnuea_pg, qnum_pg, qnuma_pg,
         qnue_pp, qnuea_pp, qnum_pp, qnuma_pp,
@@ -387,7 +386,7 @@ public:
         qep, qepin, qepbh, qeppair, qeppg, qeppp,
 
         // photon terms
-        agma, qgma, qgma1, qgma_save,
+        agma, Agma, qgma, qgma1, qgma_save,
         qgma_inj, // external injection term
         agma_pg, // pgamma loss term
 

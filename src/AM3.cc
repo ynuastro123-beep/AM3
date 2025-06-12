@@ -1690,7 +1690,7 @@ void AM3::set_injection_rate_photons(vector<double> InputArray)
 }
 
 
-// ###################### AM3-external injection - setters #####################
+// ###################### AM3-escape arrays - setters ##########################
 // #############################################################################
 // #############################################################################
 // #############################################################################
@@ -1733,6 +1733,52 @@ void AM3::set_t_photon_escape(vector<double> InputArray)
 {
 	for (int i = 0; i < dat.nbins_pho; i++)
 		sim.ph.oEscape.afescG[i] = T_SSC_CGS / InputArray[i];
+}
+
+
+// ###################### AM3-extra cooling arrays - setters ###################
+// #############################################################################
+// #############################################################################
+// #############################################################################
+void AM3::set_t_proton_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oExtraCool.AExtraCoolPRO[i] = -1/InputArray[i];
+}
+
+void AM3::set_t_neutron_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oExtraCool.AExtraCoolNTR[i] = -1/InputArray[i];
+}
+// pions
+void AM3::set_t_pion_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oExtraCool.AExtraCoolPipm[i] = -1/InputArray[i];
+}
+// muons
+void AM3::set_t_muon_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_had; i++)
+		sim.ph.oExtraCool.AExtraCoolMu[i] = -1/InputArray[i];
+}
+// neutrinos
+void AM3::set_t_neutrino_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_nu; i++)
+		sim.ph.oExtraCool.AExtraCoolNU[i] = -1/InputArray[i];
+}
+// electrons positrons photons
+void AM3::set_t_pair_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_lep; i++)
+		sim.ph.oExtraCool.AExtraCoolE[i] = -T_SSC_CGS /InputArray[i];
+}
+void AM3::set_t_photon_extra_cooling(vector<double> InputArray)
+{
+	for (int i = 0; i < dat.nbins_pho; i++)
+		sim.ph.oExtraCool.AExtraCoolG[i] = -T_SSC_CGS / InputArray[i];
 }
 
 
@@ -1807,6 +1853,13 @@ vector<double> AM3::get_t_proton_proton_proton()
 	} 
 	return res;
 }
+vector<double> AM3::get_t_proton_extra_cooling()
+{
+	vector<double> res(dat.nbins_had, 0.);
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] = 1 / (-sim.ph.oExtraCool.AExtraCoolPRO[i] + 1e-200);
+	return res;
+}
 
 
 vector<double> AM3::get_t_neutron_escape()
@@ -1814,6 +1867,13 @@ vector<double> AM3::get_t_neutron_escape()
 	vector<double> res(dat.nbins_had, 0.);
 	for (int i = 0; i < dat.nbins_had; i++)
 		res[i] = 1 / (sim.ph.oEscape.afescNTR[i] + 1e-200);
+	return res;
+}
+vector<double> AM3::get_t_neutron_extra_cooling()
+{
+	vector<double> res(dat.nbins_had, 0.);
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] = 1 / (-sim.ph.oExtraCool.AExtraCoolNTR[i] + 1e-200);
 	return res;
 }
 
@@ -1832,7 +1892,6 @@ vector<double> AM3::get_t_pion_compton()
 		res[i] = 1 / (-sim.SA_Pip->Aic[i] + 1e-200);
 	return res;
 }
-
 vector<double> AM3::get_t_pion_escape()
 {
 	vector<double> res(dat.nbins_had, 0.);
@@ -1845,6 +1904,13 @@ vector<double> AM3::get_t_pion_decay()
 	vector<double> res(dat.nbins_had, 0.);
 	for (int i = 0; i < dat.nbins_had; i++)
 		res[i] = 1 / (sim.SA_Pip->alpha_decay[i] + 1e-200);
+	return res;
+}
+vector<double> AM3::get_t_pion_extra_cooling()
+{
+	vector<double> res(dat.nbins_had, 0.);
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] = 1 / (-sim.ph.oExtraCool.AExtraCoolPipm[i] + 1e-200);
 	return res;
 }
 
@@ -1862,7 +1928,6 @@ vector<double> AM3::get_t_muon_compton()
 		res[i] = 1 / (-sim.SA_MmL->Aic[i] + 1e-200);
 	return res;
 }
-
 vector<double> AM3::get_t_muon_escape()
 {
 	vector<double> res(dat.nbins_had, 0.);
@@ -1877,6 +1942,13 @@ vector<double> AM3::get_t_muon_decay()
 		res[i] = 1 / (sim.SA_MmL->alpha_decay[i] + 1e-200);
 	return res;
 }
+vector<double> AM3::get_t_muon_extra_cooling()
+{
+	vector<double> res(dat.nbins_had, 0.);
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] = 1 / (-sim.ph.oExtraCool.AExtraCoolMu[i] + 1e-200);
+	return res;
+}
 
 
 vector<double> AM3::get_t_neutrino_escape()
@@ -1884,6 +1956,13 @@ vector<double> AM3::get_t_neutrino_escape()
 	vector<double> res(dat.nbins_had, 0.);
 	for (int i = 0; i < dat.nbins_had; i++)
 		res[i] = 1 / (sim.ph.oEscape.afescNU[i] + 1e-200);
+	return res;
+}
+vector<double> AM3::get_t_neutrino_extra_cooling()
+{
+	vector<double> res(dat.nbins_had, 0.);
+	for (int i = 0; i < dat.nbins_had; i++)
+		res[i] = 1 / (-sim.ph.oExtraCool.AExtraCoolNU[i] + 1e-200);
 	return res;
 }
 
@@ -1924,12 +2003,18 @@ vector<double> AM3::get_t_pair_adiabatic()
 		res[i] = T_SSC_CGS / (-sim.ph.oExpansion.AAdiLep() + 1e-200);
 	return res; 
 }
-
 vector<double> AM3::get_t_pair_escape() 
 { 
 	vector<double> res(dat.nbins_lep, 0.);
 	for (int i = 0; i < dat.nbins_lep; i++)
 		res[i] = T_SSC_CGS / (sim.ph.oEscape.afescE[i] + 1e-200);
+	return res; 
+}
+vector<double> AM3::get_t_pair_extra_cooling() 
+{ 
+	vector<double> res(dat.nbins_lep, 0.);
+	for (int i = 0; i < dat.nbins_lep; i++)
+		res[i] = T_SSC_CGS / (-sim.ph.oExtraCool.AExtraCoolE[i] + 1e-200);
 	return res; 
 }
 
@@ -1993,6 +2078,13 @@ vector<double> AM3::get_t_photon_escape()
 	vector<double> res(dat.nbins_pho, 0.);
 	for(int i =0; i< dat.nbins_pho; i++)
 		res[i] = T_SSC_CGS / (sim.ph.oEscape.afescG[i] + 1e-200);
+	return res; 
+}
+vector<double> AM3::get_t_photon_extra_cooling() 
+{ 
+	vector<double> res(dat.nbins_pho, 0.);
+	for(int i =0; i< dat.nbins_pho; i++)
+		res[i] = T_SSC_CGS / (-sim.ph.oExtraCool.AExtraCoolG[i] + 1e-200);
 	return res; 
 }
 

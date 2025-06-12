@@ -576,6 +576,22 @@ class AM3
     void set_t_photon_escape(vector<double>);
 
     // #########################################################################
+    // functions to set the current extra cooling rates
+    // #########################################################################
+
+
+    //! extra cooling terms from arrays - setters: extra cooling rates for each species 
+    //! (argument: A=1/tau, in [s^-1], the extra cooling array should be consistent 
+    //! with the corresponding energy grid
+    void set_t_proton_extra_cooling(vector<double>);
+    void set_t_neutron_extra_cooling(vector<double>);
+    void set_t_pion_extra_cooling(vector<double>);
+    void set_t_muon_extra_cooling(vector<double>);
+    void set_t_neutrino_extra_cooling(vector<double>);
+    void set_t_pair_extra_cooling(vector<double>);
+    void set_t_photon_extra_cooling(vector<double>);
+
+    // #########################################################################
     // functions to read out the time scales
     // #########################################################################
     
@@ -587,20 +603,25 @@ class AM3
     vector<double> get_t_proton_bethe_heitler();
     vector<double> get_t_proton_photopion();
     vector<double> get_t_proton_proton_proton();
+    vector<double> get_t_proton_extra_cooling();
 
     vector<double> get_t_neutron_escape();
+    vector<double> get_t_neutron_extra_cooling();
 
     vector<double> get_t_pion_syn();
     vector<double> get_t_pion_compton();
     vector<double> get_t_pion_escape();
     vector<double> get_t_pion_decay();
+    vector<double> get_t_pion_extra_cooling();
 
     vector<double> get_t_muon_syn();
     vector<double> get_t_muon_compton();
     vector<double> get_t_muon_escape();
     vector<double> get_t_muon_decay();
+    vector<double> get_t_muon_extra_cooling();
 
     vector<double> get_t_neutrino_escape();
+    vector<double> get_t_neutrino_extra_cooling();
 
     vector<double> get_t_pair_syn();
     vector<double> get_t_pair_compton();
@@ -612,6 +633,7 @@ class AM3
     vector<double> get_t_pair_emission_from_bethe_heitler();
     vector<double> get_t_pair_emission_from_photopion();
     vector<double> get_t_pair_emission_from_proton_proton();
+    vector<double> get_t_pair_extra_cooling();
     
     vector<double> get_t_photon_ssa();
     vector<double> get_t_photon_compton();
@@ -621,6 +643,7 @@ class AM3
     vector<double> get_t_photon_emission_from_syn();
     vector<double> get_t_photon_emission_from_ic();
     vector<double> get_t_photon_emission_from_pi0();
+    vector<double> get_t_photon_extra_cooling();
 
 
 

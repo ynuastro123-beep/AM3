@@ -15,4 +15,5 @@ PhysicsHandler::PhysicsHandler(RunParams &rp, AM3Arrays &dat)
           oMuonDec(rp, dat, false),
           oExpansion(rp, dat, false), 
           oEscape(rp, dat, false),
-          oInj(rp, dat, false){};
+          oInj(rp, dat, false),
+          oExtraCool(rp, dat, false){};
