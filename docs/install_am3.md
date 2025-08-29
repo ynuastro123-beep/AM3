@@ -1,8 +1,11 @@
 # Installation
+When you simply want to use the AM³ code for your application, we recommend to install it via conda/mamba/micromamba from conda-forge, e.g. (for macOS and Linux):
 
-Download the [latest release](https://gitlab.desy.de/am3/am3), or clone the repository with `git clone https://gitlab.desy.de/am3/am3.git`
+``` shell
+conda install am3 -c conda-forge
+```
 
-Here we describe how to compile AM³ yourself into a Python3 module. Alternatively, you can
+For development, it might be more convenient to have a local pip installation. Alternatively, you can also 
 
 - Install and run AM³ with Docker (see [this page](https://am3.readthedocs.io/en/latest/running_with_docker.html) and the documentation in our [Dockerfile]([pyenv](https://gitlab.desy.de/am3/am3/-/blob/master/Dockerfile))). 
 
@@ -22,27 +25,37 @@ If you have a mac with apple silicon chip (M1 / M2 / M3 etc.) make sure to choos
 ``OS X / arm64 (Apple Silicon)``.
 
 Create a new environment for ``am3``, installing the necessary dependencies:
-```
-$ mamba create -n am3 python=3.12 compilers gsl eigen numpy astropy gammapy matplotlib seaborn requests
-```
-
-The `compilers`, `gsl` and `eigen` libraries are necessary for installing AM³. The other libraries are only used in our example notebooks.
-
-Activate the environment (you will need to do this everytime you want to use am3):
-```
-$ mamba activate am3
+```shell
+$ mamba create -n am3env python=3.12 am3 astropy gammapy matplotlib seaborn requests
 ```
 
-You can install am3 now, either by directly pointing it to the git repository
+The other libraries (`astropy gammapy matplotlib seaborn requests`) are only used in our example notebooks.
+
+Don't forget to activate the environment (you will need to do this everytime you want to use AM³):
 ```
-(am3) $ pip install git+https://gitlab.desy.de/am3/am3
+$ mamba activate am3env
+```
+
+## Local installation for development using pip inside conda
+
+Download the [latest release](https://gitlab.desy.de/am3/am3), or clone the repository with `git clone https://gitlab.desy.de/am3/am3.git`
+
+Here we describe how to compile AM³ yourself into a Python3 module. As for the above section, set up a conda/mamba environment (note that you need the other packages as above only for the example notebooks):
+```shell
+$ mamba create -n am3env python=3.12 compilers gsl eigen numpy
+```
+You can install AM³ now, either by directly pointing it to the git repository
+```
+(am3env) $ pip install git+https://gitlab.desy.de/am3/am3
 ```
 or if you cloned the repository, in the base directory of the repository
 ```
-(am3) $ pip install .
+(am3env) $ pip install .
 ```
+After changes to the C++ code, you can just recompile the `am3` library by reinstalling.
 
 ## Installation using system packages
+Alternatively you can also install AM³ into your existing setup, which we describe below.
 
 ### Dependencies on Linux
 
