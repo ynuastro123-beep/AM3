@@ -90,6 +90,7 @@ public:
         process_electron_syn_emission,   // e emission
         process_electron_syn_cooling,  // e cooling
         process_quantum_syn,     // e: 1=include quantum syn effect; 0=using classical formula only
+        process_quantum_syn_cooling, // 1=include quantum corrections to syn cooling; 0=classical syn cooling of particles (all particles)
         process_ssa,      // synchrotron self-absorption with electrons
         process_proton_syn,      // protons overall switch
         process_proton_syn_emission,   // p emission

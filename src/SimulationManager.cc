@@ -55,7 +55,8 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
 	process_electron_syn = 1;
 	process_electron_syn_emission = 1;
 	process_electron_syn_cooling = 1;
-	process_quantum_syn = 0; 
+	process_quantum_syn = 0;
+	process_quantum_syn_cooling = 0; 
 	process_proton_syn = 1; // Proton synchrotron (typically relevant for B-fields >~ 10 G)
 	process_proton_syn_emission = 1;
 	process_proton_syn_cooling = 1;
@@ -482,30 +483,30 @@ void SimulationManager::print_process_switches()
 		<< "escape: " << process_escape << "\n"
 		<< "expansion: " << process_expansion << "\n"
 		<< "adiabatic: " << process_adiabatic_cooling << "\n"
-		<< "synchrotron:\n  e+/-: " << process_electron_syn << "  (em..: " << process_electron_syn_emission << ", cool.: " << process_electron_syn_cooling << ")\n"
-		<< "  protons:" << process_proton_syn << "  (em..: " << process_proton_syn_emission << ", cool.: " << process_proton_syn_cooling << ")\n"
-		<< "  pions:" << process_pion_syn << "  (em..: " << process_pion_syn_emission << ", cool.: " << process_pion_syn_cooling << ")\n"
-		<< "  muons:" << process_muon_syn << "  (em..: " << process_muon_syn_emission << ", cool.: " << process_muon_syn_cooling << ")\n"
+		<< "synchrotron:\n  e+/-: " << process_electron_syn << "  (em.: " << process_electron_syn_emission << ", cool.: " << process_electron_syn_cooling << ")\n"
+		<< "  protons:" << process_proton_syn << "  (em.: " << process_proton_syn_emission << ", cool.: " << process_proton_syn_cooling << ")\n"
+		<< "  pions:" << process_pion_syn << "  (em.: " << process_pion_syn_emission << ", cool.: " << process_pion_syn_cooling << ")\n"
+		<< "  muons:" << process_muon_syn << "  (em.: " << process_muon_syn_emission << ", cool.: " << process_muon_syn_cooling << ")\n"
 		<< "  syn-self-abs.:" << process_ssa << "\n"
-		<< "  e+/- quantum-syn.:" << process_quantum_syn << "\n"
+		<< "  quantum-syn.: (em. (e+/-) " << process_quantum_syn << ", cool. (all charged): " << process_quantum_syn_cooling << ")\n"
 		<< "inv. Compton:\n  e+/-: " << process_electron_compton
-		<< "  (em.. " << ": "
+		<< "  (em. " << ": "
 		<< process_electron_compton_emission << ", cool.: " << process_electron_compton_cooling << " (continuous))\n"
 		<< "  photon loss due to upscattering: " << process_compton_photon_energy_loss << "\n"
-		<< "  protons:" << process_proton_compton << "  (em.. (step approx.): " << process_proton_compton_emission << ", no cooling)\n"
-		<< "  pions:" << process_pion_compton << "  (em.. (step approx.): " << process_pion_compton_emission << ", cont. cool.: " << process_pion_compton_cooling << ")\n"
-		<< "  muons:" << process_muon_compton << "  (em.. (step approx.): " << process_muon_compton_emission << ", cont. cool.: " << process_muon_compton_cooling << ")\n"
+		<< "  protons:" << process_proton_compton << "  (em. (step approx.): " << process_proton_compton_emission << ", no cooling)\n"
+		<< "  pions:" << process_pion_compton << "  (em. (step approx.): " << process_pion_compton_emission << ", cont. cool.: " << process_pion_compton_cooling << ")\n"
+		<< "  muons:" << process_muon_compton << "  (em. (step approx.): " << process_muon_compton_emission << ", cont. cool.: " << process_muon_compton_cooling << ")\n"
 		<< "pair prod. (gamma+gamma->e+e)" << process_annihilation
 		<< "  (photon loss.: " << process_annihilation_cooling << ", e+/- source (feedback): " << process_annihilation_emission
 		<< (optimize_annihilation_pair_emission == 1 ? "(opt. 14-bin kernel)" : "(full kernel)") << ")\n"
 		<< "'hadronic' processes (below): " << process_hadronic << "\n"
 		<< " Pion decay: " << process_pion_decay << " Muon decay:" << process_muon_decay << ")\n"
-		<< "proton Bethe-Heitler: " << process_bethe_heitler << "  (em..: " << process_bethe_heitler_emission
+		<< "proton Bethe-Heitler: " << process_bethe_heitler << "  (em.: " << process_bethe_heitler_emission
 		<< ", cool.: " << process_bethe_heitler_cooling << ")\n"
-		<< "proton photo-pion: " << process_photopion << "  (em..: " << process_photopion_emission 
+		<< "proton photo-pion: " << process_photopion << "  (em.: " << process_photopion_emission 
 		<< ", cool.: " << process_photopion_cooling
 		<< ", photon loss: " << process_photopion_photon_loss << ")\n" 
-		<< "proton p-p: " << process_pp << "  (em..: " << process_pp_emission << " , cool.: " << process_pp_cooling << ")" << endl;
+		<< "proton p-p: " << process_pp << "  (em.: " << process_pp_emission << " , cool.: " << process_pp_cooling << ")" << endl;
 }
 
 // solver algorithms
@@ -539,7 +540,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_proton = new SolverAlgorithm(
 		"proton", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0, 
 		t_nodecay_s, massp/masse, dt_sec,
-		(process_proton_syn && process_proton_syn_cooling), 
+		(process_proton_syn && process_proton_syn_cooling), process_quantum_syn_cooling,
 		(process_proton_compton && process_proton_compton_cooling), 
 		false,
 		solver_threshold_cool_dom, solver_threshold_esc_dom, 
@@ -550,7 +551,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_neutron = new SolverAlgorithm(
 		"neutron", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_neutron_decay_s, massn / masse, dt_sec,
-		0, 0, false, // no neutron decay implemented 
+		false, false, false, false, // no neutron decay implemented 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, 
 		solver_simpleqintegration, verbose);
@@ -559,7 +560,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_Pip = new SolverAlgorithm(
 		"pion_plus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspip / masse, dt_sec,
-		(process_pion_syn && process_pion_syn_cooling), 
+		(process_pion_syn && process_pion_syn_cooling), process_quantum_syn_cooling,
 		(process_pion_compton && process_pion_compton_cooling),
 		(process_pion_decay),
  		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -568,7 +569,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_Pim = new SolverAlgorithm(
 		"pion_minus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspim / masse, dt_sec,
-		(process_pion_syn && process_pion_syn_cooling), 
+		(process_pion_syn && process_pion_syn_cooling), process_quantum_syn_cooling,
 		(process_pion_compton && process_pion_compton_cooling),
 		(process_pion_decay), 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -578,28 +579,32 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_Pip_pg = new SolverAlgorithm(
 		"pgamma_produced_pion_plus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspip / masse, dt_sec,
-		process_pion_syn && process_pion_syn_cooling, process_pion_compton && process_pion_compton_cooling,
+		process_pion_syn && process_pion_syn_cooling, process_quantum_syn_cooling,
+		process_pion_compton && process_pion_compton_cooling,
 		process_pion_decay,
  		solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_Pim_pg = new SolverAlgorithm(
 		"pgamma_produced_pion_minus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspim / masse, dt_sec,
-		process_pion_syn && process_pion_syn_cooling, process_pion_compton && process_pion_compton_cooling,
+		process_pion_syn && process_pion_syn_cooling, process_quantum_syn_cooling,
+		process_pion_compton && process_pion_compton_cooling,
 		process_pion_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 		
 	SA_Pip_pp = new SolverAlgorithm(
 		"pp_produced_pion_plus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspip / masse, dt_sec,
-		process_pion_syn && process_pion_syn_cooling, process_pion_compton && process_pion_compton_cooling,
+		process_pion_syn && process_pion_syn_cooling, process_quantum_syn_cooling,
+		process_pion_compton && process_pion_compton_cooling,
 		process_pion_decay,
  		solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_Pim_pp = new SolverAlgorithm(
 		"pp_produced_pion_minus", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_pipm_decay_s, masspim / masse, dt_sec,
-		process_pion_syn && process_pion_syn_cooling, process_pion_compton && process_pion_compton_cooling,
+		process_pion_syn && process_pion_syn_cooling, process_quantum_syn_cooling,
+		process_pion_compton && process_pion_compton_cooling,
 		process_pion_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 
@@ -607,7 +612,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MpL = new SolverAlgorithm(
 		"muon_plus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		(process_muon_syn && process_muon_syn_cooling), 
+		(process_muon_syn && process_muon_syn_cooling), process_quantum_syn_cooling,
 		(process_muon_compton && process_muon_compton_cooling),
 		(process_muon_decay), 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -616,7 +621,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MpR = new SolverAlgorithm(
 		"muon_plus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		(process_muon_syn && process_muon_syn_cooling), 
+		(process_muon_syn && process_muon_syn_cooling), process_quantum_syn_cooling,
 		(process_muon_compton && process_muon_compton_cooling),
 		(process_muon_decay), 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -625,7 +630,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MmL = new SolverAlgorithm(
 		"muon_minus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		(process_muon_syn && process_muon_syn_cooling), 
+		(process_muon_syn && process_muon_syn_cooling), process_quantum_syn_cooling,
 		(process_muon_compton && process_muon_compton_cooling),
 		(process_muon_decay), 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -634,7 +639,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MmR = new SolverAlgorithm(
 		"muon_minus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		(process_muon_syn && process_muon_syn_cooling), 
+		(process_muon_syn && process_muon_syn_cooling), process_quantum_syn_cooling,
 		(process_muon_compton && process_muon_compton_cooling),
 		(process_muon_decay), 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -644,25 +649,29 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MpL_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_plus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MpR_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_plus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MmL_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_minus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MmR_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_minus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 
@@ -670,25 +679,29 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_MpL_pp = new SolverAlgorithm(
 		"pp_produced_muon_plus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MpR_pp = new SolverAlgorithm(
 		"pp_produced_muon_plus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MmL_pp = new SolverAlgorithm(
 		"pp_produced_muon_minus_left", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_MmR_pp = new SolverAlgorithm(
 		"pp_produced_muon_minus_right", dat.nbins_had, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_muon_decay_s, massmu / masse, dt_sec,
-		process_muon_syn && process_muon_syn_cooling, process_muon_compton && process_muon_compton_cooling,
+		process_muon_syn && process_muon_syn_cooling, process_quantum_syn_cooling,
+		process_muon_compton && process_muon_compton_cooling,
 		process_muon_decay, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 
@@ -696,28 +709,28 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_nue = new SolverAlgorithm(
 		"electron_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, 
+		false, false, false, false, solver_threshold_cool_dom, 
 		solver_threshold_esc_dom,
 		solver_threshold_matrix, 
 		solver_simpleqintegration, verbose);
 	SA_nueA = new SolverAlgorithm(
 		"electron_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, 
+		false, false, false, false, solver_threshold_cool_dom, 
 		solver_threshold_esc_dom,
 		solver_threshold_matrix, 
 		solver_simpleqintegration, verbose);
 	SA_num = new SolverAlgorithm(
 		"muon_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, 
+		false, false, false, false, solver_threshold_cool_dom, 
 		solver_threshold_esc_dom,
 		solver_threshold_matrix, 
 		solver_simpleqintegration, verbose);
 	SA_numA = new SolverAlgorithm(
 		"muon_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, 
+		false, false, false, false, solver_threshold_cool_dom, 
 		solver_threshold_esc_dom,
 		solver_threshold_matrix, 
 		solver_simpleqintegration, verbose);
@@ -725,51 +738,51 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_nue_pg = new SolverAlgorithm(
 		"pgamma_produced_electron_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_nueA_pg = new SolverAlgorithm(
 		"pgamma_produced_electron_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_num_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_numA_pg = new SolverAlgorithm(
 		"pgamma_produced_muon_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 
 
 	SA_nue_pp = new SolverAlgorithm(
 		"pp_produced_electron_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_nueA_pp = new SolverAlgorithm(
 		"pp_produced_electron_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_num_pp = new SolverAlgorithm(
 		"pp_produced_muon_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_numA_pp = new SolverAlgorithm(
 		"pp_produced_muon_anti_neutrino", dat.nbins_nu, -dat.ind_min_energy_pho_hadgrid, dat.dlnE, 1.0, 1.0, 1.0,
 		t_nodecay_s, mass_nu / masse, dt_sec,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 
 	// electron positron solvers
 	SA_e = new SolverAlgorithm(
 		"electron", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, 
@@ -779,7 +792,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_p = new SolverAlgorithm(
 		"positron", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -787,7 +800,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_ep = new SolverAlgorithm(
 		"electron+positron", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -796,7 +809,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_epin = new SolverAlgorithm(
 		"injected_pairs", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -804,7 +817,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_eppair = new SolverAlgorithm(
 		"photon_annihilated_pairs", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -812,7 +825,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_epbh = new SolverAlgorithm(
 		"bethe_heitler_pairs", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -820,7 +833,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_eppg = new SolverAlgorithm(
 		"pgamma_produced_pairs", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -828,7 +841,7 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_eppp = new SolverAlgorithm(
 		"pp_produced_pairs", dat.nbins_lep, -dat.ind_min_energy_pho, dat.dlnE, masse, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		(process_electron_syn && process_electron_syn_cooling), 
+		(process_electron_syn && process_electron_syn_cooling), process_quantum_syn_cooling,
 		(process_electron_compton && process_electron_compton_cooling), 
 		false, 
 		solver_threshold_cool_dom, solver_threshold_esc_dom,
@@ -838,107 +851,107 @@ void SimulationManager::Initialize_Solver_Algorithms(){
 	SA_g = new SolverAlgorithm(
 		"photon", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom,
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_g1 = new SolverAlgorithm(
 		"photons_without_ext_inj", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_ginsy = new SolverAlgorithm(
 		"photon_injected_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_ginic = new SolverAlgorithm(
 		"photon_injected_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpairsy = new SolverAlgorithm(
 		"photon_pair-produced_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpairic = new SolverAlgorithm(
 		"photon_pair-produced_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gbhsy = new SolverAlgorithm(
 		"photon_BH-produced_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gbhic = new SolverAlgorithm(
 		"photon_BH-produced_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpgsy = new SolverAlgorithm(
 		"photon_p-gamma-produced_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpgic = new SolverAlgorithm(
 		"photon_p-gamma-produced_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gppsy = new SolverAlgorithm(
 		"photon_p-p-produced_sy", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gppic = new SolverAlgorithm(
 		"photon_p-p-produced_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpsy = new SolverAlgorithm(
 		"photon_proton_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpic = new SolverAlgorithm(
 		"photon_proton_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpisy = new SolverAlgorithm(
 		"photon_pion_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpiic = new SolverAlgorithm(
 		"photon_pion_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gmusy = new SolverAlgorithm(
 		"photon_muon_syn", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gmuic = new SolverAlgorithm(
 		"photon_muon_IC", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpi0_pg = new SolverAlgorithm(
 		"photon_pi0_pg", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_gpi0_pp = new SolverAlgorithm(
 		"photon_pi0_pp", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 	SA_ginj = new SolverAlgorithm(
 		"photon_injected", dat.nbins_pho, 0, dat.dlnE, mass_g, L_SSC_CGS, T_SSC_CGS,
 		t_nodecay_s, 1.0, dt_SSC,
-		0, 0, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
+		false, false, false, false, solver_threshold_cool_dom, solver_threshold_esc_dom, 
 		solver_threshold_matrix, solver_simpleqintegration, verbose);
 		
 	V_photonSolvers = {

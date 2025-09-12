@@ -46,6 +46,7 @@ class SolverAlgorithm
          * @param MR Mass ratio compared to electron mass.
          * @param Dt Time step in units of the TUS parameter.
          * @param process_sy Flag indicating whether to calculate synchrotron cooling.
+         * @param process_quantum_syn_cooling Flag indicating whether to include synchrotron cooling in the quantum regime.
          * @param process_ic Flag indicating whether to calculate inverse Compton cooling.
          * @param process_decay Flag indicating whether to calculate particle decay.
          * @param threshold_cool_dom Threshold for cooling dominance.
@@ -58,7 +59,8 @@ class SolverAlgorithm
             std::string p_name, int NB, int PGO, double DX,
             double XUG, double LUC, double TUS,
             double HLS, double MR, double Dt,
-            bool process_sy, bool process_ic, bool process_decay,
+            bool process_sy, bool process_quantum_syn_cooling, 
+            bool process_ic, bool process_decay,
             double threshold_cool_dom, double threshold_esc_dom,
             double threshold_matrix, bool simpleqintegration, bool verbose);
         /**
@@ -81,9 +83,10 @@ class SolverAlgorithm
         double delta_t; //!< Time step in units of TUS.
         int step_counter; //!< step counter
 
-        const int process_sy; //!< Flag indicating whether to calculate synchrotron cooling.
-        const int process_ic; //!< Flag indicating whether to calculate inverse Compton cooling.
-        const int process_decay; //!< Flag indicating whether to calculate particle decay.
+        const bool process_sy; //!< Flag indicating whether to calculate synchrotron cooling.
+        const bool process_quantum_syn_cooling; //!< Flag indicating whether to include synchrotron cooling in the quantum regime.
+        const bool process_ic; //!< Flag indicating whether to calculate inverse Compton cooling.
+        const bool process_decay; //!< Flag indicating whether to calculate particle decay.
         
         double threshold_cool_dom; //!< Threshold for cooling dominance.
         double threshold_esc_dom; //!< Threshold for sink dominance.

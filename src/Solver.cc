@@ -14,13 +14,14 @@ using std::cout;
 SolverAlgorithm::SolverAlgorithm(
 	std::string p_name, int NB, int PGO, double DX, double XUG, double LUC,
 	double TUS, double HLS, double MR, double Dt,
-	bool process_sy, bool process_ic, bool process_decay,
+	bool process_sy, bool process_quantum_syn_cooling, bool process_ic, bool process_decay,
 	double threshold_cool_dom, double threshold_esc_dom, double threshold_matrix,
 	bool simpleqintegration, bool verbose) : 
 	particle_name(p_name), N_BINS(NB), PHOT_GRID_ORIGIN(PGO), DELTA_X(DX),
 	X_UNIT_GEV(XUG), L_UNIT_CM(LUC), T_UNIT_S(TUS), HALF_LIFE_S(HLS), MASS_R(MR),
 	delta_t(Dt), step_counter(0),
-	process_sy(process_sy), process_ic(process_ic), process_decay(process_decay),
+	process_sy(process_sy), process_quantum_syn_cooling(process_quantum_syn_cooling), 
+	process_ic(process_ic), process_decay(process_decay),
 	threshold_cool_dom(threshold_cool_dom), threshold_esc_dom(threshold_esc_dom),
 	threshold_matrix(threshold_matrix), simpleqintegration(simpleqintegration),
 	verbose(verbose)
@@ -184,6 +185,12 @@ void SolverAlgorithm::add_syn_ic(
 	{
 		double gamma = exp(DELTA_X*i) * X_UNIT_GEV / mass;
 		Asy[i] = - process_sy * k_synch * gamma; // Asy < 0
+
+		if (process_quantum_syn_cooling)
+		{
+			double x = 1.2 * pow(10, -8.0) * b_gauss / mass / pow(10, 9.0) * gamma;
+			Asy[i] *= 1/pow((1+sqrt(2)*pow(x, (2.0/3.0))), 2.0); //interpolated function from Landau, cooling of charged particles
+		}
 
 		Aic[i] = 0;							   // Aic<0
 		if (process_ic)
