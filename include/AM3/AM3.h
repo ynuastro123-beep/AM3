@@ -110,6 +110,7 @@ class AM3
     bool get_process_electron_syn_emission();   // e emission
     bool get_process_electron_syn_cooling();  // e cooling
     bool get_process_quantum_syn();     // e: 1=include quantum syn effect; 0=using classical formula only
+    bool get_process_quantum_syn_cooling(); // 1=include quantum corrections to syn cooling; 0=classical syn cooling of particles (all particles)
     bool get_process_ssa();      // synchrotron self-absorption with electrons
     bool get_process_proton_syn();      // protons overall switch
     bool get_process_proton_syn_emission();   // p emission
@@ -207,6 +208,7 @@ class AM3
     void set_process_electron_syn_emission(bool new_value);   // e emission
     void set_process_electron_syn_cooling(bool new_value);  // e cooling
     void set_process_quantum_syn(bool new_value);     // e: 1=include quantum syn effect; 0=using classical formula only
+    void set_process_quantum_syn_cooling(bool new_value); // 1=include quantum corrections to syn cooling; 0=classical syn cooling of particles (all particles)
     void set_process_ssa(bool new_value);      // synchrotron self-absorption with electrons
     void set_process_proton_syn(bool new_value);      // protons overall switch
     void set_process_proton_syn_emission(bool new_value);   // p emission

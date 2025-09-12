@@ -138,6 +138,9 @@ bool AM3::get_process_electron_syn_cooling(){
 bool AM3::get_process_quantum_syn(){
 	return sim.process_quantum_syn;}
 
+bool AM3::get_process_quantum_syn_cooling(){
+	return sim.process_quantum_syn_cooling;}
+
 bool AM3::get_process_ssa(){
 	return sim.process_ssa;}
 
@@ -362,6 +365,9 @@ void AM3::set_process_electron_syn_cooling(bool new_value){
 
 void AM3::set_process_quantum_syn(bool new_value){
 	sim.process_quantum_syn = new_value;}
+
+void AM3::set_process_quantum_syn_cooling(bool new_value){
+	sim.process_quantum_syn_cooling = new_value;}
 
 void AM3::set_process_ssa(bool new_value){
 	sim.process_ssa = new_value;}

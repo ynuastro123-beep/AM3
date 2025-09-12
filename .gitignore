@@ -78,6 +78,9 @@ db.sqlite3-journal
 instance/
 .webassets-cache
 
+# Mac_files:
+.DS_Store
+
 # Scrapy stuff:
 .scrapy
 
