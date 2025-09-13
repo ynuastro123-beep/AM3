@@ -123,4 +123,5 @@ Secondly, I changed the meta yaml file to include the fields with the marker `[b
 
 Then I had to trigger conda smithy to rerender it. This is possible either online, see [here](https://conda-forge.org/docs/maintainer/updating_pkgs/#rerendering-feedstocks) or locally. I did it locally by making a conda environment installing the `conda-smithy` package, pulling the `am3-feedstock` repo, and running in the root directory `conda smithy rerender`. When adding ` -c auto`, it automatically commits the changes. Then I pushed and that triggered the rebuild and it took a few minutes (I took a lunch break) for it to be online available.
 
+You might get an error that conda-smithy needs to be updated (e.g. `micromamba update conda-smithy`).
 
