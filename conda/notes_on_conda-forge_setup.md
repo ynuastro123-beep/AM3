@@ -99,7 +99,7 @@ extra:
 
 To get the checksum, I used (e.g. for version 1.1.0):
 ```shell
-curl -L -o am3-v1.1.0.tar.gz https://gitlab.desy.de/am3/am3/-/archive/v1.1.0/am3-v1.1.0.tar.gz
+curl -sL https://gitlab.desy.de/am3/am3/-/archive/v1.1.0/am3-v1.1.0.tar.gz  | openssl sha256 
 ```
 
 Then I made [a pull request](https://github.com/conda-forge/staged-recipes/pull/30008), which comes with a template of things to do and and automatic CI pipeline doing linting checks and testing the build on a azure pipeline. I tried here many different things in the `meta.yaml`, until it compiled in all target systems (any commit to the am3 branch on my fork triggered rerunning the pipeline).
