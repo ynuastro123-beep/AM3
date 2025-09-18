@@ -104,7 +104,7 @@ PYBIND11_MODULE(am3, am3lib)
 	
 	// #########################################################################
 	// General functions
-	am3.def("init_kernels", &AM3::init_kernels, "Initialize kernels.\nThis action may take a while, depending on which interaction channels are turned on and on the sizes of the energy grids.");
+	am3.def("init_kernels", &AM3::init_kernels, py::arg("verbose") = true, "Initialize kernels.\nThis action may take a while, depending on which interaction channels are turned on and on the sizes of the energy grids.");
 	am3.def("clear_particle_densities", &AM3::clear_particle_densities, 
 		"Set all current particle densities to zero.");
 	am3.def("clear_am3", &AM3::clear_am3, 
@@ -114,8 +114,11 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("get_verbosity_level", &AM3::get_verbosity_level, 
 		"Get current verbosity level.\n\nSet to 0 (minimal output) / 1 (more detailed output on simulation steps).\nDefault:0\n\n");
 	am3.def("set_verbosity_level", &AM3::set_verbosity_level, "Set verbosity level.\n\nSet to 0 (minimal output) / 1 (more detailed output on simulation steps).\nDefault:0\n\n");
+	
+	am3.def("init_shared_kernels", &AM3::init_shared_kernels, py::arg("existing_am3"), py::arg("verbose") = false, "Share the kernels of another AM³ instance. Requires the same process switches/optimizations and energy grid.");
+	am3.def("estimate_memory_usage", &AM3::estimate_memory_usage, "Prints a simple estimate of the memory usage of the biggest kernels.");
 
-
+	
 	// #########################################################################
 	// functions to turn on and off different processes
 	am3.def("print_process_switches", &AM3::print_process_switches, "Print out the current switch values for all processes");
@@ -323,7 +326,7 @@ PYBIND11_MODULE(am3, am3lib)
 	am3.def("set_optimize_bethe_heitler_target_photon_max", &AM3::set_optimize_bethe_heitler_target_photon_max, "optimisation of full kernel of injection of lepton pairs due to gamma gamma pair annihilation: factor above threshold energy where to stop kernel\nThis parameter is only used when set_had_optimizer_on is tuned on.\nDefault: 1e6"); 
 	// Bethe-Heitler
 	am3.def("set_optimize_bethe_heitler_outgoing_pairs_grid", &AM3::set_optimize_bethe_heitler_outgoing_pairs_grid, "For fast version of Bethe-Heitler e-production: 0=full electrons and positrons out grid, 1=every 2nd electrons and positrons grid point + interpolation\nThis parameter is only used when set_had_optimizer_on is tuned on."); 
-	am3.def("set_optimize_bethe_heitler_incoming_protons_min", &AM3::set_optimize_bethe_heitler_incoming_protons_min, "For fast version of Bethe-Heitler e-production: min. target proton energy\nThis parameter is only used when set_had_optimizer_on is tuned on.\nDefault: 1 TeV"); 
+	am3.def("set_optimize_bethe_heitler_incoming_protons_min", &AM3::set_optimize_bethe_heitler_incoming_protons_min, "For fast version of Bethe-Heitler e-production: min. target proton energy\nThis parameter is only used when set_had_optimizer_on is tuned on.\nDefault: 1 GeV"); 
 	am3.def("set_optimize_bethe_heitler_target_photon_max", &AM3::set_optimize_bethe_heitler_target_photon_max, "For fast version of Bethe-Heitler e-production: max. target photon energy\nThis parameter is only used when set_had_optimizer_on is tuned on.\nDefault: 1 MeV (approx. m_e c^2)"); 
 	// Photo-pion
 	am3.def("set_optimize_photopion_target_photon_grid", &AM3::set_optimize_photopion_target_photon_grid, "For fast version of p-gamma pion-production:  0=full target grid, 1=every 2nd target grid point"); 

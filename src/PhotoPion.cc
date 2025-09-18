@@ -23,15 +23,13 @@ PhotoPion::PhotoPion(RunParams &rp, AM3Arrays &dat, bool verbose)
 // For P Gamma : Production of particles is implemented following Hümmer et al 2012 without additional assumptions
 // IN addition to that: sink rates for protons (proton disappaerance rate) handled in addition -- afPG etc. Labelled sink coefficients
 {
-    voM_KER_PhotoPion_res_PiGen.resize(dat.nbins_had, Eigen::MatrixXf(28, (int)(dat.ind_min_energy_pho/2)));
-    voM_KER_PhotoPion_dir_PiGen.resize(dat.nbins_had, Eigen::MatrixXf(9, (int)(dat.ind_min_energy_pho/2)));
-    voM_KER_PhotoPion_multi_PiGen.resize(dat.nbins_had, Eigen::MatrixXf(14, (int)(dat.ind_min_energy_pho/2)));
+    // reinitialize_empty_kernels(1, 1, dat.nbins_pho_hadgrid);
+    clear_internal_arrays();
 
     vec_of_res_pgr_opt.resize(dat.nbins_had, Eigen::VectorXf::Zero(28));
     vec_of_res_pgd_opt.resize(dat.nbins_had, Eigen::VectorXf::Zero(9 ));
     vec_of_res_pgm_opt.resize(dat.nbins_had, Eigen::VectorXf::Zero(14));
 
-    clear_internal_arrays();
 }
 
 void PhotoPion::clear_internal_arrays()
@@ -47,7 +45,7 @@ void PhotoPion::clear_internal_arrays()
     afPG_PRO = Eigen::VectorXd::Zero(dat.nbins_had);
     afPG_NTR = Eigen::VectorXd::Zero(dat.nbins_had);
     // photon loss term
-    afPG_Rad = Eigen::VectorXd::Zero(dat.nbins_pho);
+    afPG_Rad = Eigen::VectorXd::Zero(dat.nbins_pho_hadgrid);
 }
 
 
@@ -55,7 +53,7 @@ void PhotoPion::reinitialize_empty_kernels(
     int radfast, int radfast_n_photon_in, int radfast_photon_in_max)
 {
     int n_photon_in = 1;
-    int photon_in_max = dat.nbins_pho;
+    int photon_in_max = dat.nbins_pho_hadgrid;
 
     if(radfast)
     {  // optimised version
@@ -65,8 +63,10 @@ void PhotoPion::reinitialize_empty_kernels(
     update_dim_KERPGs(photon_in_max/n_photon_in);
 
     // cooling terms
-    KER_FPGapn = Eigen::MatrixXd::Zero(dat.nbins_had, dat.nbins_pho);
-    KER_FPGara = Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_had);
+    KER_FPGapn = std::make_shared<Eigen::MatrixXd>(
+        Eigen::MatrixXd::Zero(dat.nbins_had, dat.nbins_pho_hadgrid));
+    KER_FPGara = std::make_shared<Eigen::MatrixXd>(
+        Eigen::MatrixXd::Zero(dat.nbins_pho_hadgrid, dat.nbins_had));
 }
 
 void PhotoPion::initialize_kernels(
@@ -76,7 +76,7 @@ void PhotoPion::initialize_kernels(
     if(rad)
     {
         int n_photon_in = 1;
-        int photon_in_max = dat.nbins_pho;
+        int photon_in_max = dat.nbins_pho_hadgrid;
 
         if(radfast)
         {  // optimised version
@@ -97,11 +97,11 @@ void PhotoPion::initialize_kernels(
 
             for (int i = 0; i < dat.nbins_had; i++)
             {
-
                 double gammap = dat.egrid_had[i] / massp;
                 for (int j = 0; j < photon_in_max; j+=n_photon_in)
                     if (j<dat.nbins_pho_hadgrid) {
-                        voM_KER_PhotoPion_res_PiGen[i](it,j/n_photon_in) = (float) (
+                        // cout << "i:" << i << "j:" << j << "it:" << it << std::endl;
+                        (*voM_KER_PhotoPion_res_PiGen)[i](it,j/n_photon_in) = (float) (
                             co * fres(it, gammap * dat.egrid_had_photons[j]) );
                     }
                 vec_of_res_pgr_opt[i](it)=0.0;
@@ -122,7 +122,7 @@ void PhotoPion::initialize_kernels(
                 for (int j = 0; j < photon_in_max; j+=n_photon_in)
                     if (j<dat.nbins_pho_hadgrid) {
 
-                        voM_KER_PhotoPion_dir_PiGen[i](it,j/n_photon_in) = (float) (
+                        (*voM_KER_PhotoPion_dir_PiGen)[i](it,j/n_photon_in) = (float) (
                             co * fdir(it, gammap * dat.egrid_had_photons[j]) );
                     }
 
@@ -144,7 +144,7 @@ void PhotoPion::initialize_kernels(
                 for (int j = 0; j < photon_in_max; j+=n_photon_in)
 
                     if (j<dat.nbins_pho_hadgrid) {
-                        voM_KER_PhotoPion_multi_PiGen[i](it,j/n_photon_in) = (float) (
+                        (*voM_KER_PhotoPion_multi_PiGen)[i](it,j/n_photon_in) = (float) (
                             co * fmult(it, gammap * dat.egrid_had_photons[j]) );
                     }
                 vec_of_res_pgm_opt[i](it)=0.0;
@@ -167,12 +167,12 @@ void PhotoPion::initialize_kernels(
         for (int i = 0; i < dat.nbins_had; i++)
         { // the sink of proton and neutron
 
-            for (int j = 0; j < dat.nbins_pho; j++)
+            for (int j = 0; j < dat.nbins_pho_hadgrid; j++)
             { // j = xphoton index in radiation axis
 
                 double yg = (dat.egrid_had[i] / massp) * dat.egrid_had_photons[j];
 
-                KER_FPGapn(i,j) = 0.0;
+                (*KER_FPGapn)(i,j) = 0.0;
 
                 for (int it = resa; it < resb; it++)
                 {
@@ -181,7 +181,7 @@ void PhotoPion::initialize_kernels(
                         continue;
                     //two pions produced at those channels; the parent proton
                     // participate only once and therefore counted only once.
-                    KER_FPGapn(i,j) += (
+                    (*KER_FPGapn)(i,j) += (
                         PhotoPion::IT1Er[it] * PhotoPion::IT1Bout[it] * 
                         PhotoPion::IT1G[it] * fres(it, yg) * co);
                 }
@@ -192,7 +192,7 @@ void PhotoPion::initialize_kernels(
                     if (PhotoPion::IT2MpPRO[it] < 0.0001 && PhotoPion::IT2MpNTR[it] < 0.0001)
                         continue;
 
-                    KER_FPGapn(i,j) += fdir(it, yg) * co;
+                    (*KER_FPGapn)(i,j) += fdir(it, yg) * co;
                 }
 
                 for (int it = mula; it < mulb; it++)
@@ -201,7 +201,7 @@ void PhotoPion::initialize_kernels(
                     if (PhotoPion::IT3MpPRO[it] < 0.0001 && PhotoPion::IT3MpNTR[it] < 0.0001)
                         continue;
 
-                    KER_FPGapn(i,j) += PhotoPion::IT3sig[it] * fmult(it, yg) * co;
+                    (*KER_FPGapn)(i,j) += PhotoPion::IT3sig[it] * fmult(it, yg) * co;
                 }
             }
         }
@@ -211,7 +211,7 @@ void PhotoPion::initialize_kernels(
     {
         if(verbose)
             std::cout<<"computing p-gamma photon loss kernel" <<std::endl;
-        for (int j = 0; j < dat.nbins_pho; j++)
+        for (int j = 0; j < dat.nbins_pho_hadgrid; j++)
         { // for the sink of radiation
 
             for (int i = 0; i < dat.nbins_had; i++)
@@ -225,7 +225,7 @@ void PhotoPion::initialize_kernels(
                     if (PhotoPion::IT1MpPRO[it] < 0.0001 && PhotoPion::IT1MpNTR[it] < 0.0001)
                         continue;
 
-                    KER_FPGara(j,i) += (
+                    (*KER_FPGara)(j,i) += (
                         PhotoPion::IT1Er[it] * PhotoPion::IT1Bout[it] *
                         PhotoPion::IT1G[it] * fres(it, yg) * co);
                 }
@@ -236,7 +236,7 @@ void PhotoPion::initialize_kernels(
                     if (PhotoPion::IT2MpPRO[it] < 0.0001 && PhotoPion::IT2MpNTR[it] < 0.0001)
                         continue;
 
-                    KER_FPGara(j,i) += fdir(it, yg) * co;
+                    (*KER_FPGara)(j,i) += fdir(it, yg) * co;
                 }
 
                 for (int it = mula; it < mulb; it++)
@@ -245,7 +245,7 @@ void PhotoPion::initialize_kernels(
                     if (PhotoPion::IT3MpPRO[it] < 0.0001 && PhotoPion::IT3MpNTR[it] < 0.0001)
                         continue;
 
-                    KER_FPGara(j,i) += PhotoPion::IT3sig[it] * fmult(it, yg) * co;
+                    (*KER_FPGara)(j,i) += PhotoPion::IT3sig[it] * fmult(it, yg) * co;
                 }
             }
         }   
@@ -254,12 +254,12 @@ void PhotoPion::initialize_kernels(
 
 
 void PhotoPion::update_dim_KERPGs(int photon_in_dim) {
-	std::vector<Eigen::MatrixXf> resized_res(dat.nbins_had, Eigen::MatrixXf::Zero(28, photon_in_dim));
-	voM_KER_PhotoPion_res_PiGen = resized_res;
-	std::vector<Eigen::MatrixXf> resized_dir(dat.nbins_had, Eigen::MatrixXf::Zero(9, photon_in_dim));
-	voM_KER_PhotoPion_dir_PiGen = resized_dir;
-	std::vector<Eigen::MatrixXf> resized_multi(dat.nbins_had, Eigen::MatrixXf::Zero(14, photon_in_dim));
-	voM_KER_PhotoPion_multi_PiGen = resized_multi;
+    voM_KER_PhotoPion_res_PiGen = std::make_shared<std::vector<Eigen::MatrixXf>>(
+        dat.nbins_had, Eigen::MatrixXf(28, photon_in_dim));
+    voM_KER_PhotoPion_dir_PiGen = std::make_shared<std::vector<Eigen::MatrixXf>>(
+        dat.nbins_had, Eigen::MatrixXf(9, photon_in_dim));
+    voM_KER_PhotoPion_multi_PiGen = std::make_shared<std::vector<Eigen::MatrixXf>>(
+        dat.nbins_had, Eigen::MatrixXf(14, photon_in_dim));
 	// cout << "set KERPG (res, dir, multi) dims to: pi out " << dat.nbins_had << ", ph in " << photon_in_dim << std::endl;
 }
 
@@ -270,7 +270,7 @@ void PhotoPion::Calc_PhotoPion_ProtonNeutronLoss()
     
     Eigen::VectorXd photons = Eigen::Map<Eigen::VectorXd, Eigen::Unaligned>(
         dat.photons_on_had_grid.data(), dat.photons_on_had_grid.size());
-    afPG_PRO = KER_FPGapn * photons; 
+    afPG_PRO = (*KER_FPGapn) * photons; 
     afPG_NTR = afPG_PRO;
 }
 
@@ -283,7 +283,7 @@ void PhotoPion::Calc_PhotoPion_PhotonLoss()
         dat.protons.data(), dat.protons.size());
     Eigen::VectorXd neutrons = Eigen::Map<Eigen::VectorXd, Eigen::Unaligned>(
         dat.neutrons.data(), dat.neutrons.size());
-    afPG_Rad = KER_FPGara * (protons + neutrons);
+    afPG_Rad = (*KER_FPGara) * (protons + neutrons);
 }
 
 void PhotoPion::Calc_PhotoPion_PhotonConvolution(int nphin, int phinmax)
@@ -309,9 +309,9 @@ void PhotoPion::Calc_PhotoPion_PhotonConvolution(int nphin, int phinmax)
 
     for (int i = 0; i < dat.nbins_had; i++)
     {
-        vec_of_res_pgr_opt[i] = voM_KER_PhotoPion_res_PiGen[i] * v_phot;
-        vec_of_res_pgd_opt[i] = voM_KER_PhotoPion_dir_PiGen[i] * v_phot;
-        vec_of_res_pgm_opt[i] = voM_KER_PhotoPion_multi_PiGen[i] * v_phot;
+        vec_of_res_pgr_opt[i] = (*voM_KER_PhotoPion_res_PiGen)[i] * v_phot;
+        vec_of_res_pgd_opt[i] = (*voM_KER_PhotoPion_dir_PiGen)[i] * v_phot;
+        vec_of_res_pgm_opt[i] = (*voM_KER_PhotoPion_multi_PiGen)[i] * v_phot;
     }
 
 }

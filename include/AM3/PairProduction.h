@@ -51,11 +51,11 @@ public:
     Eigen::VectorXd epspairL; /**< Array for pair production electron feedback. */
     Eigen::VectorXd PP_NG; /**< Array shortcut dN_ph/dE_ph / E_ph */
 
-    Eigen::MatrixXd KER_phibarD; //!< Pair production photon losses kernel
-    std::vector<Eigen::MatrixXd> KER_RggD1pair; //!< Full pair production kernel
+    std::shared_ptr<Eigen::MatrixXd> KER_phibarD; //!< Pair production photon losses kernel
+    std::shared_ptr<std::vector<Eigen::MatrixXd>> KER_RggD1pair; //!< Full pair production kernel
 
-    Eigen::VectorXi KER_outerPP; //!< lower integration limit outer integral R_gg
-    Eigen::MatrixXi KER_innerPP; //!< lower integration limit inner integral R_gg
+    std::shared_ptr<Eigen::VectorXi> KER_outerPP; //!< lower integration limit outer integral R_gg
+    std::shared_ptr<Eigen::MatrixXi> KER_innerPP; //!< lower integration limit inner integral R_gg
     
     
     /**

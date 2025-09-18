@@ -93,11 +93,11 @@ public:
      * @param i_phin_dim Number of incoming photon grid points
      */
     void update_dim_KERIC(int k_phout_dim, int i_phin_dim);
-    std::vector<Eigen::MatrixXf> voM_KER_IC_s_diffG; /**< Vector of Matrix for photon src term. */
+    std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_IC_s_diffG; /**< Vector of Matrix for photon src term. */
     std::vector<Eigen::MatrixXf> vec_of_res_opt; /**< Vector of intermediate results for fast calculation. */
 
     // Kernels
-    Eigen::MatrixXd KER_IC_s_tot; /**< Kernel for photon IC loss term. */
+    std::shared_ptr<Eigen::MatrixXd> KER_IC_s_tot; /**< Kernel for photon IC loss term. */
 
     // Photon source term
     /**

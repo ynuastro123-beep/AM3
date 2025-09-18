@@ -9,7 +9,11 @@ using namespace std;
 AM3::AM3()
 	: rp(), dat(), sim(rp, dat), mec2_erg(8.187111168006826e-07), erg2eV(624149596175.2113)
 {
-
+	update_energy_grid(
+		1e-8, // eV = min photon energy
+		1e3, // eV = min neutrino energy
+		1e22 // eV = max energy for all particles
+);
 };
 
 
@@ -19,9 +23,9 @@ AM3::AM3()
 // #############################################################################
 // #############################################################################
 
-void AM3::init_kernels()
+void AM3::init_kernels(bool verbose = true)
 {
-	sim.init_kernels();
+	sim.init_kernels(verbose);
 }
 
 void AM3::clear_particle_densities()
@@ -39,7 +43,70 @@ void AM3::evolve_step()
 	sim.evolve_step();
 }
 
+void AM3::init_shared_kernels(AM3 &existing_am3, bool verbose = false)
+{
+	
+	// set switches equal
+	sim.process_electron_compton = existing_am3.sim.process_electron_compton;
+	sim.process_electron_compton_emission = existing_am3.sim.process_electron_compton_emission;
+	sim.process_electron_compton_cooling = existing_am3.sim.process_electron_compton_cooling;
+	sim.optimize_compton_emission_emin = existing_am3.sim.optimize_compton_emission_emin;
+	sim.optimize_compton_target_emax = existing_am3.sim.optimize_compton_target_emax;
+	sim.optimize_compton_emission_grid = existing_am3.sim.optimize_compton_emission_grid;
+	sim.optimize_compton_target_grid = existing_am3.sim.optimize_compton_target_grid;
 
+	sim.process_annihilation = existing_am3.sim.process_annihilation;
+	sim.process_annihilation_cooling = existing_am3.sim.process_annihilation_cooling;
+	sim.process_annihilation_emission = existing_am3.sim.process_annihilation_emission;
+	sim.optimize_annihilation_pair_emission = existing_am3.sim.optimize_annihilation_pair_emission;
+
+	sim.process_bethe_heitler = existing_am3.sim.process_bethe_heitler;
+	sim.process_bethe_heitler_emission = existing_am3.sim.process_bethe_heitler_emission;
+	sim.process_bethe_heitler_cooling = existing_am3.sim.process_bethe_heitler_cooling;
+	sim.optimize_bethe_heitler_outgoing_pairs_grid = existing_am3.sim.optimize_bethe_heitler_outgoing_pairs_grid;
+	sim.optimize_bethe_heitler_incoming_protons_min = existing_am3.sim.optimize_bethe_heitler_incoming_protons_min;
+	sim.optimize_bethe_heitler_target_photon_max = existing_am3.sim.optimize_bethe_heitler_target_photon_max;
+
+	sim.process_photopion = existing_am3.sim.process_photopion;
+	sim.process_photopion_emission = existing_am3.sim.process_photopion_emission;
+	sim.process_photopion_cooling = existing_am3.sim.process_photopion_cooling;
+	sim.process_photopion_photon_loss = existing_am3.sim.process_photopion_photon_loss;
+	sim.optimize_photopion_target_photon_grid = existing_am3.sim.optimize_photopion_target_photon_grid;
+	sim.optimize_photopion_target_photon_max = existing_am3.sim.optimize_photopion_target_photon_max;
+
+	
+
+	// set energy grid the same Egamma_min_eV, Enu_min_eV, E_max_eV
+	
+	update_energy_grid(
+		existing_am3.dat.egrid_pho[0] * mec2_erg*erg2eV,
+		existing_am3.dat.egrid_nu[0] * 1e9,
+		existing_am3.dat.egrid_had[dat.nbins_had - 1] * 1e9
+	);
+
+	// make shared pointers and init kernels
+	// existing_am3_copy.set_verbosity_level(1);
+	sim.init_shared_kernels(
+		existing_am3.sim.ph.oComp.voM_KER_IC_s_diffG,
+		existing_am3.sim.ph.oComp.KER_IC_s_tot,
+		existing_am3.sim.ph.oPair.KER_phibarD,
+		existing_am3.sim.ph.oPair.KER_RggD1pair,
+		existing_am3.sim.ph.oPair.KER_outerPP,
+		existing_am3.sim.ph.oPair.KER_innerPP,
+		existing_am3.sim.ph.oBH.voM_KER_BH_LGen,
+		existing_am3.sim.ph.oBH.KER_BH_LOSS,
+		existing_am3.sim.ph.oPhotoPion.voM_KER_PhotoPion_res_PiGen,
+		existing_am3.sim.ph.oPhotoPion.voM_KER_PhotoPion_dir_PiGen,
+		existing_am3.sim.ph.oPhotoPion.voM_KER_PhotoPion_multi_PiGen,
+		existing_am3.sim.ph.oPhotoPion.KER_FPGapn,
+		existing_am3.sim.ph.oPhotoPion.KER_FPGara,
+		verbose
+	);
+
+}
+
+
+void AM3::estimate_memory_usage(){sim.estimate_memory_usage();}
 
 double AM3::get_verbosity_level(){return sim.verbose;}
 void AM3::set_verbosity_level(bool v){sim.update_verbosity(v);}
@@ -269,40 +336,40 @@ bool AM3::get_process_pp_cooling(){
 // optimisations / parameters
 // IC
 double AM3::get_optimize_compton_emission_emin(){
-	return dat.egrid_pho[sim.optimize_compton_emission_emin];}
+	return dat.egrid_pho[sim.optimize_compton_emission_emin] * mec2_erg*erg2eV;}
 	
 double AM3::get_optimize_compton_target_emax(){
-	return dat.egrid_pho[sim.optimize_compton_target_emax];}
+	return dat.egrid_pho[sim.optimize_compton_target_emax] * mec2_erg*erg2eV;}
 
 bool AM3::get_optimize_compton_emission_grid(){
-	return sim.optimize_compton_emission_grid;}
+	return bool(sim.optimize_compton_emission_grid);}
 
 bool AM3::get_optimize_compton_target_grid(){
-	return sim.optimize_compton_target_grid;}
+	return bool(sim.optimize_compton_target_grid);}
 
 // pair
 bool AM3::get_optimize_annihilation_pair_emission(){
 	return sim.optimize_annihilation_pair_emission;}
 
 double AM3::get_annihilation_pair_emission_max_com_energy(){
-	return dat.egrid_pho[sim.annihilation_pair_emission_max_com_energy];}
+	return dat.egrid_pho[sim.annihilation_pair_emission_max_com_energy] * mec2_erg*erg2eV;}
 
 // BH
 bool AM3::get_optimize_bethe_heitler_outgoing_pairs_grid(){
 	return sim.optimize_bethe_heitler_outgoing_pairs_grid;}
 
 double AM3::get_optimize_bethe_heitler_incoming_protons_min(){
-	return dat.egrid_had[sim.optimize_bethe_heitler_incoming_protons_min];}
+	return dat.egrid_had[sim.optimize_bethe_heitler_incoming_protons_min]* 1e9;}
 
 double AM3::get_optimize_bethe_heitler_target_photon_max(){
-	return dat.egrid_pho[sim.optimize_bethe_heitler_target_photon_max];}
+	return dat.egrid_pho[sim.optimize_bethe_heitler_target_photon_max] * mec2_erg*erg2eV;}
 
 // photo pion
 bool AM3::get_optimize_photopion_target_photon_grid(){
 	return sim.optimize_photopion_target_photon_grid;}
 
 double AM3::get_optimize_photopion_target_photon_max(){
-	return dat.egrid_pho[sim.optimize_photopion_target_photon_max];}
+	return dat.egrid_pho[sim.optimize_photopion_target_photon_max] * mec2_erg*erg2eV;}
 
 // p-p
 int AM3::get_pp_model_charged_pions(){
@@ -518,10 +585,10 @@ void AM3::set_optimize_compton_target_emax(double new_value){
 	sim.optimize_compton_target_emax = index;}
 	
 void AM3::set_optimize_compton_emission_grid(bool new_value){
-	sim.optimize_compton_emission_grid = int(new_value) + 1;}
+	sim.optimize_compton_emission_grid = int(new_value);}
 
 void AM3::set_optimize_compton_target_grid(bool new_value){
-	sim.optimize_compton_target_grid = int(new_value) + 1;}
+	sim.optimize_compton_target_grid = int(new_value);}
 	
 // pair
 void AM3::set_optimize_annihilation_pair_emission(bool new_value){
@@ -532,7 +599,7 @@ void AM3::set_annihilation_pair_emission_max_com_energy(double new_value){
 
 // BH
 void AM3::set_optimize_bethe_heitler_outgoing_pairs_grid(bool new_value){
-	sim.optimize_bethe_heitler_outgoing_pairs_grid = int(new_value) + 1;}
+	sim.optimize_bethe_heitler_outgoing_pairs_grid = new_value;}
 
 void AM3::set_optimize_bethe_heitler_incoming_protons_min(double new_value){
 	// limit optimization range to energy grid
@@ -557,7 +624,7 @@ void AM3::set_optimize_bethe_heitler_target_photon_max(double new_value){
 
 // photo pion
 void AM3::set_optimize_photopion_target_photon_grid(bool new_value){
-	sim.optimize_photopion_target_photon_grid = int(new_value) + 1;}
+	sim.optimize_photopion_target_photon_grid = new_value;}
 
 void AM3::set_optimize_photopion_target_photon_max(double new_value){
 	// limit optimization range to energy grid

@@ -85,15 +85,15 @@ class PhotoPion
      * @param photon_in_dim Number of incoming photon grid points.
      */
     void update_dim_KERPGs(int photon_in_dim);
-    std::vector <Eigen::MatrixXf> voM_KER_PhotoPion_res_PiGen;
-    std::vector <Eigen::MatrixXf> voM_KER_PhotoPion_dir_PiGen;
-    std::vector <Eigen::MatrixXf> voM_KER_PhotoPion_multi_PiGen;
+    std::shared_ptr<std::vector <Eigen::MatrixXf>> voM_KER_PhotoPion_res_PiGen;
+    std::shared_ptr<std::vector <Eigen::MatrixXf>> voM_KER_PhotoPion_dir_PiGen;
+    std::shared_ptr<std::vector <Eigen::MatrixXf>> voM_KER_PhotoPion_multi_PiGen;
 
     std::vector <Eigen::MatrixXf> vec_of_res_pgr_opt;
     std::vector <Eigen::MatrixXf> vec_of_res_pgd_opt;
     std::vector <Eigen::MatrixXf> vec_of_res_pgm_opt;
 
-    Eigen::MatrixXd
+    std::shared_ptr<Eigen::MatrixXd>
         // p gamma: proton/neutron losses
         KER_FPGapn,   //PX
         KER_FPGara;   //XP

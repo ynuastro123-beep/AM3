@@ -55,7 +55,7 @@ class AM3
     /**
      * @brief Pre-calculate the kernels for the interactions.
      */
-    void init_kernels();
+    void init_kernels(bool verbose);
 
     /**
      * @brief Reset the current densities of all particles to 0.
@@ -83,6 +83,10 @@ class AM3
      * Possible values are 0 (almost no output) and 1 (a lot of output).
      */
     void set_verbosity_level(bool);
+
+    void init_shared_kernels(AM3 &existing_am3, bool verbose);
+
+    void estimate_memory_usage();
 
     // #########################################################################
     // functions to turn on and off different processes

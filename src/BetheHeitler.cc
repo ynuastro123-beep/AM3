@@ -21,7 +21,7 @@ BetheHeitler::BetheHeitler(RunParams &rp, AM3Arrays &dat, bool verbose)
     : rp(rp), dat(dat), verbose(verbose)
 {
     clear_internal_arrays();
-    voM_KER_BH_LGen.resize(dat.nbins_lep, Eigen::MatrixXf(dat.nbins_had, dat.ind_min_energy_pho));
+    // reinitialize_empty_kernels(1, 1, 0, dat.nbins_pho_hadgrid);
 }
 
 void BetheHeitler::clear_internal_arrays()
@@ -35,24 +35,26 @@ void BetheHeitler::reinitialize_empty_kernels(
     int rad_fast, int n_el_out, int proton_in_min, int photon_in_max)
 {
     int _n_el_out = 1;
-    //? int _proton_in_min = 0;
+    int _proton_in_min = 0;
     int _photon_in_max = dat.nbins_pho;
 
     if(rad_fast)
     {   // use optimized BH kernel
         _n_el_out = n_el_out;
-        //? _proton_in_min = proton_in_min;
+        _proton_in_min = proton_in_min;
         _photon_in_max = photon_in_max;
     }
-    update_dim_KERBH(dat.nbins_lep/_n_el_out, _photon_in_max);
+    update_dim_KERBH(dat.nbins_lep/_n_el_out, dat.nbins_had-_proton_in_min, _photon_in_max);
 
     // proton loss term
-    KER_BH_LOSS = Eigen::MatrixXd::Zero(dat.nbins_had, dat.nbins_pho);
+    KER_BH_LOSS = std::make_shared<Eigen::MatrixXd>(
+        Eigen::MatrixXd::Zero(dat.nbins_had, dat.nbins_pho)
+    );
 }
 
-void BetheHeitler::update_dim_KERBH(int e_out_dim, int photon_in_dim) {
-      std::vector<Eigen::MatrixXf> resized(e_out_dim, Eigen::MatrixXf::Zero(dat.nbins_had, photon_in_dim));
-      voM_KER_BH_LGen = resized;
+void BetheHeitler::update_dim_KERBH(int e_out_dim, int proton_in_dim, int photon_in_dim) {
+    voM_KER_BH_LGen = std::make_shared<std::vector<Eigen::MatrixXf>>(
+        e_out_dim, Eigen::MatrixXf::Zero(proton_in_dim, photon_in_dim));
     //   cout << "set KERBH dims to: e out " << e_out_dim << ", p in " << dat.nbins_had << ", ph in " << photon_in_dim << std::endl;
 }
 
@@ -76,7 +78,7 @@ void BetheHeitler::initialize_kernels(
                 for(int k=0;k<photon_in_max;k++)
                     if((i<dat.nbins_lep)&&(j<dat.nbins_had)&&(k<photon_in_max)&&(k<dat.nbins_pho_hadgrid)){
                         // cout << "i:" << i << "j:" << j << "k:" << k << std::endl;
-                        voM_KER_BH_LGen[i](j,k) = (float)(
+                        (*voM_KER_BH_LGen)[i/n_el_out](j-proton_in_min,k) = (float)(
                             bh_kernal_elec_gen(
                                 dat.egrid_had_leptons[i]/masse, 
                                 dat.egrid_had[j]/massp, 
@@ -92,7 +94,7 @@ void BetheHeitler::initialize_kernels(
 
         for(int i=0; i<dat.nbins_had; i++)
             for(int j=0; j<dat.nbins_pho; j++)
-                KER_BH_LOSS(i,j) = bh_kernal_proton_loss(
+                (*KER_BH_LOSS)(i,j) = bh_kernal_proton_loss(
                     dat.egrid_had[i]/massp, dat.egrid_had_photons[j]/masse);
     }
     
@@ -132,11 +134,11 @@ void BetheHeitler::Calc_BH_Rad(int nelout, int prinmin, int phinmax)
         double x = 0.0;
         // cout << "before matrix prod." << i << std::endl;
         // cout << dat.voM_KER_BH_LGen[i].rows() << " x " << dat.voM_KER_BH_LGen[i].cols() << ", " << v_phot.size()<< std::endl;
-        vec_of_res_bh_opt[i] = voM_KER_BH_LGen[i] * v_phot; // Eigen matrix dot product
+        vec_of_res_bh_opt[i] = (*voM_KER_BH_LGen)[i] * v_phot; // Eigen matrix dot product
 
         for (int j = prinmin; j < dat.nbins_had; j++)
         {
-            x += vec_of_res_bh_opt[i](j) * dat.protons[j];
+            x += vec_of_res_bh_opt[i](j-prinmin) * dat.protons[j];
         }
 
         QBH_LGen(i) = EigenHa * EigenRN * x * dat.dlnE * dat.dlnE * k_inj_rate;
@@ -168,7 +170,7 @@ void BetheHeitler::Calc_BH_Cool()
             double Eph=dat.egrid_had_photons[i]/masse;
             if (Eph<1.0/gp) continue;
             else 
-                rj += KER_BH_LOSS(j,i) * dat.photons_on_had_grid[i]; //bh_eloss_kernal_semiana(gp,Eph)
+                rj += (*KER_BH_LOSS)(j,i) * dat.photons_on_had_grid[i]; //bh_eloss_kernal_semiana(gp,Eph)
         }
         ABHHadP(j) = -rj * k_rate_semiana * dat.dlnE; // gamma_p dot = cooling.
 

@@ -47,7 +47,7 @@ class BetheHeitler
     Eigen::VectorXd
         QBH_LGen, //! Pairs from BH, EdN/dE in GeV
         ABHHadP;  //! continuous BH losses for protons
-    Eigen::MatrixXd KER_BH_LOSS; //! BH losses as a function of proton and photon energies
+    std::shared_ptr<Eigen::MatrixXd> KER_BH_LOSS; //! BH losses as a function of proton and photon energies
 
     // Speed optimization for BH computation
     /**
@@ -56,8 +56,8 @@ class BetheHeitler
      * @param e_out_dim Number of outgoing electron grid points
      * @param photon_in_dim Number of incoming photon grid points
      */
-    void update_dim_KERBH(int e_out_dim, int photon_in_dim);
-    std::vector <Eigen::MatrixXf> voM_KER_BH_LGen;/**< Vector of Matrix for el src term. */
+    void update_dim_KERBH(int e_out_dim, int proton_in_dim, int photon_in_dim);
+    std::shared_ptr<std::vector <Eigen::MatrixXf>> voM_KER_BH_LGen;/**< Vector of Matrix for el src term. */
     std::vector <Eigen::MatrixXf> vec_of_res_bh_opt;/**< Vector of intermediate results for fast calculation. */
     
     /**

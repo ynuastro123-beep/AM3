@@ -27,6 +27,7 @@ Pair::Pair(RunParams &rp, AM3Arrays &dat, bool verbose)
         A0V[i] = A0f(-1.0 + 0.01 * i);
         A_A0_hV[i] = A_A0_hf(-1.0 + 0.01 * i);
     }
+    // reinitialize_empty_kernels(true);
 }
 
 void Pair::clear_internal_arrays()
@@ -39,13 +40,16 @@ void Pair::clear_internal_arrays()
 void Pair::reinitialize_empty_kernels(bool feedback_8bin)
 {
     // photon photon annihilation kernel
-    KER_phibarD = Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_pho);
+    KER_phibarD = std::make_shared<Eigen::MatrixXd>(
+        Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_pho));
     // photon-photon to electron feedback kernel
     if(!feedback_8bin)
-        KER_outerPP = Eigen::VectorXi::Zero(dat.nbins_lep);
-        KER_innerPP = Eigen::MatrixXi::Zero(dat.nbins_lep, dat.nbins_pho);
-        KER_RggD1pair = std::vector<Eigen::MatrixXd>(
-            dat.nbins_pho, Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_pho));
+        KER_outerPP = std::make_shared<Eigen::VectorXi>(
+            Eigen::VectorXi::Zero(dat.nbins_lep));
+        KER_innerPP = std::make_shared<Eigen::MatrixXi>(
+            Eigen::MatrixXi::Zero(dat.nbins_lep, dat.nbins_pho));
+        KER_RggD1pair = std::make_shared<std::vector<Eigen::MatrixXd>>(
+            dat.nbins_lep, Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_pho));
 }
 
 void Pair::initialize_kernels(bool photonLoss, bool feedback, bool feedback_8bin)
@@ -57,7 +61,7 @@ void Pair::initialize_kernels(bool photonLoss, bool feedback, bool feedback_8bin
         // photon photon annihilation kernel
         for (int i = 0; i < dat.nbins_pho; i++)
             for (int j = 0; j < dat.nbins_pho; j++)
-                KER_phibarD(i,j) = (
+                (*KER_phibarD)(i,j) = (
                     0.375 * phibar(dat.egrid_pho[i], dat.egrid_pho[j]) 
                     / dat.egrid_pho[i] / dat.egrid_pho[i] 
                     / dat.egrid_pho[j] / dat.egrid_pho[j]);   
@@ -71,14 +75,14 @@ void Pair::initialize_kernels(bool photonLoss, bool feedback, bool feedback_8bin
                 std::cout<<"computing full e+/- pair production kernel"<<std::endl;
             for(int i=0; i<dat.nbins_lep; i++)
             {
-                KER_outerPP(i) = outerPP(i);
+                (*KER_outerPP)(i) = outerPP(i);
                 for(int j=0; j<dat.nbins_pho; j++)
                 {
-                    KER_innerPP(i,j) = min(
+                    (*KER_innerPP)(i,j) = min(
                         innerPP(dat.egrid_pho[j], dat.egrid_lep[i]),
                         dat.nbins_pho - 1);
                     for(int k=0; k<dat.nbins_pho; k++){
-                        KER_RggD1pair[i](j,k) = RggD1(
+                        (*KER_RggD1pair)[i](j,k) = RggD1(
                             dat.egrid_lep[i], dat.egrid_pho[j], dat.egrid_pho[k]);
                         
                     }
@@ -99,7 +103,7 @@ void Pair::Calc_Pair_Phot()
     Eigen::VectorXd photons = Eigen::Map<const Eigen::ArrayXd, Eigen::Unaligned>(
         dat.photons.data(), dat.photons.size());
 
-    afpairG = dat.dlnE * (KER_phibarD * photons);
+    afpairG = dat.dlnE * ((*KER_phibarD) * photons);
 }
 
 double Pair::phibar(double a, double b)
@@ -180,7 +184,7 @@ void Pair::Calc_Pair_Lep(int max_com_energy_factor) // NO opt but + renormalizat
     for (int i = 1; i < dat.nbins_lep - 1; i++)
     {
         double x = 0.0;
-        for (int j = KER_outerPP(i); j < dat.nbins_pho; j++)
+        for (int j = (*KER_outerPP)(i); j < dat.nbins_pho; j++)
         {
 
             int kmax = min(
@@ -188,9 +192,9 @@ void Pair::Calc_Pair_Lep(int max_com_energy_factor) // NO opt but + renormalizat
                 dat.nbins_pho
             ); 
 
-            for (int k = KER_innerPP(i,j); k < kmax; k++)
+            for (int k = (*KER_innerPP)(i,j); k < kmax; k++)
 
-                x += KER_RggD1pair[i](j,k) * PP_NG(k) * PP_NG(j);
+                x += (*KER_RggD1pair)[i](j,k) * PP_NG(k) * PP_NG(j);
         }
         epspairL(i) = x * dat.dlnE * dat.dlnE * 0.75 * dat.egrid_lep[i];
     }

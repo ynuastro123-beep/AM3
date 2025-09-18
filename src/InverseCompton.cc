@@ -19,8 +19,7 @@ Comp::Comp(RunParams &rp, AM3Arrays &dat, bool verbose)
     : rp(rp), dat(dat), verbose(verbose)
 {
     clear_internal_arrays();
-	voM_KER_IC_s_diffG.resize(dat.nbins_pho, Eigen::MatrixXf(dat.nbins_lep, dat.index_BIN_KN));
-    reinitialize_empty_kernels(0, 1, dat.nbins_pho, 1, 0);
+    // reinitialize_empty_kernels(1, 1, 0, 1, dat.nbins_pho);
 }
 
 void Comp::clear_internal_arrays()
@@ -54,7 +53,8 @@ void Comp::reinitialize_empty_kernels(
 
     // total cross section (for e loss + for photon loss)
     // j = elec(in), i = xphot(in)
-    KER_IC_s_tot = Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_lep);
+    KER_IC_s_tot = std::make_shared<Eigen::MatrixXd>(
+        Eigen::MatrixXd::Zero(dat.nbins_pho, dat.nbins_lep));
 }
 
 void Comp::initialize_kernels(
@@ -114,7 +114,7 @@ void Comp::initialize_kernels(
                     if(k<dat.nbins_pho){
                         double kappa = dat.egrid_pho[k] / elec_in;
                         if (kappa_min < kappa && kappa < kappa_max)
-                            voM_KER_IC_s_diffG[k](j,i/nphotin) = s_diff_th(phot_in, dat.egrid_pho[k], elec_in);
+                            (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = s_diff_th(phot_in, dat.egrid_pho[k], elec_in);
                     }
                     
                 }
@@ -126,7 +126,7 @@ void Comp::initialize_kernels(
                     if(k<dat.nbins_pho){
                         double kappa = dat.egrid_pho[k] / elec_in;
                         if (kappa_min < kappa && kappa < kappa_max)
-                            voM_KER_IC_s_diffG[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
+                            (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
                     }
                 }
             }
@@ -139,13 +139,13 @@ void Comp::initialize_kernels(
                         if (kappa_min < kappa)
                         {
                             if (-dat.ind_min_energy_pho + k <= j - 5)
-                                voM_KER_IC_s_diffG[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
+                                (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
                             else if (-dat.ind_min_energy_pho + k <= j)
                             {
                                 double y = 0.0;
                                 for (int m = 0; m < 100; m++)
                                     y += s_diff_full(phot_in, dat.egrid_pho[k] * mp[m], elec_in);
-                                voM_KER_IC_s_diffG[k](j,i/nphotin) = 0.01 * y;
+                                (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = 0.01 * y;
                             }
                         }
                     }
@@ -160,11 +160,11 @@ void Comp::initialize_kernels(
                         if (kappa_min < kappa)
                         {
                             if (-dat.ind_min_energy_pho + k < j)
-                                voM_KER_IC_s_diffG[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
+                                (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = s_diff_full(phot_in, dat.egrid_pho[k], elec_in);
                             else if (-dat.ind_min_energy_pho + k == j)
                             {
-                                voM_KER_IC_s_diffG[k-1](j,i/nphotin) += s_diff_KN_L(phot_in, elec_in);
-                                voM_KER_IC_s_diffG[k](j,i/nphotin) += s_diff_KN_R(phot_in, elec_in);
+                                (*voM_KER_IC_s_diffG)[k-1](j,i/nphotin) += s_diff_KN_L(phot_in, elec_in);
+                                (*voM_KER_IC_s_diffG)[k](j,i/nphotin) += s_diff_KN_R(phot_in, elec_in);
                             }
                         }
                     }
@@ -174,7 +174,7 @@ void Comp::initialize_kernels(
             if (L > 2.0 * elec_in * elec_in - 0.5)
                 for (int k = 0; k < dat.nbins_pho; k+=nphotout)
                     if(k<dat.nbins_pho)
-                        voM_KER_IC_s_diffG[k](j,i/nphotin) = 0.0;
+                        (*voM_KER_IC_s_diffG)[k](j,i/nphotin) = 0.0;
         }
     }
 
@@ -191,11 +191,11 @@ void Comp::initialize_kernels(
 
                 double L = 2.0 * dat.egrid_pho[i] * dat.egrid_lep[j];
                 if (L < 0.001)
-                    KER_IC_s_tot(i,j) = s_tot_th(L);
+                    (*KER_IC_s_tot)(i,j) = s_tot_th(L);
                 else if (0.001 <= L && L <= 1000.0)
-                    KER_IC_s_tot(i,j) = s_tot_full(L);
+                    (*KER_IC_s_tot)(i,j) = s_tot_full(L);
                 else
-                    KER_IC_s_tot(i,j) = s_tot_KN(L);
+                    (*KER_IC_s_tot)(i,j) = s_tot_KN(L);
             }
         }
     }
@@ -203,8 +203,8 @@ void Comp::initialize_kernels(
 }
 
 void Comp::update_dim_KERIC(int k_phout_dim, int i_phin_dim) {
-	std::vector<Eigen::MatrixXf> resized(k_phout_dim, Eigen::MatrixXf::Zero(dat.nbins_lep, i_phin_dim));
-	voM_KER_IC_s_diffG = resized;
+	voM_KER_IC_s_diffG = std::make_shared<std::vector<Eigen::MatrixXf>>(
+        k_phout_dim, Eigen::MatrixXf(dat.nbins_lep, i_phin_dim) );
 	// cout << "set KERIC dims to: ph out " << k_phout_dim << ", el in " << dat.nbins_lep << ", ph in " << i_phin_dim << std::endl;
 }
 
@@ -227,7 +227,7 @@ void Comp::Calc_IC_Phot_Rad(
         for (int i=0; i<dat.nbins_pho; i++)
             V_phot_out_rate[j].get()[i] = 0.0; 
 
-    const double EigenHa = (double)nphotin; // compensation factor for reduced resolution on input photon grid i
+    const double fac_dlnE_in = (double)nphotin; // compensation factor for reduced resolution on input photon grid i
 
     double EigenRN = 1.0e-50; // renormalize vector v_phot to ensure that the values can be covered by "float".
     for (int i=0; i < dat.nbins_pho; i++) EigenRN += dat.photons[i];
@@ -241,7 +241,8 @@ void Comp::Calc_IC_Phot_Rad(
     # pragma omp parallel for num_threads(N_PARALLEL_THREADS)
     for (int k = outmin; k < dat.nbins_pho; k+=nphotout){
         if(k<dat.nbins_pho){
-            vec_of_res_opt[k] = voM_KER_IC_s_diffG[k] * v_phot; // Eigen matrix dot product
+
+            vec_of_res_opt[k] = (*voM_KER_IC_s_diffG)[k] * v_phot; // Eigen matrix dot product
 
             int jmin = max(k - dat.ind_min_energy_pho, 0);
 
@@ -251,7 +252,7 @@ void Comp::Calc_IC_Phot_Rad(
                 for (int j = jmin; j<dat.nbins_lep; j++){
                     inner_sum[m] += vec_of_res_opt[k](j) * V_elec_in[m].get()[j];
                     }
-                V_phot_out_rate[m].get()[k] = EigenHa * EigenRN * inner_sum[m] * (dat.dlnE * dat.dlnE * dat.egrid_pho[k]);
+                V_phot_out_rate[m].get()[k] = fac_dlnE_in * EigenRN * inner_sum[m] * (dat.dlnE * dat.dlnE * dat.egrid_pho[k]);
             }
         }
     }
@@ -347,7 +348,7 @@ void Comp::Calc_IC_Phot_Loss()
     Eigen::VectorXd pairs = Eigen::Map<const Eigen::VectorXd, Eigen::Unaligned>(
                                 dat.pairs.data(), dat.pairs.size());
     
-    aficG = dat.dlnE * (KER_IC_s_tot * pairs); 
+    aficG = dat.dlnE * ((*KER_IC_s_tot) * pairs); 
 }
 
 

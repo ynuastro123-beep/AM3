@@ -84,23 +84,23 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
 	process_pion_compton_cooling = 1;
 	// Inverse Compton optimization
 	optimize_compton_emission_emin = 100; // value from Shans optimisation
-	optimize_compton_emission_grid = 2; // only 1 (full grid) or 2 (half grid) work with interpolation
+	optimize_compton_emission_grid = true; // only false (full grid) or true (half grid) work with interpolation
 	optimize_compton_target_emax = 280; // until electron mass
-	optimize_compton_target_grid = 2; // use every second grid point (do either 1 or 2)
+	optimize_compton_target_grid = true; // use every second grid point if true
 	
 	// Pair production (gamma+gamma -> e- + e+)
 	process_annihilation = 1;
 	process_annihilation_cooling = 1;
 	process_annihilation_emission = 1;
-	optimize_annihilation_pair_emission = 1;
+	optimize_annihilation_pair_emission = true;
 	annihilation_pair_emission_max_com_energy = 138;
 	
 	// Bethe-Heitler pair production
 	process_bethe_heitler = 1;
 	process_bethe_heitler_cooling = 1;
 	process_bethe_heitler_emission = 1;
-	optimize_bethe_heitler_outgoing_pairs_grid = 2;
-	optimize_bethe_heitler_incoming_protons_min = 70;
+	optimize_bethe_heitler_outgoing_pairs_grid = true;
+	optimize_bethe_heitler_incoming_protons_min = 0;
 	optimize_bethe_heitler_target_photon_max = 280;
 
 	// Photo-pion production
@@ -108,7 +108,7 @@ SimulationManager::SimulationManager(RunParams &rp, AM3Arrays &dat)
 	process_photopion_emission = 1;
 	process_photopion_cooling = 1;
 	process_photopion_photon_loss = 1;
-	optimize_photopion_target_photon_grid = 2;
+	optimize_photopion_target_photon_grid = true;
 	optimize_photopion_target_photon_max = 280;
 
 	// Proton-proton interactions
@@ -274,27 +274,29 @@ void SimulationManager::update_verbosity(bool v)
 		V_solvers[i]->verbose = v;
 }
 
-void SimulationManager::init_kernels()
+void SimulationManager::init_kernels(bool verbose = true)
 {	
-    cout << "init. AM3 kernels:" << endl;
-    print_process_switches();
-	cout << endl;
-	rp.Print_Params();
-
+	if (verbose){
+		cout << "init. AM3 kernels:" << endl;
+		print_process_switches();
+		cout << endl;
+		rp.Print_Params();
+	}
 
 	// electron syn
 	ph.oSyn.reinitialize_empty_kernels();
 	// electron IC
+	int nphotout = int(optimize_compton_emission_grid) + 1;
+	int nphotin = int(optimize_compton_target_grid) + 1;
 	ph.oComp.reinitialize_empty_kernels(
-		true, optimize_compton_emission_grid,
-		optimize_compton_emission_emin, optimize_compton_target_grid,
+		true, nphotout, optimize_compton_emission_emin, nphotin,
 		optimize_compton_target_emax);
-	if(process_electron_compton)
+	if(process_electron_compton){
 		ph.oComp.initialize_kernels(
 			process_electron_compton_emission, process_compton_photon_energy_loss,
-			true, optimize_compton_emission_grid,
-			optimize_compton_emission_emin, optimize_compton_target_grid,
+			true, nphotout, optimize_compton_emission_emin, nphotin,
 			optimize_compton_target_emax);
+	}
 	// pair production
 	ph.oPair.reinitialize_empty_kernels(optimize_annihilation_pair_emission);
 	if(process_annihilation)
@@ -313,15 +315,16 @@ void SimulationManager::init_kernels()
 			(process_pion_compton && process_pion_compton_emission),
 			(process_muon_compton && process_muon_compton_emission));
 		// Bethe-Heitler kernels
+		int n_el_out = int(optimize_bethe_heitler_outgoing_pairs_grid) + 1;
 		ph.oBH.reinitialize_empty_kernels(
-			true, optimize_bethe_heitler_outgoing_pairs_grid, 
+			true, n_el_out, 
 			optimize_bethe_heitler_incoming_protons_min,
 			optimize_bethe_heitler_target_photon_max);
 		if(process_bethe_heitler)
 		{
 			ph.oBH.initialize_kernels(
 				process_bethe_heitler_emission, process_bethe_heitler_cooling,
-				true, optimize_bethe_heitler_outgoing_pairs_grid,
+				true, n_el_out,
 				optimize_bethe_heitler_incoming_protons_min,
 				optimize_bethe_heitler_target_photon_max);
 		}
@@ -333,17 +336,97 @@ void SimulationManager::init_kernels()
 		ph.oMuonDec.reinitialize_empty_kernels();
 		ph.oMuonDec.initialize_kernels();
 		// p-gamma
+		int n_ph_in = int(optimize_photopion_target_photon_grid) + 1;
+		ph.oPhotoPion.reinitialize_empty_kernels(
+			true, n_ph_in,
+			optimize_photopion_target_photon_max);
 		if(process_photopion)
 		{
-			ph.oPhotoPion.reinitialize_empty_kernels(
-				true, optimize_photopion_target_photon_grid,
-				optimize_photopion_target_photon_max);
 			ph.oPhotoPion.initialize_kernels(
 				process_photopion_emission, process_photopion_cooling, process_photopion_photon_loss,
-				true, optimize_photopion_target_photon_grid, 
-				optimize_photopion_target_photon_max
+				true, n_ph_in, optimize_photopion_target_photon_max
 			);
 		}
+		// proton proton
+		ph.oProtonProton.reinitialize_empty_kernels();
+		if(process_pp)
+		{
+			ph.oProtonProton.initialize_kernels(process_pp_emission_pi0_into_cascade, pp_transition_energy_to_delta_approx, pp_model_charged_pions, pp_model_neutral_pions);
+		}
+	}
+	Update_Mag_Field(rp.mag_field);
+
+	clear_am3();
+}
+
+// const shared pointers don't increase the internal count
+void SimulationManager::init_shared_kernels(
+	const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_IC_s_diffG,
+	const std::shared_ptr<Eigen::MatrixXd> KER_IC_s_tot,
+	const std::shared_ptr<Eigen::MatrixXd> KER_phibarD,
+	const std::shared_ptr<std::vector<Eigen::MatrixXd>> KER_RggD1pair,
+	const std::shared_ptr<Eigen::VectorXi> KER_outerPP,
+	const std::shared_ptr<Eigen::MatrixXi> KER_innerPP,
+	const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_BH_LGen,
+	const std::shared_ptr<Eigen::MatrixXd> KER_BH_LOSS,
+	const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_res_PiGen,
+	const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_dir_PiGen,
+	const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_multi_PiGen,
+	const std::shared_ptr<Eigen::MatrixXd> KER_FPGapn,
+	const std::shared_ptr<Eigen::MatrixXd> KER_FPGara,
+	bool verbose = false)
+{	
+	if (verbose){
+		cout << "init. AM3 kernels:" << endl;
+		print_process_switches();
+		cout << endl;
+		rp.Print_Params();
+	}
+    
+
+
+	// electron syn
+	ph.oSyn.reinitialize_empty_kernels();
+	// electron IC
+	ph.oComp.voM_KER_IC_s_diffG = voM_KER_IC_s_diffG;
+	ph.oComp.KER_IC_s_tot = KER_IC_s_tot;
+
+	// pair production
+	ph.oPair.KER_phibarD = KER_phibarD;
+	if(process_annihilation && process_annihilation_emission && !optimize_annihilation_pair_emission){
+		ph.oPair.KER_RggD1pair = KER_RggD1pair;
+		ph.oPair.KER_outerPP = KER_outerPP;
+		ph.oPair.KER_innerPP = KER_innerPP;
+	}
+
+	if(process_hadronic)
+	{
+		// proton/pion/muon syn
+		ph.oSynP.reinitialize_empty_kernels();
+		// proton/pion/muon IC
+		ph.oHadIC.reinitialize_empty_kernels(1, 1, 1);
+		ph.oHadIC.initialize_kernels(
+			(process_proton_compton && process_proton_compton_emission), 
+			(process_pion_compton && process_pion_compton_emission),
+			(process_muon_compton && process_muon_compton_emission));
+
+		// Bethe-Heitler kernels
+		ph.oBH.voM_KER_BH_LGen = voM_KER_BH_LGen;
+		ph.oBH.KER_BH_LOSS = KER_BH_LOSS;
+		
+
+		// pi decay
+		ph.oPionDec.reinitialize_empty_kernels();
+		ph.oPionDec.initialize_kernels();
+		// mu decay
+		ph.oMuonDec.reinitialize_empty_kernels();
+		ph.oMuonDec.initialize_kernels();
+		// p-gamma
+		ph.oPhotoPion.voM_KER_PhotoPion_res_PiGen = voM_KER_PhotoPion_res_PiGen;
+		ph.oPhotoPion.voM_KER_PhotoPion_dir_PiGen = voM_KER_PhotoPion_dir_PiGen;
+		ph.oPhotoPion.voM_KER_PhotoPion_multi_PiGen = voM_KER_PhotoPion_multi_PiGen;
+		ph.oPhotoPion.KER_FPGapn = KER_FPGapn;
+		ph.oPhotoPion.KER_FPGara = KER_FPGara;
 		// proton proton
 		if(process_pp)
 		{
@@ -1148,10 +1231,11 @@ void SimulationManager::Calc_Coeff_proton_NTR()
 	// p-gamma src+loss for protons&neutrons (same term, calculated in one loop)
 	if (process_photopion && process_photopion_cooling)
 	{
+		int n_ph_in = int(optimize_photopion_target_photon_grid) + 1;
 		ph.oPhotoPion.Calc_PhotoPion_PhotonConvolution(
-			optimize_photopion_target_photon_grid, optimize_photopion_target_photon_max);
+			n_ph_in, optimize_photopion_target_photon_max);
 		ph.oPhotoPion.Calc_PhotoPion_ProtonNeutronReinj(
-			optimize_photopion_target_photon_grid, optimize_photopion_target_photon_max);
+			n_ph_in, optimize_photopion_target_photon_max);
 
 		// different kernel
 		ph.oPhotoPion.Calc_PhotoPion_ProtonNeutronLoss();	
@@ -1240,13 +1324,14 @@ void SimulationManager::Calc_Coeff_PI()
 	// p-gamma
 	if (process_photopion && process_photopion_emission)
 	{
+		int n_ph_in = int(optimize_photopion_target_photon_grid) + 1;
 		if (!(process_photopion && process_photopion_cooling))
 		{	// kernel still needs to be convolved with photons
 			ph.oPhotoPion.Calc_PhotoPion_PhotonConvolution(
-				optimize_photopion_target_photon_grid, optimize_photopion_target_photon_max);
+				n_ph_in, optimize_photopion_target_photon_max);
 		}
 		ph.oPhotoPion.Calc_PhotoPion_Rad(
-				optimize_photopion_target_photon_grid, optimize_photopion_target_photon_max);
+				n_ph_in, optimize_photopion_target_photon_max);
 	}
 
 	// proton-proton
@@ -1684,8 +1769,9 @@ void SimulationManager::Calc_Coeff_Lep()
 		// Bethe-Heitler
 		if (process_bethe_heitler && process_bethe_heitler_emission)
 		{
+			int n_el_out = int(optimize_bethe_heitler_outgoing_pairs_grid) + 1;
 			ph.oBH.Calc_BH_Rad(
-				optimize_bethe_heitler_outgoing_pairs_grid, optimize_bethe_heitler_incoming_protons_min,
+				n_el_out, optimize_bethe_heitler_incoming_protons_min,
 				optimize_bethe_heitler_target_photon_max);
 			
 		}
@@ -1915,8 +2001,10 @@ void SimulationManager::Calc_Coeff_Phot()
 	// photon source terms
 	if (process_electron_compton && process_electron_compton_emission)
 	{
+		int nphotout = int(optimize_compton_emission_grid) + 1;
+		int nphotin = int(optimize_compton_target_grid) + 1;
 		ph.oComp.Calc_IC_Phot_Rad(
-			optimize_compton_emission_grid, optimize_compton_target_grid, 
+			nphotout, nphotin, 
 			optimize_compton_target_emax, optimize_compton_emission_emin, 
 			V_epsic, V_LepEPs, !process_parse_sed);
 	}
@@ -2090,7 +2178,7 @@ void SimulationManager::Pass_Coeff_Phot()
 				qgma_pisy[i] + qgma_piic[i] + qgma_musy[i] + qgma_muic[i]);
 
 			agma_pg[i] = (process_photopion && process_photopion_photon_loss) \
-				* T_SSC_CGS * dat.Grid_Had2Lep(i, ph.oPhotoPion.afPG_Rad, 0, dat.nbins_pho);
+				* T_SSC_CGS * dat.Grid_Had2Lep(i, ph.oPhotoPion.afPG_Rad, 0, dat.nbins_pho_hadgrid);
 		}
 	}
 	else
@@ -2241,3 +2329,38 @@ void SimulationManager::estimate_maximum_proton_energy()
 	rp.estimated_proton_emax = dat.egrid_had[imax] * 1e9;
 }
 
+void SimulationManager::estimate_memory_usage()
+{
+	cout << "Approximate memory usage with current configuration:\n\n"
+		<< "N bins: photons: " << dat.nbins_pho << ", " 
+		<< "pairs: " << dat.nbins_lep << ", " 
+		<< "neutrinos: " << dat.nbins_nu << ", " 
+		<< "hadronic grid: " << dat.nbins_had << "\n\n";
+		
+	int IC_em_size = dat.nbins_lep * std::min(dat.nbins_pho, optimize_compton_target_emax)/(1+int(optimize_compton_target_grid)) \
+		* (dat.nbins_pho-optimize_compton_emission_emin)/(1+int(optimize_compton_emission_grid)) * 4 /1024/1024;
+
+	cout << "biggest kernel sizes:\n"  
+		<< "pair IC em.: " << dat.nbins_lep << " x " 
+		<< std::min(dat.nbins_pho, optimize_compton_target_emax) << (optimize_compton_target_grid-1 ? "" : "/2")  << " x " 
+		<< (dat.nbins_pho-optimize_compton_emission_emin) << (optimize_compton_emission_grid-1 ? "" : "/2") << " x 4 / 1024² = "
+		<< IC_em_size << " MB\n";
+		
+	int pairprod_em_size =  (dat.nbins_lep + 1) * dat.nbins_pho * dat.nbins_pho * 8 /1024/1024;
+	if (!optimize_annihilation_pair_emission) {
+		cout << "pair prod. em.: " << dat.nbins_lep +1 << " x " << dat.nbins_pho << " x " << dat.nbins_pho << " x 8 / 1024² = "
+		<< pairprod_em_size << " MB\n";
+	}
+	else {
+		cout << "pair prod. em.: 0 MB (opt. 14-bin kernel) \n";
+	}
+	
+
+	int BH_em_size = (dat.nbins_had-optimize_bethe_heitler_incoming_protons_min) *std::min(dat.nbins_pho, optimize_bethe_heitler_target_photon_max) \
+		* dat.nbins_lep/(1+int(optimize_bethe_heitler_outgoing_pairs_grid))* 4 /1024/1024;
+	cout << "BH rad.: " << dat.nbins_had - optimize_bethe_heitler_incoming_protons_min << " x " 
+		<< std::min(dat.nbins_pho, optimize_compton_target_emax) << " x " 
+		<< dat.nbins_lep << (optimize_bethe_heitler_outgoing_pairs_grid-1 ? "" : "/2") << " x 4 / 1024² = "
+		<< BH_em_size << " MB\n";
+		
+}

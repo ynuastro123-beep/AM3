@@ -48,7 +48,24 @@ public:
     ~SimulationManager(); //< Destructor for the SimulationManager class.
     void update_verbosity(bool v); //< Updates the verbosity flag.
 
-    void init_kernels(); //!< Initialize solver algorithms with current process switch values.
+    void init_kernels(bool verbose); //!< Initialize solver algorithms with current process switch values.
+    
+    void init_shared_kernels(
+        const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_IC_s_diffG,
+        const std::shared_ptr<Eigen::MatrixXd> KER_IC_s_tot,
+        const std::shared_ptr<Eigen::MatrixXd> KER_phibarD,
+        const std::shared_ptr<std::vector<Eigen::MatrixXd>> KER_RggD1pair,
+        const std::shared_ptr<Eigen::VectorXi> KER_outerPP,
+        const std::shared_ptr<Eigen::MatrixXi> KER_innerPP,
+        const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_BH_LGen,
+        const std::shared_ptr<Eigen::MatrixXd> KER_BH_LOSS,
+        const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_res_PiGen,
+        const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_dir_PiGen,
+        const std::shared_ptr<std::vector<Eigen::MatrixXf>> voM_KER_PhotoPion_multi_PiGen,
+        const std::shared_ptr<Eigen::MatrixXd> KER_FPGapn,
+        const std::shared_ptr<Eigen::MatrixXd> KER_FPGara,
+        bool verbose
+    ); //!< tbd const deosnt increase counter
     
     
     void clear_am3();//< reinit all solvers and reset arrays in modules and AM3Arrays to 0
@@ -431,6 +448,8 @@ public:
     bool profile_timing;//< switch to measure run times
     double timing[36];//< array containing run times
 
+    // memory usage
+    void estimate_memory_usage();
 };
 
 
