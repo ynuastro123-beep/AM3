@@ -473,7 +473,7 @@ void SimulationManager::clear_particle_densities()
 void SimulationManager::clear_am3()
 {
     if(verbose)
-        std::cout<<"Sim.Manager: clear_particle_densities"<<std::endl;
+        std::cout<<"Sim.Manager: clear_am3"<<std::endl;
 
 	clear_particle_densities();
 

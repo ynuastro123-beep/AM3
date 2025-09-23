@@ -220,6 +220,14 @@ void Comp::Calc_IC_Phot_Rad(
     {
         cout << " Calculate IC Photon Emission term" << std::endl;
     }
+    // to test if kernel pointers work
+    // if (!voM_KER_IC_s_diffG) {
+    //     std::cerr << "Kernel pointer is null!\n";
+    // } else {
+    //     std::cerr << "Kernel size: " << voM_KER_IC_s_diffG->size()
+    //             << " use_count=" << voM_KER_IC_s_diffG.use_count() << "\n";
+    // }
+
     int N_calc = V_phot_out_rate.size();
     if (only_first_component) N_calc = 1;
 
