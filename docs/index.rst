@@ -28,7 +28,7 @@ For a detailed user guide, visit the `AM³ Read the Docs webpage <https://am3.re
 Citing AM³
 ------------------------------------------------------------------------------------------
 
-If you use AM³ in you project, please cite `Klinger et al. 2023 (arXiv:2312.13371) <https://arxiv.org/abs/2312.13371>`_.
+If you use AM³ in you project, please cite `Klinger et al., ApJS 275 4 (2024) <https://iopscience.iop.org/article/10.3847/1538-4365/ad725c>`_.
 
 
 ------------------------------------------------------------------------------------------
